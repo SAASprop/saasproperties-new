@@ -1,0 +1,26 @@
+# Cloudflare Pages / Netlify.
+#
+# Two jobs:
+#
+# 1. The site moved. `/` used to be the Reem Eleven page and is now the company
+#    home page, so an indexed link to the old page needs sending on. Only the
+#    anchored ones can be told apart — a bare `/` is a legitimate request for the
+#    new home page — so the redirects below cover the section anchors that were
+#    published, and lib/router does the same for hashes, which never reach the
+#    server.
+#
+# 2. Client-side routing. This is a single-page app: a request for
+#    /properties/abu-dhabi/reem-eleven/ has no file behind it, so the host has to
+#    serve index.html and let the router resolve the path. That is the last rule.
+#
+# GitHub Pages ignores this file — it has no redirect support — and is covered
+# instead by the 404.html that vite.config.ts emits as a copy of index.html.
+
+/overview      /properties/abu-dhabi/reem-eleven/#overview    301
+/features      /properties/abu-dhabi/reem-eleven/#features    301
+/gallery       /properties/abu-dhabi/reem-eleven/#gallery     301
+/floor-plan    /properties/abu-dhabi/reem-eleven/#floor-plan  301
+/location      /properties/abu-dhabi/reem-eleven/#location    301
+
+# SPA fallback. Must be last: it matches everything.
+/*  /index.html  200

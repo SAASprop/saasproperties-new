@@ -88,18 +88,22 @@
     </style>
 
     <!--
-      The hero still, fetched during HTML parse.
+      The home hero's plate, fetched during HTML parse.
 
       It is the first and largest thing painted, but it is rendered by React, so
       without this the browser only learns the URL after the bundle has run and
       the fetch starts from cold at the worst moment. Preloading overlaps it with
       the script download instead. `fetchpriority=high` puts it ahead of the
       other images the page will ask for a moment later.
+
+      One document serves both routes, so only one of the two heroes can have
+      this head start. "/" is the likelier entry point, so it gets it; the
+      property page's own poster is fetched as soon as its hero mounts.
     -->
     <link
       rel="preload"
       as="image"
-      href="/reem-eleven-poster.webp"
+      href="/Seamont.webp"
       type="image/webp"
       fetchpriority="high"
     />
@@ -118,14 +122,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
       media="print"
       onload="this.media = 'all'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
       />
     </noscript>
   </head>

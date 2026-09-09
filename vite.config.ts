@@ -1,43 +1,55 @@
-import { copyFileSync, existsSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { ROUTES } from './src/lib/routes.js'
 
 /**
- * Emit 404.html alongside index.html.
+ * Give every client-side route a real file on disk.
  *
- * This site is a single page with client-side routes (/design, /design-2), and
- * GitHub Pages is a static file host with no rewrite rule: asked for /design it
- * looks for a file at that path, finds nothing, and serves its own 404. The dev
- * server never shows this because it falls back to index.html for unknown paths
- * by itself, so deep links work locally and break only once deployed.
+ * GitHub Pages is a static file host with no rewrite rule. Asked for
+ * /properties/abu-dhabi/reem-eleven/ it looks for a file at that path; finding
+ * none it serves 404.html, which — because that is a copy of index.html — boots
+ * the app and renders the right route. That works, but the response carries a
+ * 404 status, so a crawler will not index the page and any monitor will read the
+ * site as broken.
  *
- * Pages does serve a 404.html of ours when one exists, for any unmatched path.
- * Making it a byte-for-byte copy of index.html means the app boots, React Router
- * reads the URL it was actually asked for, and the right route renders — no
- * redirect, no flash of the wrong page, and nothing for a future route to
- * remember to register.
+ * So each route also gets its own directory with an index.html in it. Pages
+ * serves index.html for a directory request, which means a deep link returns a
+ * genuine 200 with the correct page. 404.html stays as the catch-all for
+ * anything not in the list — a mistyped URL, or an old link.
  *
- * The response still carries a 404 status, which is invisible to a visitor but
- * does mean a crawler will not index those two routes. That is the right trade
- * while they are internal comparisons; a route meant to be found would want
- * either real prerendering or a host that can rewrite.
+ * The route list is imported from the app rather than restated here, so adding a
+ * route cannot silently forget this step. The dev server needs none of it: it
+ * falls back to index.html on its own, which is why deep links have always
+ * worked locally and only ever broke once deployed.
  */
-function spaFallback(): Plugin {
+function staticRoutes(): Plugin {
   let outDir = 'dist'
 
   return {
-    name: 'spa-404-fallback',
+    name: 'static-routes',
     apply: 'build',
     configResolved(config) {
-      // Absolute, and taken from the resolved config rather than assumed, so an
-      // --outDir on the command line is still honoured.
+      // Taken from the resolved config rather than assumed, so an --outDir on
+      // the command line is still honoured.
       outDir = config.build.outDir
     },
     closeBundle() {
       const index = join(outDir, 'index.html')
       if (!existsSync(index)) return
+
+      // The catch-all.
       copyFileSync(index, join(outDir, '404.html'))
+
+      // And a real file per route. ROUTES.home is the index that already exists.
+      for (const route of Object.values(ROUTES) as string[]) {
+        const clean = route.replace(/^\/+|\/+$/g, '')
+        if (!clean) continue
+        const dir = join(outDir, clean)
+        mkdirSync(dir, { recursive: true })
+        copyFileSync(index, join(dir, 'index.html'))
+      }
     },
   }
 }
@@ -64,7 +76,7 @@ const base = process.env.VITE_BASE || '/'
 
 export default defineConfig({
   base,
-  plugins: [react(), spaFallback()],
+  plugins: [react(), staticRoutes()],
 
   build: {
     // The browsers this actually targets all support modern syntax, and

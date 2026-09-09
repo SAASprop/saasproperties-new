@@ -62,13 +62,45 @@ export const LOADER = {
  * are inert rather than broken: the observer skips missing nodes and the click
  * handler no-ops.
  */
-export const NAV_LINKS = [
+/**
+ * The bar's links, per page.
+ *
+ * Both lists are in-page anchors, because both pages are long single documents.
+ * The ids are the section ids they scroll to, and a link whose section is not on
+ * the page is skipped rather than broken — see the Navbar's highlighting.
+ *
+ * NAV_LINKS is kept as an alias of the property list: it was the only export
+ * before there were two pages, and renaming it would touch files that have no
+ * other reason to change.
+ */
+export const PROPERTY_NAV = [
   { label: "Overview", id: "overview" },
   { label: "Features", id: "features" },
   { label: "Gallery", id: "gallery" },
   { label: "Floor Plans", id: "floor-plan" },
   { label: "Location", id: "location" },
 ] as const;
+
+/**
+ * The home page's bar.
+ *
+ * Four items, which is the point: a company nav that lists every section reads
+ * as a table of contents, and the sections are found by scrolling anyway.
+ * Properties opens the portfolio panel instead of jumping anywhere.
+ *
+ * TODO(route): Leasing has no page or section yet — it is a placeholder in the
+ * footer too. It points at the enquiry form so the item is not a dead end, and
+ * `noHighlight` keeps it from lighting up alongside Contact Us, which owns that
+ * section. Give it a real page and this becomes `{ label, to }`.
+ */
+export const HOME_NAV = [
+  { label: "About Us", id: "about" },
+  { label: "Properties", id: "developments", panel: "properties" },
+  { label: "Leasing", id: "contact", noHighlight: true },
+] as const;
+
+/** @deprecated Use PROPERTY_NAV. Retained so older imports keep resolving. */
+export const NAV_LINKS = PROPERTY_NAV;
 
 export const SCROLL_STORY = {
   eyebrow: "Flagship Development",

@@ -1,0 +1,392 @@
+/* ===========================================================
+   The home page.
+
+   Deliberately thin. Every measurement here either comes from the tokens in
+   index.css or matches a value the Reem Eleven page already uses — the container
+   (max-w-[1600px] with 1.25rem/3.75rem gutters), the champagne hairline, the
+   display face, the section padding. What is written out below is only the
+   handful of things Tailwind cannot express: the hero's stacked display type,
+   the reveal-hide class, and the two grids that alternate.
+   =========================================================== */
+
+/* Held back until the reveal releases it. Same mechanism, and the same
+   reduced-motion escape, as every other section on the site. */
+.hm-hide {
+  visibility: hidden;
+}
+
+/* --- Hero --------------------------------------------------- */
+
+.hm-hero {
+  position: relative;
+  /* svh, not vh: on a phone the dynamic toolbar makes vh taller than the visible
+     area, which pushes the CTA under the chrome on first paint. */
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+  background-color: hsl(var(--bg));
+}
+
+/* Two scrims, both vertical: a foot that grounds the frame and a head that
+   gives the bar something to sit on — the sky in this photograph is pale, and
+   the wordmark and links are directly on it.
+
+   There is no lateral wash any more. It existed to darken the side the copy was
+   ranged on, and on a centred axis that puts a shadow down one edge of an
+   otherwise symmetrical frame. The vignette does that work instead, radially,
+   which is the only shape that can hold a centre. */
+.hm-hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, hsl(var(--bg) / 0.92) 0%, hsl(var(--bg) / 0.3) 34%, transparent 62%),
+    linear-gradient(to bottom, hsl(var(--bg) / 0.55) 0%, transparent 22%);
+}
+
+/* The brand statement. Sized off the viewport rather than a breakpoint so it
+   scales continuously, and capped so it cannot outgrow the measure on a very
+   wide monitor. Matches the property hero's own clamp. */
+.hm-hero-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 7.4vw, 7rem);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.hm-hero-title > span {
+  display: block;
+}
+
+/* --- Figures row -------------------------------------------- */
+
+.hm-figure-value {
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Development cards -------------------------------------- */
+
+/* A frame, not a card: one hairline and a photograph. No radius, no border on
+   three sides, no shadow — the things the brief rules out are exactly what makes
+   a property look like a SaaS pricing tier. */
+.hm-dev-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: hsl(var(--surface));
+}
+
+.hm-dev-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* The whole card is the link, so the photograph answers to the card's hover
+   rather than to its own. */
+.hm-dev:where(:hover, :focus-within) .hm-dev-frame img {
+  scale: 1.05;
+}
+
+.hm-dev-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, hsl(var(--bg) / 0.75), transparent 55%);
+}
+
+/* A development without a page yet. It is still worth showing — the portfolio is
+   the point — but it must not look pressable. */
+.hm-dev[data-linked='false'] {
+  cursor: default;
+}
+
+.hm-dev[data-linked='false'] .hm-dev-frame img {
+  opacity: 0.72;
+}
+
+/* --- Alternating tenets ------------------------------------- */
+
+.hm-tenet-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background-color: hsl(var(--surface));
+  box-shadow: inset 0 0 0 1px hsl(var(--text) / 0.06);
+}
+
+.hm-tenet-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  /* Both halves on one row: naming only the column lets auto-placement drop the
+     second into a new row, which stacks the pair and doubles the height. */
+  .hm-tenet > * {
+    grid-row: 1;
+  }
+
+  .hm-tenet:nth-child(even) .hm-tenet-figure {
+    grid-column: 1;
+  }
+
+  .hm-tenet:nth-child(even) .hm-tenet-copy {
+    grid-column: 2;
+  }
+
+  .hm-tenet:nth-child(odd) .hm-tenet-figure {
+    grid-column: 2;
+  }
+
+  .hm-tenet:nth-child(odd) .hm-tenet-copy {
+    grid-column: 1;
+  }
+}
+
+/* --- Reduced motion ----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-hide {
+    visibility: visible !important;
+  }
+
+  .hm-dev-frame img,
+  .hm-hero-media img {
+    transition: none;
+  }
+}
+
+/* --- Hero, cinematic ---------------------------------------- */
+
+/* The plate the scroll moves. Separate from the one that drifts on its own
+   clock: two GSAP tweens on one element's transform overwrite each other. */
+.hm-hero-frame {
+  position: absolute;
+  inset: -8% 0;
+  will-change: transform;
+}
+
+.hm-hero-media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.hm-hero-media > img,
+.hm-hero-reel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cross-faded in over the still, so the reel's first frame cannot flash. */
+.hm-hero-reel {
+  opacity: 0;
+  animation: hm-reel-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hm-reel-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* A vignette, drawn separately from the scrims so its geometry is radial rather
+   than linear. It is what stops the frame reading as a flat photograph: the
+   corners fall away and the centre holds. */
+.hm-hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 42%,
+    transparent 0%,
+    transparent 42%,
+    hsl(var(--bg) / 0.45) 82%,
+    hsl(var(--bg) / 0.75) 100%
+  );
+}
+
+.hm-hero-content {
+  position: relative;
+  z-index: 10;
+  /* The scroll fades this out, so it gets its own layer for the duration. */
+  will-change: transform, opacity;
+}
+
+/* The mask each title line rises out of. `clip-path` rather than overflow so
+   the descenders are cut at the line's own box and not at a padding edge. */
+.hm-hero-mask {
+  display: block;
+  overflow: hidden;
+  /* Room for the descenders of the face at this size — without it the tails of
+     a "y" or "p" are shaved by the mask. */
+  padding-bottom: 0.08em;
+}
+
+.hm-hero-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* --- CTAs ---------------------------------------------------- */
+
+/* The lift is on a pseudo-element rather than the button, so the transition
+   cannot fight the entrance tween's transform on the same node. */
+.hm-cta {
+  position: relative;
+  isolation: isolate;
+  transition: color 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hm-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: hsl(var(--text));
+  scale: 1 0;
+  transform-origin: bottom center;
+  transition: scale 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fills from the foot up on hover — the champagne button goes to white, the
+   ghost one goes from a hairline to a solid. */
+.hm-cta:where(:hover, :focus-visible)::before {
+  scale: 1 1;
+}
+
+.hm-cta:focus-visible {
+  outline: 1px solid hsl(var(--champagne));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero-reel {
+    animation: none;
+  }
+
+  .hm-hero-reel {
+    opacity: 1;
+  }
+
+  .hm-cta,
+  .hm-cta::before {
+    transition: none;
+  }
+}
+
+/* --- Hero: centred monumental -------------------------------- */
+
+/* The content is centred in the frame rather than sitting on its floor, so the
+   section stops being bottom-anchored. The cue is absolutely placed against
+   this, which is why it needs the positioning context. */
+.hm-hero-centred {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ground under the middle of the frame.
+ *
+ * The inverse of the vignette, and the thing a centred composition cannot do
+ * without: the brightest part of this photograph is the tower in the centre,
+ * which is exactly where the statement and the standfirst now sit. A vignette
+ * darkens the corners — useful for framing, useless for legibility here — so
+ * this darkens the centre and releases outward, leaving the photograph itself
+ * clear at the edges where nothing is written.
+ *
+ * An ellipse rather than a circle: the type block is far wider than it is tall,
+ * and a circular wash large enough to cover it would darken most of the frame.
+ */
+.hm-hero-centred::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    58% 46% at 50% 46%,
+    hsl(var(--bg) / 0.72) 0%,
+    hsl(var(--bg) / 0.5) 55%,
+    transparent 100%
+  );
+}
+
+.hm-hero-centred .hm-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  /* Clear of the bar at the top and of the cue at the foot. */
+  padding-block: 7rem 6rem;
+}
+
+/* The statement. Larger than the left-aligned version it replaces — a centred
+   axis can carry more, because there is no column beside it to balance against
+   — and capped so two lines still fit a laptop without shrinking the leading.
+   The clamp's shape matches the property hero's own. */
+.hm-hero-centred .hm-hero-title {
+  font-size: clamp(2.5rem, 8.2vw, 7.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+/* The cue: a vertical hairline with a lit length travelling down it, which
+   reads as a direction rather than as a decoration. */
+.hm-hero-cue-v {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 3.5rem;
+  overflow: hidden;
+  background-color: hsl(var(--text) / 0.15);
+}
+
+.hm-hero-cue-v::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, hsl(var(--champagne)), transparent);
+  animation: hm-cue-v 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes hm-cue-v {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 100%;
+  }
+}
+
+/* On a short screen the cue is the first thing to go: it points at content the
+   visitor can already see the top of, and the statement needs the room more. */
+@media (max-height: 620px) {
+  .hm-hero-cue-block {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero-cue-v::after {
+    animation: none;
+  }
+}

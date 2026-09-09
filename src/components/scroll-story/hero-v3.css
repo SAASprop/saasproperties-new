@@ -17,7 +17,7 @@
      this repo, so the display roles fall back to the site's own tokens.
      Drop the .woff2 files in /public/fonts, add @font-face rules, and
      change only these two lines. */
-  --v3-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --v3-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --v3-font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --v3-rule: rgb(255 255 255 / 0.2);
@@ -165,7 +165,7 @@
      27rem against a global fluid root — about 204px at 1440 and 272px at 1920,
      where the two stacked words filled most of the screen. */
   font-size: clamp(2rem, 6.4vw, 7rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 0.85;
   letter-spacing: -0.06em;
   text-transform: uppercase;
@@ -223,7 +223,7 @@
   font-family: var(--v3-font-display);
   font-size: 1.5rem;
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.23;
   letter-spacing: 0.01em;
   text-transform: uppercase;

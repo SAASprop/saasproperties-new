@@ -15,7 +15,7 @@ export default {
         champagne: 'hsl(var(--champagne) / <alpha-value>)',
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'Times New Roman', 'serif'],
         body: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
     },

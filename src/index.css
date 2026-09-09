@@ -3,6 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+  /* The display face is set a step heavier than it was.
+     Cormorant Garamond is an old-style face and is drawn lighter than the
+     Didone it replaced, so the same numeric weight reads thinner on the page.
+     500 is the new normal for display type here; the italic cuts are loaded at
+     400 and 500 and 600 is there for the few places that want more. */
+  .font-display,
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+  }
+
   :root {
     /* Dark theme only — consumed by tailwind.config.js colour tokens. */
     --bg: 0 0% 4%;

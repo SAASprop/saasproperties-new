@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { PROPERTY } from "../../lib/property";
+import { PROPERTY, type Media } from "../../lib/property";
 import { PropertyMedia } from "../PropertyMedia";
 import { useRevealed } from "../../lib/reveal";
 import { useMotionDisabled } from "../../lib/motion";
@@ -11,7 +11,33 @@ import "./hero-v3.css";
 // Both plugins ship free in gsap 3.13+, so no Club install step is involved.
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-export function ScrollStoryV3() {
+/**
+ * Everything the hero needs to render. Both pages supply this shape: the
+ * property page from PROPERTY, the company home page from COMPANY.
+ */
+export interface HeroContent {
+  eyebrow: string;
+  place: { name: string; detail: string };
+  /** Stacked, one line per entry. Two short words is the design intent. */
+  displayLines: readonly string[];
+  name: string;
+  summary: string;
+  scrollHint: string;
+  media: Media;
+}
+
+/** The property's own content, and the default. */
+const PROPERTY_HERO: HeroContent = {
+  eyebrow: PROPERTY.eyebrow,
+  place: PROPERTY.place,
+  displayLines: PROPERTY.displayLines,
+  name: PROPERTY.name,
+  summary: PROPERTY.summary,
+  scrollHint: PROPERTY.scrollHint,
+  media: PROPERTY.primaryMedia,
+};
+
+export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroContent } = {}) {
   const root = useRef<HTMLElement>(null);
   const revealed = useRevealed();
   const reducedMotion = useMotionDisabled();
@@ -126,12 +152,12 @@ export function ScrollStoryV3() {
       // on the copy rather than on the hero the visitor is already looking at.
       ref={root}
       className="hero-v3 full-bleed"
-      aria-label={`${PROPERTY.name} — hero`}
+      aria-label={`${content.name} — hero`}
     >
       <div data-hero="bg" className="hero-v3__bg">
         <div data-hero="img" className="hero-v3__bg-inner">
           <PropertyMedia
-            media={PROPERTY.primaryMedia}
+            media={content.media}
             active
             className="hero-v3__media"
           />
@@ -144,34 +170,42 @@ export function ScrollStoryV3() {
 
       <div className="hero-v3__inner">
         <div data-hero="meta" className="hero-v3__meta">
-          <span>{PROPERTY.eyebrow}</span>
+          <span>{content.eyebrow}</span>
           <span>
-            {PROPERTY.place.name} · {PROPERTY.place.detail}
+            {content.place.name} · {content.place.detail}
           </span>
         </div>
 
         <div className="hero-v3__heading">
           {/* Stacked lines, each its own block so SplitText masks the letters
               per line rather than treating the name as one run. */}
-          {/* <h1 data-hero="title" className="hero-v3__title">
-            {PROPERTY.displayLines.map((line) => (
+          {/* Restored. It had been commented out, which left the page with no
+              <h1> at all — an SEO and accessibility fault, and the reason the
+              display name did not render. The home page needs it outright: its
+              whole job is to say SAAS Properties. */}
+          <h1 data-hero="title" className="hero-v3__title">
+            {content.displayLines.map((line, index) => (
               <span key={line} className="hero-v3__title-line">
                 {line}
+                {/* Invisible — the lines are blocks — but it keeps the
+                    accessible name and the indexed text reading as words rather
+                    than as "SAASProperties". */}
+                {index < content.displayLines.length - 1 ? ' ' : ''}
               </span>
             ))}
-          </h1> */}
+          </h1>
 
           <div data-hero="content" className="hero-v3__right">
             <div>
               <p data-hero="standfirst" className="hero-v3__standfirst">
-                {PROPERTY.name}
+                {content.name}
               </p>
               <p data-hero="body" className="hero-v3__body">
-                {PROPERTY.summary}
+                {content.summary}
               </p>
             </div>
             <div data-hero="scroll" className="hero-v3__scroll">
-              {PROPERTY.scrollHint}
+              {content.scrollHint}
               {/* The travelling rule, which is the part that reads as an
                   instruction. Its own element rather than a pseudo on the
                   parent, so the sweep can be clipped to it without also

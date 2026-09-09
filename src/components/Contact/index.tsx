@@ -89,19 +89,19 @@ const EMPTY: Values = {
 /**
  * Composes a mail draft, used while no form endpoint is configured.
  */
-function mailtoFor(values: Values, dial: string) {
+function mailtoFor(values: Values, dial: string, source: string) {
   const body = [
     `Name: ${values.firstName} ${values.lastName}`.trim(),
     `Email: ${values.email}`,
     values.phone && `Phone: ${dial} ${values.phone}`,
     "",
-    `Enquiry about ${PROPERTY.name}.`,
+    `Enquiry from: ${source}.`,
   ]
     .filter(Boolean)
     .join("\n");
 
   return `mailto:${BRAND.email}?subject=${encodeURIComponent(
-    `${PROPERTY.name} — viewing request`,
+    `${source} — viewing request`,
   )}&body=${encodeURIComponent(body)}`;
 }
 
@@ -132,7 +132,16 @@ const CONTACT_CHANNELS = [
   })),
 ];
 
-export function Contact() {
+export function Contact({
+  /**
+   * What this form is attached to, carried into the enquiry so leads can be
+   * told apart. The property page leaves it at the default; the home page
+   * passes its own.
+   */
+  source = PROPERTY.name,
+}: {
+  source?: string
+} = {}) {
   const root = useRef<HTMLElement>(null);
   const countryRef = useRef<HTMLDivElement>(null);
 
@@ -297,7 +306,7 @@ export function Contact() {
     setStatus("sending");
 
     if (!contact.endpoint) {
-      window.location.href = mailtoFor(values, dial);
+      window.location.href = mailtoFor(values, dial, source);
 
       setStatus("handoff");
       return;

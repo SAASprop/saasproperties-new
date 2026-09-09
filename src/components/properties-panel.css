@@ -1,0 +1,206 @@
+/* ===========================================================
+   The Properties popover.
+
+   Compact by design. This replaced a full-width mega-panel that covered most of
+   the screen for three entries — the luxury is meant to come from proportion
+   and restraint, not from scale, and a menu that swallows the page is neither.
+
+   Two hosts, one set of contents: `data-variant="pop"` is the popover anchored
+   under the nav item, `sheet` is the same list expanded inside the mobile
+   overlay. Only the frame differs, so the typography cannot drift between them.
+   =========================================================== */
+
+.pp {
+  --pp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pp[data-variant='pop'] {
+  /* Narrow enough to read as a card belonging to one word in the bar. Any wider
+     and it starts to look like a section rather than a menu. */
+  width: 20.5rem;
+  padding: 1rem 1rem 0.75rem;
+  background-color: hsl(var(--bg) / 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  /* One hairline all round, and a shadow deep enough to lift it off the page
+     without becoming the thing you notice. */
+  border: 1px solid hsl(var(--text) / 0.1);
+  box-shadow: 0 1.75rem 3.5rem -1.25rem rgb(0 0 0 / 0.85);
+}
+
+.pp[data-variant='sheet'] {
+  padding: 0.25rem 0 1rem;
+}
+
+/* --- Label -------------------------------------------------- */
+
+.pp-label {
+  margin: 0 0 0.75rem;
+  padding-inline: 0.5rem;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: hsl(var(--champagne));
+}
+
+.pp[data-variant='sheet'] .pp-label {
+  padding-inline: 0;
+  margin-bottom: 1rem;
+}
+
+/* --- Rows --------------------------------------------------- */
+
+.pp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.5rem;
+  text-decoration: none;
+  transition: background-color 400ms var(--pp-ease);
+}
+
+.pp-item[data-linked='true'] .pp-row:where(:hover, :focus-visible) {
+  background-color: hsl(var(--text) / 0.05);
+}
+
+.pp-item[data-linked='false'] .pp-row {
+  cursor: default;
+}
+
+.pp-row:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.7);
+  outline-offset: -1px;
+}
+
+/* --- Thumbnail ---------------------------------------------- */
+
+.pp-thumb {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 4.25rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: hsl(var(--surface));
+}
+
+.pp[data-variant='sheet'] .pp-thumb {
+  /* Larger on a phone, where there is width to spare and the photograph is
+     doing more of the work of identifying the building. */
+  width: 6rem;
+}
+
+.pp-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 700ms var(--pp-ease);
+}
+
+.pp-item[data-linked='true'] .pp-row:where(:hover, :focus-visible) .pp-thumb img {
+  scale: 1.08;
+}
+
+.pp-item[data-linked='false'] .pp-thumb img {
+  opacity: 0.55;
+}
+
+/* --- Text --------------------------------------------------- */
+
+.pp-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.pp-name {
+  font-size: 1.0625rem;
+  font-style: normal;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: hsl(var(--text));
+  /* One line: the popover's width is fixed, and a wrapped name would push the
+     rows to different heights. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pp[data-variant='sheet'] .pp-name {
+  font-size: 1.25rem;
+}
+
+.pp-status {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsl(var(--muted));
+}
+
+/* Only the one that can be bought gets the accent — that is the whole point of
+   showing the status at all. */
+.pp-item[data-linked='true'] .pp-status {
+  color: hsl(var(--champagne));
+}
+
+.pp-arrow {
+  flex-shrink: 0;
+  color: hsl(var(--text) / 0.3);
+  transition:
+    color 400ms var(--pp-ease),
+    translate 400ms var(--pp-ease);
+}
+
+.pp-item[data-linked='true'] .pp-row:where(:hover, :focus-visible) .pp-arrow {
+  color: hsl(var(--champagne));
+  translate: 2px -2px;
+}
+
+/* --- The way out -------------------------------------------- */
+
+.pp-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.5rem 0.25rem;
+  border-top: 1px solid hsl(var(--text) / 0.08);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsl(var(--muted));
+  text-decoration: none;
+  transition: color 400ms var(--pp-ease);
+}
+
+.pp-all:where(:hover, :focus-visible) {
+  color: hsl(var(--champagne));
+}
+
+.pp[data-variant='sheet'] .pp-all {
+  padding-inline: 0;
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-thumb img,
+  .pp-arrow,
+  .pp-row,
+  .pp-all {
+    transition: none;
+  }
+}

@@ -1,1 +1,1 @@
-export { ScrollStoryV3 as ScrollStory } from './ScrollStoryV3'
+export { ScrollStoryV3 as ScrollStory, type HeroContent } from './ScrollStoryV3'

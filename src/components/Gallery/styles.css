@@ -118,11 +118,11 @@
 
 .g-title {
   margin: clamp(0.85rem, 1.6vw, 1.4rem) 0 0;
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   /* The floor is low enough that a longer heading than this one
      still fits on a 360px screen without the gutter giving way. */
   font-size: clamp(1.5rem, 6.5vw, 3.5rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-transform: uppercase;

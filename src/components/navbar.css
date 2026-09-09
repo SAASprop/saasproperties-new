@@ -34,3 +34,82 @@
     transition-delay: 0s;
   }
 }
+
+
+/* ===========================================================
+   The travelling light's clip, and the Properties popover.
+   =========================================================== */
+
+/* The pill no longer clips its own overflow, because that also clipped any
+   popover anchored to a link inside it. The light gets this instead: an inset
+   layer with the pill's own radius, which contains the glow and nothing else. */
+.nav-lume-clip {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* The light is positioned against this now rather than against the pill. Same
+   box, so the component's x arithmetic is unchanged. */
+.nav-lume-clip .nav-lume {
+  z-index: auto;
+}
+
+/* The item that owns a popover. Only a positioning context — the item itself
+   still looks and behaves like every other link. */
+.nav-item-anchor {
+  position: relative;
+}
+
+/* The popover. Anchored under its own nav item and centred on it, so it reads
+   as belonging to the word that opened it.
+
+   Held in the DOM and shown by attribute: an exit needs something to animate,
+   and mounting on hover would put the thumbnails on the network at the one
+   moment they cannot afford to be late. */
+.nav-pop {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  /* Clear of the pill's border and its own shadow. */
+  margin-top: 0.85rem;
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% -0.4rem;
+  transition:
+    opacity 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    translate 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 260ms;
+}
+
+.nav-pop[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  transition:
+    opacity 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    translate 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+/* The gap between the item and the panel is dead space to the pointer, which
+   would close the menu on the way down. This bridges it invisibly. */
+.nav-pop::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.85rem;
+  height: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pop {
+    transition-duration: 0s;
+    transition-delay: 0s;
+    translate: -50% 0;
+  }
+}

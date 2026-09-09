@@ -1,15 +1,59 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { BRAND, ENQUIRE, NAV_LINKS } from "../lib/content";
-import { PROPERTY } from "../lib/property";
+import { BRAND, ENQUIRE } from "../lib/content";
 import { SaasLogo } from "./SaasLogo";
+import { PropertiesPanel } from "./PropertiesPanel";
 import "./navbar.css";
 import { useMotionDisabled } from "../lib/motion";
+import { ROUTES } from "../lib/routes";
+import { currentPath, navigate, scrollToId } from "../lib/router";
 
-export function Navbar() {
-  const [activeId, setActiveId] = useState<string>(NAV_LINKS[0].id);
+/** One link in the bar: a label and the section id it scrolls to. */
+export interface NavItem {
+  label: string;
+  id: string;
+  /** Opens a panel on hover instead of only jumping. Currently one exists. */
+  panel?: "properties";
+  /**
+   * Never light up as the active section. For an item that shares a section
+   * with another — Leasing points at the enquiry form, which Contact Us owns —
+   * so the bar cannot show two items lit at once.
+   */
+  noHighlight?: boolean;
+}
+
+/**
+ * The bar, shared by both pages.
+ *
+ * The link list is passed in rather than imported, because the two pages have
+ * different sections. Everything else — the scrolled state, the travelling
+ * light, the active-section highlight, the mobile overlay — is identical and so
+ * lives here once.
+ */
+export function Navbar({
+  links,
+  projectMark,
+}: {
+  links: readonly NavItem[];
+  /** The wordmark on the right. A project page has one; the home page does not. */
+  projectMark?: { src: string; alt: string };
+}) {
+  const [activeId, setActiveId] = useState<string>(links[0].id);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  /** Which drop panel is open on desktop, if any. */
+  const [panel, setPanel] = useState<string | null>(null);
+  /** Whether the panel is expanded inside the mobile overlay. */
+  const [sheetOpen, setSheetOpen] = useState(false);
+  /**
+   * Closing is delayed; opening is not.
+   *
+   * Without the delay the panel shuts the instant the pointer crosses the gap
+   * between the nav item and the plate below it, which on a diagonal path is
+   * every time. 140ms is long enough to cross and short enough that it never
+   * feels stuck open.
+   */
+  const closeTimer = useRef(0);
   const reducedMotion = useMotionDisabled();
 
   /** The pill, and the pool of light that travels inside it. */
@@ -65,6 +109,23 @@ export function Navbar() {
     });
   };
 
+  const openPanel = (name: string) => {
+    window.clearTimeout(closeTimer.current);
+    setPanel(name);
+  };
+
+  const closePanelSoon = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setPanel(null), 140);
+  };
+
+  const closePanelNow = () => {
+    window.clearTimeout(closeTimer.current);
+    setPanel(null);
+  };
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
   const onPillLeave = () => {
     const lume = lumeRef.current;
     if (!lume) return;
@@ -96,7 +157,10 @@ export function Navbar() {
    * lit, and at the foot of the page the last section is the only candidate.
    */
   useEffect(() => {
-    const ids = [...NAV_LINKS.map(({ id }) => id), ENQUIRE.targetId];
+    const ids = [
+      ...links.filter(({ noHighlight }) => !noHighlight).map(({ id }) => id),
+      ENQUIRE.targetId,
+    ];
     let frame = 0;
 
     const measure = () => {
@@ -128,7 +192,7 @@ export function Navbar() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [links]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 100);
@@ -146,25 +210,37 @@ export function Navbar() {
   }, [menuOpen]);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !panel) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      window.clearTimeout(closeTimer.current);
+      setPanel(null);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
+  }, [menuOpen, panel]);
 
-  /** Both marks return to the hero, which is the top of the page. */
-  const toHero = () => {
+  /**
+   * The house mark. On the home page it returns to the top; from anywhere else
+   * it goes home, which is what a brand mark is expected to do.
+   */
+  const toBrandHome = () => {
     setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    if (currentPath() === ROUTES.home) {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      return;
+    }
+    navigate(ROUTES.home);
   };
 
   const scrollTo = (id: string) => {
     setMenuOpen(false);
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setSheetOpen(false);
+    closePanelNow();
+    // Via the router's helper: the target may be in the below-fold chunk, which
+    // is mounted on idle, so it can be a few frames behind the press.
+    scrollToId(id);
   };
 
   return (
@@ -211,7 +287,7 @@ export function Navbar() {
 
             <button
               type="button"
-              onClick={toHero}
+              onClick={toBrandHome}
               className="flex shrink-0 items-center"
               aria-label={`${BRAND.name} — back to the top`}
             >
@@ -223,31 +299,73 @@ export function Navbar() {
             ref={pillRef}
             onPointerMove={onPillMove}
             onPointerLeave={onPillLeave}
-            className={`relative isolate hidden shrink-0 items-center gap-1 overflow-hidden rounded-full border px-2 py-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ease-out lg:flex ${
+            className={`relative isolate hidden shrink-0 items-center gap-1 rounded-full border px-2 py-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ease-out lg:flex ${
               scrolled
                 ? "border-white/15 bg-surface/90 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.9)]"
                 : "border-stroke bg-surface/70 shadow-none"
             }`}
           >
-            {/* Clipped to the pill by its overflow, so the light never spills
-                onto the page either side of the bar. */}
-            <span ref={lumeRef} className="nav-lume" aria-hidden="true" />
+            {/* The light, inside its own clip. The pill used to do the
+                clipping, but that also cut off the Properties popover — a
+                dropdown has to escape its parent by definition. */}
+            <span className="nav-lume-clip" aria-hidden="true">
+              <span ref={lumeRef} className="nav-lume" />
+            </span>
 
-            {NAV_LINKS.map((link) => (
-              <button
-                key={link.id}
-                type="button"
-                onClick={() => scrollTo(link.id)}
-                className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition-colors duration-300 ${
-                  activeId === link.id
-                    ? "text-text"
-                    : "text-muted hover:text-text"
-                }`}
-                aria-current={activeId === link.id ? "true" : undefined}
-              >
-                {link.label}
-              </button>
-            ))}
+            {links.map((link) => {
+              const lit = !link.noHighlight && activeId === link.id;
+              const opens = Boolean(link.panel);
+
+              if (opens) {
+                return (
+                  <div
+                    key={link.id}
+                    className="nav-item-anchor"
+                    onPointerEnter={() => openPanel(link.panel as string)}
+                    onPointerLeave={closePanelSoon}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => scrollTo(link.id)}
+                      onFocus={() => openPanel(link.panel as string)}
+                      aria-expanded={panel === link.panel}
+                      aria-haspopup="true"
+                      className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition-colors duration-300 ${
+                        panel === link.panel ? "text-text" : "text-muted hover:text-text"
+                      }`}
+                    >
+                      {link.label}
+                    </button>
+
+                    {/* Anchored to the item rather than to the bar, so it sits
+                        directly under the word that opened it. Always rendered
+                        and shown by attribute: mounting on hover would put the
+                        thumbnails on the network at the one moment they cannot
+                        afford to be late. */}
+                    <div
+                      className="nav-pop"
+                      data-open={panel === link.panel ? "true" : "false"}
+                    >
+                      <PropertiesPanel variant="pop" onNavigate={closePanelNow} />
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => scrollTo(link.id)}
+                  className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition-colors duration-300 ${
+                    lit ? "text-text" : "text-muted hover:text-text"
+                  }`}
+                  aria-current={lit ? "true" : undefined}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
             <button
               type="button"
               onClick={() => scrollTo(ENQUIRE.targetId)}
@@ -264,28 +382,38 @@ export function Navbar() {
             </button>
           </div>
 
-          {/* Right: the property's own mark, at both sizes. It is the far edge
+          {/* Right: the project's own mark, at both sizes. It is the far edge
               of the bar on desktop too — past the links rather than beside
-              them — so the two marks bookend the row. */}
-          <button
-            type="button"
-            onClick={toHero}
-            className="flex shrink-0 items-center"
-            aria-label={`${PROPERTY.name} — back to the top`}
-          >
-            {/* Already white on transparency, so it needs no recolouring. Eager,
-                not lazy: it is above the fold and a lazy fetch would leave a gap
-                on first paint. */}
-            <img
-              src={PROPERTY.logo}
-              alt=""
-              aria-hidden="true"
-              width={896}
-              height={164}
-              className="h-5 w-auto sm:h-6"
-            />
-          </button>
+              them — so the two marks bookend the row.
+
+              Only on a project page. On the company home page there is no one
+              project to name, and showing Reem Eleven's wordmark there would
+              claim the whole house was that one building. An empty span keeps
+              the row's three-part balance so the pill stays centred. */}
+          {projectMark ? (
+            <button
+              type="button"
+              onClick={() => scrollTo("overview")}
+              className="flex shrink-0 items-center"
+              aria-label={`${projectMark.alt} — jump to the overview`}
+            >
+              {/* Already white on transparency, so it needs no recolouring.
+                  Eager, not lazy: it is above the fold and a lazy fetch would
+                  leave a gap on first paint. */}
+              <img
+                src={projectMark.src}
+                alt=""
+                aria-hidden="true"
+                width={896}
+                height={164}
+                className="h-5 w-auto sm:h-6"
+              />
+            </button>
+          ) : (
+            <span className="h-5 w-11 shrink-0 sm:h-6 lg:w-0" aria-hidden="true" />
+          )}
         </nav>
+
       </header>
 
       {/*
@@ -310,20 +438,47 @@ export function Navbar() {
                 Same gutters as the nav itself: the links start on exactly the
                 vertical of the button that opened them. */}
             <div className="flex min-h-full flex-col justify-center gap-1 px-5 pb-12 pt-28 md:px-[3.75rem]">
-              {[...NAV_LINKS, { id: ENQUIRE.targetId, label: ENQUIRE.label }].map(
-                (link) => (
-                  <button
-                    key={link.id}
-                    type="button"
-                    onClick={() => scrollTo(link.id)}
-                    // Sized against the viewport's height rather than a
-                    // breakpoint: what runs out on a short screen is vertical
-                    // room, and no width-based step can see that.
-                    className="py-2 text-left font-display text-[clamp(1.75rem,6.5vh,2.25rem)] italic leading-tight text-text"
-                  >
-                    {link.label}
-                  </button>
-                ),
+              {[...links, { id: ENQUIRE.targetId, label: ENQUIRE.label } as NavItem].map(
+                (link) =>
+                  link.panel ? (
+                    // Properties expands in place rather than opening a second
+                    // overlay: a menu that replaces a menu loses the visitor's
+                    // place, and there is only one panel to show.
+                    <div key={link.id}>
+                      <button
+                        type="button"
+                        onClick={() => setSheetOpen((open) => !open)}
+                        aria-expanded={sheetOpen}
+                        className="flex w-full items-center justify-between gap-4 py-2 text-left font-display text-[clamp(1.75rem,6.5vh,2.25rem)] italic leading-tight text-text"
+                      >
+                        {link.label}
+                        <span
+                          aria-hidden="true"
+                          className={`text-champagne transition-transform duration-300 ${
+                            sheetOpen ? "rotate-45" : ""
+                          }`}
+                        >
+                          +
+                        </span>
+                      </button>
+
+                      {sheetOpen && (
+                        <PropertiesPanel variant="sheet" onNavigate={() => setMenuOpen(false)} />
+                      )}
+                    </div>
+                  ) : (
+                    <button
+                      key={link.id}
+                      type="button"
+                      onClick={() => scrollTo(link.id)}
+                      // Sized against the viewport's height rather than a
+                      // breakpoint: what runs out on a short screen is vertical
+                      // room, and no width-based step can see that.
+                      className="py-2 text-left font-display text-[clamp(1.75rem,6.5vh,2.25rem)] italic leading-tight text-text"
+                    >
+                      {link.label}
+                    </button>
+                  ),
               )}
         </div>
       </div>
