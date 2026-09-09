@@ -20,7 +20,15 @@ export interface HeroContent {
   place: { name: string; detail: string };
   /** Stacked, one line per entry. Two short words is the design intent. */
   displayLines: readonly string[];
+  /** The accessible name of the section, and the standfirst above the summary. */
   name: string;
+  /**
+   * Set false where `name` would only restate the display lines. On the property
+   * page "Reem Eleven" under "REEM / ELEVEN" reads as a subtitle because the
+   * title is split across two lines; on the home page the same line under "SAAS
+   * / PROPERTIES" just reads as the words printed twice.
+   */
+  standfirst?: boolean;
   summary: string;
   scrollHint: string;
   media: Media;
@@ -56,13 +64,19 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
         mask: "chars",
       });
 
-      const standfirstSplit = new SplitText('[data-hero="standfirst"]', {
-        type: "words",
-        wordsClass: "v3-word",
-      });
+      // The home page renders no standfirst (see `standfirst` in HeroContent),
+      // so this can legitimately match nothing. Guarded rather than left to
+      // resolve empty: SplitText survives that, but the tween below then warns
+      // "GSAP target not found" on every load.
+      const standfirstEl = root.current?.querySelector('[data-hero="standfirst"]');
+      const standfirstWords = standfirstEl
+        ? new SplitText(standfirstEl, { type: "words", wordsClass: "v3-word" })
+        : null;
 
       gsap.set(titleSplit.chars, { yPercent: 100 });
-      gsap.set(standfirstSplit.words, { opacity: 0, y: 30, rotationX: -45 });
+      if (standfirstWords) {
+        gsap.set(standfirstWords.words, { opacity: 0, y: 30, rotationX: -45 });
+      }
       gsap.set('[data-hero="body"]', { opacity: 0, y: 40 });
       gsap.set('[data-hero="scroll"]', { opacity: 0, y: 20 });
       gsap.set('[data-hero="meta"]', { opacity: 0, y: -20 });
@@ -74,18 +88,23 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
       // begin to appear until 1.2s in. On a phone that landed on top of the
       // script cost and put LCP past four seconds. The whole entrance now
       // resolves in about half the time and still reads as choreography.
-      gsap
+      const intro = gsap
         .timeline({ defaults: { ease: "power3.out" } })
         .to(
           titleSplit.chars,
           { yPercent: 0, duration: 1.1, stagger: { each: 0.045 } },
           0.05,
-        )
-        .to(
-          standfirstSplit.words,
+        );
+
+      if (standfirstWords) {
+        intro.to(
+          standfirstWords.words,
           { opacity: 1, y: 0, rotationX: 0, duration: 0.8, stagger: 0.025 },
           0.35,
-        )
+        );
+      }
+
+      intro
         .to('[data-hero="body"]', { opacity: 1, y: 0, duration: 0.75 }, 0.5)
         .to('[data-hero="scroll"]', { opacity: 1, y: 0, duration: 0.7 }, 0.95)
         .to('[data-hero="meta"]', { opacity: 1, y: 0, duration: 0.7 }, 0.8);
@@ -139,7 +158,7 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
 
       return () => {
         titleSplit.revert();
-        standfirstSplit.revert();
+        standfirstWords?.revert();
       };
     }, root);
 
@@ -197,9 +216,11 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
 
           <div data-hero="content" className="hero-v3__right">
             <div>
-              <p data-hero="standfirst" className="hero-v3__standfirst">
-                {content.name}
-              </p>
+              {content.standfirst !== false && (
+                <p data-hero="standfirst" className="hero-v3__standfirst">
+                  {content.name}
+                </p>
+              )}
               <p data-hero="body" className="hero-v3__body">
                 {content.summary}
               </p>

@@ -330,8 +330,12 @@ export function Navbar({
                       onFocus={() => openPanel(link.panel as string)}
                       aria-expanded={panel === link.panel}
                       aria-haspopup="true"
+                      aria-current={lit ? "true" : undefined}
+                      // Lit while its own section is in view, and while its panel
+                      // is open. Reading only the panel state left this the one
+                      // item in the bar that never marked its section.
                       className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition-colors duration-300 ${
-                        panel === link.panel ? "text-text" : "text-muted hover:text-text"
+                        lit || panel === link.panel ? "text-text" : "text-muted hover:text-text"
                       }`}
                     >
                       {link.label}

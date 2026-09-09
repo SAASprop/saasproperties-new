@@ -95,7 +95,7 @@ export const PROPERTY_NAV = [
  */
 export const HOME_NAV = [
   { label: "About Us", id: "about" },
-  { label: "Properties", id: "developments", panel: "properties" },
+  { label: "Properties", id: "properties", panel: "properties" },
   { label: "Leasing", id: "contact", noHighlight: true },
 ] as const;
 

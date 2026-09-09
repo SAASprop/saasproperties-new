@@ -29,13 +29,21 @@
 }
 
 .pp[data-variant='sheet'] {
-  padding: 0.25rem 0 1rem;
+  padding: 0.25rem 0 0.5rem;
 }
 
-/* --- Label -------------------------------------------------- */
+/* --- Groups ------------------------------------------------- */
 
-.pp-label {
-  margin: 0 0 0.75rem;
+/* One block per emirate. The hairline between them is what makes two lists read
+   as one panel rather than as two panels stacked. */
+.pp-group + .pp-group {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid hsl(var(--text) / 0.08);
+}
+
+.pp-place {
+  margin: 0 0 0.5rem;
   padding-inline: 0.5rem;
   font-size: 9px;
   font-weight: 500;
@@ -44,9 +52,9 @@
   color: hsl(var(--champagne));
 }
 
-.pp[data-variant='sheet'] .pp-label {
+.pp[data-variant='sheet'] .pp-place {
   padding-inline: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 /* --- Rows --------------------------------------------------- */
@@ -88,7 +96,7 @@
   position: relative;
   display: block;
   flex-shrink: 0;
-  width: 4.25rem;
+  width: 3.75rem;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background-color: hsl(var(--surface));
@@ -96,8 +104,10 @@
 
 .pp[data-variant='sheet'] .pp-thumb {
   /* Larger on a phone, where there is width to spare and the photograph is
-     doing more of the work of identifying the building. */
-  width: 6rem;
+     doing more of the work of identifying the building — but only as large as
+     lets all five rows and the rest of the menu share one screen. At 6rem the
+     expanded list pushed Leasing and Contact Us below the fold. */
+  width: 4.5rem;
 }
 
 .pp-thumb img {
@@ -118,15 +128,9 @@
 
 /* --- Text --------------------------------------------------- */
 
-.pp-text {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
 .pp-name {
+  flex: 1;
+  min-width: 0;
   font-size: 1.0625rem;
   font-style: normal;
   line-height: 1.15;
@@ -140,20 +144,7 @@
 }
 
 .pp[data-variant='sheet'] .pp-name {
-  font-size: 1.25rem;
-}
-
-.pp-status {
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: hsl(var(--muted));
-}
-
-/* Only the one that can be bought gets the accent — that is the whole point of
-   showing the status at all. */
-.pp-item[data-linked='true'] .pp-status {
-  color: hsl(var(--champagne));
+  font-size: 1.125rem;
 }
 
 .pp-arrow {
@@ -193,7 +184,7 @@
 
 .pp[data-variant='sheet'] .pp-all {
   padding-inline: 0;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
