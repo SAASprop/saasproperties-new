@@ -1,0 +1,369 @@
+/* ===========================================================
+   The portfolio rail.
+
+   Sized to hold one screen: the plate's width is capped against the viewport's
+   height as well as its width, so a short laptop gets shorter plates rather than
+   a section taller than the screen. At 1280×720 the whole section lands just
+   under 720px; at 1440×900, around 790px.
+   =========================================================== */
+
+.pf-section {
+  /* The container's side gutter, and the offset that lines the rail's first
+     plate up with it once the 1600px container starts centring. */
+  --pf-gutter: 1.25rem;
+  --pf-inset: max(var(--pf-gutter), calc((100vw - 1600px) / 2 + var(--pf-gutter)));
+  --pf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  padding-block: clamp(3.25rem, 5vw, 5rem);
+  background-color: hsl(var(--bg));
+}
+
+@media (min-width: 768px) {
+  .pf-section {
+    --pf-gutter: 3.75rem;
+  }
+}
+
+/* --- Header ------------------------------------------------- */
+
+.pf-head {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.pf-aside {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.pf-controls {
+  display: none;
+  flex-shrink: 0;
+  gap: 0.625rem;
+}
+
+/* Arrows are for a mouse. On a phone the rail is a swipe, and two small
+   buttons beside the heading would only be something to mis-tap. */
+@media (min-width: 768px) {
+  .pf-controls {
+    display: flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pf-head {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: 2rem;
+  }
+}
+
+.pf-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid hsl(var(--text) / 0.2);
+  color: hsl(var(--text));
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 400ms var(--pf-ease),
+    border-color 400ms var(--pf-ease),
+    color 400ms var(--pf-ease),
+    opacity 400ms var(--pf-ease);
+}
+
+@media (hover: hover) {
+  .pf-arrow:hover:not(:disabled) {
+    background-color: hsl(var(--text));
+    border-color: hsl(var(--text));
+    color: hsl(var(--bg));
+  }
+}
+
+.pf-arrow:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.8);
+  outline-offset: 3px;
+}
+
+.pf-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* --- The rail ------------------------------------------------ */
+
+.pf-rail {
+  /* Full-bleed out of the 1600px shell. */
+  width: 100vw;
+  margin: clamp(2rem, 3.25vw, 3.25rem) 0 0 calc(50% - 50vw);
+  padding: 0 var(--pf-inset);
+  scroll-padding-inline: var(--pf-inset);
+
+  display: flex;
+  gap: clamp(0.625rem, 1.1vw, 1.125rem);
+  list-style: none;
+
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  outline: none;
+}
+
+.pf-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Proximity on desktop: a trackpad flick should land on a plate, but a slow
+   deliberate scroll should be allowed to rest between two. */
+@media (min-width: 1024px) {
+  .pf-rail {
+    scroll-snap-type: x proximity;
+  }
+}
+
+/* Snapping fights every pixel of a drag, so it is off for the drag's duration
+   and the component settles the rail onto a plate when it ends. */
+.pf-rail[data-dragging='true'] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.pf-rail[data-dragging='true'] .pf-card {
+  pointer-events: none;
+}
+
+/* Keyboard focus lands on the rail itself; show it on the plates' edge rather
+   than as a box around a full-bleed strip. */
+.pf-rail:focus-visible .pf-frame {
+  box-shadow: inset 0 0 0 1px hsl(var(--champagne) / 0.35);
+}
+
+.pf-item {
+  flex: 0 0 auto;
+  /* Width from the smaller of the viewport's width and height: the second term
+     is what keeps the section inside a short laptop screen. */
+  width: clamp(14rem, min(20vw, 32svh), 22rem);
+  scroll-snap-align: start;
+  visibility: hidden;
+}
+
+@media (max-width: 767px) {
+  .pf-item {
+    width: 68vw;
+  }
+}
+
+.pf-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  -webkit-user-drag: none;
+}
+
+.pf-item[data-linked='false'] .pf-card {
+  cursor: inherit;
+}
+
+.pf-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: hsl(var(--surface));
+}
+
+.pf-media {
+  will-change: transform;
+  /* The drag must move the rail, not pick the photograph up. */
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* A hairline that draws around the plate on hover, and only on the one that
+   can be opened. */
+.pf-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px hsl(var(--champagne) / 0);
+  transition: box-shadow 600ms var(--pf-ease);
+}
+
+.pf-item[data-linked='true'] .pf-card:where(:hover, :focus-visible) .pf-frame::after {
+  box-shadow: inset 0 0 0 1px hsl(var(--champagne) / 0.55);
+}
+
+/* "View project", rising into the foot of the linked plate on hover. */
+.pf-cta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.5rem 1rem 0.9rem;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--text));
+  background: linear-gradient(to top, hsl(var(--bg) / 0.85), transparent);
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity 500ms var(--pf-ease),
+    translate 500ms var(--pf-ease);
+}
+
+.pf-card:focus-visible .pf-cta {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* On touch, the rail is swiped, and a swipe that starts on Reem Eleven would
+   otherwise leave its "View project" band stuck on. */
+@media (hover: hover) {
+  .pf-card:hover .pf-cta {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.pf-card:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.7);
+  outline-offset: 4px;
+}
+
+/* --- Name --------------------------------------------------- */
+
+.pf-meta {
+  display: block;
+  margin-top: 1rem;
+}
+
+.pf-place {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: hsl(var(--champagne));
+}
+
+.pf-idx {
+  letter-spacing: 0.1em;
+  color: hsl(var(--text) / 0.3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-name {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 1.1875rem;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: hsl(var(--text));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 1440px) {
+  .pf-name {
+    font-size: 1.375rem;
+  }
+}
+
+/* --- Progress ------------------------------------------------ */
+
+/* Its fill is as wide as the share of the rail in view, and slides along as
+   the rail moves — a scrollbar in effect, drawn as a hairline. */
+.pf-progress {
+  position: relative;
+  height: 1px;
+  margin-top: clamp(1.5rem, 2.5vw, 2.25rem);
+  background-color: hsl(var(--text) / 0.1);
+  transform-origin: left center;
+}
+
+.pf-progress-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background-color: hsl(var(--text) / 0.7);
+  transition:
+    left 120ms linear,
+    width 300ms var(--pf-ease);
+}
+
+/* --- Reduced motion ------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-item {
+    visibility: visible !important;
+  }
+
+  .pf-arrow,
+  .pf-cta,
+  .pf-frame::after,
+  .pf-progress-fill {
+    transition: none;
+  }
+}
+
+/* --- The way to the full list ------------------------------------ */
+
+.pf-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding-bottom: 0.25rem;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--text));
+  text-decoration: none;
+  /* The same growing rule as the Projects page's text buttons. */
+  background-image: linear-gradient(hsl(var(--champagne)), hsl(var(--champagne)));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 600ms var(--pf-ease);
+}
+
+.pf-all svg {
+  color: hsl(var(--champagne));
+  transition: translate 500ms var(--pf-ease);
+}
+
+.pf-all:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.8);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .pf-all:hover {
+    background-size: 100% 1px;
+  }
+
+  .pf-all:hover svg {
+    translate: 2px -2px;
+  }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { scrollPageTo } from './smooth-scroll'
 
 /**
  * A router for two pages.
@@ -58,7 +59,9 @@ export function navigate(path: string, options: { hash?: string; replace?: boole
   window.dispatchEvent(new CustomEvent(NAVIGATED))
 
   if (options.hash) scrollToId(options.hash)
-  else if (changing) window.scrollTo({ top: 0, behavior: 'auto' })
+  // Immediate, and through Lenis when it is running: a native jump would leave
+  // Lenis easing back towards the old page's position.
+  else if (changing) scrollPageTo(0, { immediate: true })
 }
 
 function normalise(path: string): string {
@@ -93,23 +96,66 @@ export function scrollToId(id: string, timeoutMs = 4000) {
    * So this re-checks and re-aims until the target is where it should be, or
    * until the budget runs out.
    */
+  /**
+   * The visitor takes over the moment they scroll for themselves. Without this
+   * the loop kept re-aiming for its whole budget and dragged the page back
+   * against their wheel.
+   */
+  let cancelled = false
+  const INPUTS = ['wheel', 'touchstart', 'keydown'] as const
+  const cancel = () => {
+    cancelled = true
+    INPUTS.forEach((type) => window.removeEventListener(type, cancel))
+  }
+  INPUTS.forEach((type) => window.addEventListener(type, cancel, { passive: true }))
+
   const settle = () => {
+    if (cancelled) return
     const el = document.getElementById(id)
+    const inBudget = performance.now() - start < timeoutMs
 
     if (!el) {
-      if (performance.now() - start < timeoutMs) requestAnimationFrame(settle)
+      if (inBudget) requestAnimationFrame(settle)
+      else cancel()
       return
     }
 
-    const top = el.getBoundingClientRect().top
-    if (Math.abs(top) <= TOLERANCE) return
+    // Measured against the section's scroll-margin, which is where
+    // scrollIntoView actually leaves it. Measured against 0, a section with the
+    // site's 6rem margin could never count as arrived, so the loop never ended.
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+    const top = el.getBoundingClientRect().top - margin
+    if (Math.abs(top) <= TOLERANCE) {
+      cancel()
+      return
+    }
 
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    // Re-aimed when the destination has moved — a lazy section mounting above
+    // it, an image decoding — or when the page has stopped short of it, which
+    // is what happens when the first scroll is swallowed: arriving from
+    // another page, it is issued while that page's loader still holds the
+    // scroll. Re-issuing a scroll that is still travelling would restart its
+    // ease mid-flight and make it stutter, so a moving page is left alone.
+    const destination = Math.round(el.getBoundingClientRect().top + window.scrollY - margin)
+    const moved = Math.abs(window.scrollY - lastY) > 1
+    lastY = window.scrollY
+    if (aimedAt === null || Math.abs(destination - aimedAt) > TOLERANCE || !moved) {
+      aimedAt = destination
+      // Through the shared helper, so with Lenis running the scripted scroll
+      // and the visitor's wheel share one easing instead of fighting. Given as
+      // a number, already net of the margin: handed the element, Lenis applies
+      // the scroll-margin itself, and with an offset on top the section landed
+      // a whole margin too low.
+      scrollPageTo(destination)
+    }
 
-    // Long enough for a smooth scroll to finish before the next look, so this
-    // measures the result rather than fighting the animation.
-    if (performance.now() - start < timeoutMs) window.setTimeout(settle, 350)
+    if (inBudget) window.setTimeout(settle, 350)
+    else cancel()
   }
+  /** Where the last scroll was sent, in page coordinates. */
+  let aimedAt: number | null = null
+  /** The page's position at the previous pass, to tell travelling from stalled. */
+  let lastY = -1
 
   requestAnimationFrame(settle)
 }

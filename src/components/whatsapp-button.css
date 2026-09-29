@@ -1,0 +1,189 @@
+/* ===========================================================
+   The floating WhatsApp button. See WhatsAppButton.tsx.
+   =========================================================== */
+
+.wa-float {
+  /* WhatsApp's own green, #25D366, and a deeper shade for the gradient's foot.
+     Held here rather than in the site's tokens: it is a third party's mark,
+     not a colour this brand uses anywhere else. */
+  --wa-green: 142 70% 49%;
+  --wa-green-deep: 150 74% 37%;
+  --wa-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  /* Under the mobile menu (z-40) and the loading screen, over the page. */
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+
+  /* Waits below its resting place, invisible, until the curtain lifts. */
+  opacity: 0;
+  translate: 0 1.25rem;
+  scale: 0.85;
+  pointer-events: none;
+  transition:
+    opacity 700ms var(--wa-ease),
+    translate 900ms var(--wa-ease),
+    scale 900ms var(--wa-ease);
+}
+
+@media (min-width: 768px) {
+  .wa-float {
+    left: 1.75rem;
+    bottom: 1.75rem;
+  }
+}
+
+/* In view once the visitor is past the hero's opening frame — and whenever a
+   keyboard lands on it, so a focused link is never invisible. */
+.wa-float[data-ready='true'],
+.wa-float:focus-visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  pointer-events: auto;
+}
+
+/* --- The disc ------------------------------------------------ */
+
+.wa-float-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, hsl(var(--wa-green)) 0%, hsl(var(--wa-green-deep)) 100%);
+  /* Two shadows: a tight one that seats it on the page, and a wide, faintly
+     green one that lifts it off. A single black drop-shadow on a dark page
+     just disappears. */
+  box-shadow:
+    0 0.35rem 0.9rem rgb(0 0 0 / 0.45),
+    0 0.75rem 2.25rem -0.5rem hsl(var(--wa-green) / 0.45),
+    inset 0 1px 0 hsl(0 0% 100% / 0.25);
+  transition:
+    translate 500ms var(--wa-ease),
+    box-shadow 500ms var(--wa-ease);
+}
+
+.wa-float-glyph {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+/* The ring. It sends out from the disc and fades, once every five seconds —
+   enough to be noticed in the corner of the eye, rare enough not to nag. */
+.wa-float-disc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid hsl(var(--wa-green) / 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wa-float[data-ready='true'] .wa-float-disc::after {
+  animation: wa-ring 5s var(--wa-ease) 1.2s infinite;
+}
+
+@keyframes wa-ring {
+  0% {
+    opacity: 0.75;
+    scale: 1;
+  }
+  40% {
+    opacity: 0;
+    scale: 1.65;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.65;
+  }
+}
+
+/* --- The label ----------------------------------------------- */
+
+/* Dark glass in the site's own type, so the green is the only foreign thing
+   about the button. Hidden until hover — the disc alone is the mark. */
+.wa-float-label {
+  padding: 0.7rem 1rem;
+  border: 1px solid hsl(var(--text) / 0.12);
+  background-color: hsl(var(--bg) / 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: hsl(var(--text));
+  opacity: 0;
+  translate: -0.5rem 0;
+  pointer-events: none;
+  transition:
+    opacity 400ms var(--wa-ease),
+    translate 500ms var(--wa-ease);
+}
+
+/* Only where there is a pointer. On a touch screen :hover sticks after the tap,
+   and the tap is already leaving for WhatsApp. */
+@media (hover: hover) {
+  .wa-float:hover .wa-float-disc {
+    translate: 0 -3px;
+    box-shadow:
+      0 0.6rem 1.25rem rgb(0 0 0 / 0.5),
+      0 1rem 2.75rem -0.5rem hsl(var(--wa-green) / 0.6),
+      inset 0 1px 0 hsl(0 0% 100% / 0.25);
+  }
+
+  .wa-float:hover .wa-float-label {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* The ring is a call for attention; once the pointer is on it, it has it. */
+  .wa-float:hover .wa-float-disc::after {
+    animation: none;
+  }
+}
+
+.wa-float:focus-visible {
+  outline: none;
+}
+
+.wa-float:focus-visible .wa-float-disc {
+  box-shadow:
+    0 0 0 2px hsl(var(--bg)),
+    0 0 0 4px hsl(var(--text)),
+    0 0.35rem 0.9rem rgb(0 0 0 / 0.45);
+}
+
+.wa-float:focus-visible .wa-float-label {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float,
+  .wa-float-disc,
+  .wa-float-label {
+    transition: none;
+  }
+
+  .wa-float,
+  .wa-float[data-ready='true'] {
+    translate: none;
+    scale: none;
+  }
+
+  .wa-float[data-ready='true'] .wa-float-disc::after {
+    animation: none;
+  }
+}

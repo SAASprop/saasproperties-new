@@ -35,8 +35,12 @@
     --accent-to: #4e85bf;
   }
 
+  /* No `scroll-behavior: smooth` here, deliberately. It re-eases every scroll
+     position a script sets, which breaks GSAP's snapping on the pinned Legacy
+     timeline — the snap tween is smoothed a second time and never arrives. In-
+     page links go through scrollToId() in lib/router instead, which asks for
+     smooth scrolling explicitly and also re-aims as lazy sections mount. */
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -44,13 +48,6 @@
     @apply bg-bg font-body text-text antialiased;
     margin: 0;
     overflow-x: hidden;
-  }
-
-  /* Users who ask for less motion get no smooth-scroll hijacking either. */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 
   /* Keep anchor targets clear of the fixed navbar. */

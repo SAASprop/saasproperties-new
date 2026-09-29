@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,7 +9,9 @@ import { SocialGlyph } from "./SocialGlyph";
 import { useMotionDisabled } from "../../lib/motion";
 
 import "./styles.css";
-import { FLAGS, type FlagIso } from "./flags";
+import { CountryDialSelect } from "./CountryDialSelect";
+import { COUNTRIES, type Country } from "./countries";
+import { sendEnquiry } from "../../lib/enquiry";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,33 +48,6 @@ const FIELDS = [
   },
 ] as const;
 
-/**
- * Countries shown in the selector.
- *
- * Gulf / primary markets are intentionally placed first.
- */
-const COUNTRIES = [
-  { iso: "ae", name: "United Arab Emirates", dial: "+971" },
-  { iso: "sa", name: "Saudi Arabia", dial: "+966" },
-  { iso: "qa", name: "Qatar", dial: "+974" },
-  { iso: "kw", name: "Kuwait", dial: "+965" },
-  { iso: "bh", name: "Bahrain", dial: "+973" },
-  { iso: "om", name: "Oman", dial: "+968" },
-
-  { iso: "gb", name: "United Kingdom", dial: "+44" },
-  { iso: "us", name: "United States", dial: "+1" },
-  { iso: "in", name: "India", dial: "+91" },
-  { iso: "pk", name: "Pakistan", dial: "+92" },
-  { iso: "eg", name: "Egypt", dial: "+20" },
-  { iso: "jo", name: "Jordan", dial: "+962" },
-  { iso: "lb", name: "Lebanon", dial: "+961" },
-  { iso: "tr", name: "Türkiye", dial: "+90" },
-  { iso: "ru", name: "Russia", dial: "+7" },
-  { iso: "cn", name: "China", dial: "+86" },
-  { iso: "de", name: "Germany", dial: "+49" },
-  { iso: "fr", name: "France", dial: "+33" },
-] as const;
-
 type FieldName = (typeof FIELDS)[number]["name"] | "phone";
 
 type Values = Record<FieldName, string>;
@@ -85,25 +60,6 @@ const EMPTY: Values = {
   email: "",
   phone: "",
 };
-
-/**
- * Composes a mail draft, used while no form endpoint is configured.
- */
-function mailtoFor(values: Values, dial: string, source: string) {
-  const body = [
-    `Name: ${values.firstName} ${values.lastName}`.trim(),
-    `Email: ${values.email}`,
-    values.phone && `Phone: ${dial} ${values.phone}`,
-    "",
-    `Enquiry from: ${source}.`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  return `mailto:${BRAND.email}?subject=${encodeURIComponent(
-    `${source} — viewing request`,
-  )}&body=${encodeURIComponent(body)}`;
-}
 
 /**
  * Everything in the "reach us" row.
@@ -143,40 +99,14 @@ export function Contact({
   source?: string
 } = {}) {
   const root = useRef<HTMLElement>(null);
-  const countryRef = useRef<HTMLDivElement>(null);
 
   const reducedMotion = useMotionDisabled();
 
   const [values, setValues] = useState<Values>(EMPTY);
-  const [dial, setDial] = useState<string>(COUNTRIES[0].dial);
-
-  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
-
-  const [countryOpen, setCountryOpen] = useState(false);
-  const [countrySearch, setCountrySearch] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState<Country>(COUNTRIES[0]);
+  const dial = selectedCountry.dial;
 
   const [status, setStatus] = useState<Status>("idle");
-
-  /**
-   * Close country selector when clicking outside.
-   */
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        countryRef.current &&
-        !countryRef.current.contains(event.target as Node)
-      ) {
-        setCountryOpen(false);
-        setCountrySearch("");
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
 
   useLayoutEffect(() => {
     if (reducedMotion) return;
@@ -280,57 +210,29 @@ export function Contact({
     root.current?.querySelector<HTMLInputElement>(`[name="${name}"]`)?.focus();
   };
 
-  const selectCountry = (country: (typeof COUNTRIES)[number]) => {
-    // @ts-ignore
-    setSelectedCountry(country);
-    setDial(country.dial);
-    setCountryOpen(false);
-    setCountrySearch("");
-  };
-
-  const filteredCountries = COUNTRIES.filter((country) => {
-    const query = countrySearch.trim().toLowerCase();
-
-    if (!query) return true;
-
-    return (
-      country.name.toLowerCase().includes(query) ||
-      country.iso.toLowerCase().includes(query) ||
-      country.dial.includes(query)
-    );
-  });
-
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
     setStatus("sending");
 
-    if (!contact.endpoint) {
-      window.location.href = mailtoFor(values, dial, source);
-
-      setStatus("handoff");
-      return;
-    }
-
     try {
-      const response = await fetch(contact.endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
+      const result = await sendEnquiry({
+        endpoint: contact.endpoint,
+        to: BRAND.email,
+        subject: `${source} — viewing request`,
+        lines: [
+          `Name: ${values.firstName} ${values.lastName}`.trim(),
+          `Email: ${values.email}`,
+          values.phone && `Phone: ${dial} ${values.phone}`,
+          "",
+          `Enquiry from: ${source}.`,
+        ],
+        payload: {
           ...values,
           phone: values.phone ? `${dial} ${values.phone}` : "",
           property: PROPERTY.name,
-        }),
+        },
       });
-
-      if (!response.ok) {
-        throw new Error(String(response.status));
-      }
-
-      setStatus("done");
+      setStatus(result);
     } catch {
       setStatus("error");
     }
@@ -534,266 +436,12 @@ export function Contact({
 
                     {/* PHONE */}
                     <div className="flex items-end gap-4 sm:col-span-2">
-                      {/* COUNTRY SELECTOR */}
-                      <div ref={countryRef} className="relative shrink-0">
-                        <label
-                          htmlFor="contact-dial"
-                          className="block pt-8 text-[10px] uppercase tracking-[0.25em] text-muted"
-                        >
-                          Country
-                        </label>
-
-                        <button
-                          id="contact-dial"
-                          type="button"
-                          aria-haspopup="listbox"
-                          aria-expanded={countryOpen}
-                          onClick={() => setCountryOpen((open) => !open)}
-                          className="
-        mt-1 flex h-[42px] w-[8.5rem] items-center
-        border-0 border-b border-stroke
-        bg-transparent pb-3
-        text-left outline-none
-        transition-colors duration-300
-        hover:border-champagne/60
-        focus:border-champagne/60
-        sm:w-[10rem]
-      "
-                        >
-                          {/* FLAG */}
-                          <span
-                            className="
-          flex h-4 w-6 shrink-0
-          items-center justify-center
-          overflow-hidden rounded-[2px]
-          shadow-[0_0_0_1px_rgba(255,255,255,0.12)]
-        "
-                            aria-hidden="true"
-                          >
-                            <img
-                              src={FLAGS[selectedCountry.iso as FlagIso]}
-                              alt=""
-                              width={20}
-                              height={15}
-                              className="block h-full w-full object-cover"
-                            />
-                          </span>
-
-                          {/* DIVIDER */}
-                          <span
-                            className="mx-3 h-4 w-px bg-white/10"
-                            aria-hidden="true"
-                          />
-
-                          {/* DIAL CODE */}
-                          <span
-                            className="
-          min-w-[3.25rem]
-           text-sm
-          tracking-[0.04em]
-          text-text
-        "
-                          >
-                            {selectedCountry.dial}
-                          </span>
-
-                          {/* CHEVRON */}
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.25"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className={`
-          ml-auto h-3.5 w-3.5 shrink-0
-          text-muted
-          transition-transform duration-300
-          ${countryOpen ? "rotate-180" : ""}
-        `}
-                            aria-hidden="true"
-                          >
-                            <path d="m6 9 6 6 6-6" />
-                          </svg>
-                        </button>
-
-                        {/* DROPDOWN */}
-                        {countryOpen && (
-                          <div
-                            className="
-          absolute bottom-full left-0 z-50 mb-3
-          w-[18rem] overflow-hidden
-          border border-champagne/20
-          bg-surface/95
-          shadow-2xl
-          backdrop-blur-xl
-          sm:w-[21rem]
-        "
-                          >
-                            {/* SEARCH */}
-                            <div className="border-b border-stroke p-3">
-                              <div
-                                className="
-              flex items-center
-              border border-white/10
-              bg-white/[0.025]
-              px-3
-              transition-colors
-              focus-within:border-champagne/30
-            "
-                              >
-                                <svg
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="1.4"
-                                  strokeLinecap="round"
-                                  className="mr-2.5 h-3.5 w-3.5 shrink-0 text-muted"
-                                  aria-hidden="true"
-                                >
-                                  <circle cx="11" cy="11" r="6.5" />
-                                  <path d="m16 16 4 4" />
-                                </svg>
-
-                                <input
-                                  autoFocus
-                                  type="search"
-                                  value={countrySearch}
-                                  onChange={(event) =>
-                                    setCountrySearch(event.target.value)
-                                  }
-                                  placeholder="Search country"
-                                  className="
-                w-full
-                border-0
-                bg-transparent
-                py-2.5
-                font-sans text-[11px]
-                uppercase
-                tracking-[0.12em]
-                text-text
-                outline-none
-                placeholder:text-muted
-              "
-                                />
-                              </div>
-                            </div>
-
-                            {/* LIST */}
-                            <div
-                              className="max-h-64 overflow-y-auto py-1"
-                              role="listbox"
-                            >
-                              {filteredCountries.length > 0 ? (
-                                filteredCountries.map((country) => {
-                                  const selected =
-                                    country.iso === selectedCountry.iso;
-
-                                  return (
-                                    <button
-                                      key={country.iso}
-                                      type="button"
-                                      role="option"
-                                      aria-selected={selected}
-                                      onClick={() => selectCountry(country)}
-                                      className={`
-                    group flex w-full items-center
-                    px-4 py-3
-                    text-left
-                    transition-colors duration-200
-                    ${selected ? "bg-champagne/10" : "hover:bg-white/[0.045]"}
-                  `}
-                                    >
-                                      {/* FLAG */}
-                                      <span
-                                        className="
-                      flex h-4 w-6 shrink-0
-                      items-center justify-center
-                      overflow-hidden rounded-[2px]
-                      shadow-[0_0_0_1px_rgba(255,255,255,0.10)]
-                    "
-                                        aria-hidden="true"
-                                      >
-                                        <img
-                                          src={FLAGS[country.iso as FlagIso]}
-                                          alt=""
-                                          width={20}
-                                          height={15}
-                                          loading="lazy"
-                                          decoding="async"
-                                          className="block h-full w-full object-cover"
-                                        />
-                                      </span>
-
-                                      {/* COUNTRY INFO */}
-                                      <span className="ml-4 min-w-0 flex-1">
-                                        <span
-                                          className="
-                        block truncate
-                        text-[10px]
-                        uppercase
-                        tracking-[0.14em]
-                        text-text
-                      "
-                                        >
-                                          {country.name}
-                                        </span>
-
-                                        <span
-                                          className="
-                        mt-1 block
-                        font-display
-                        text-xs
-                        tracking-[0.04em]
-                        text-muted
-                      "
-                                        >
-                                          {country.dial}
-                                        </span>
-                                      </span>
-
-                                      {/* SELECTED INDICATOR */}
-                                      <span
-                                        className={`
-                      ml-3 flex h-5 w-5
-                      shrink-0 items-center justify-center
-                      rounded-full
-                      border
-                      transition-all duration-200
-                      ${
-                        selected
-                          ? "border-champagne/60 bg-champagne/10"
-                          : "border-transparent"
-                      }
-                    `}
-                                        aria-hidden="true"
-                                      >
-                                        {selected && (
-                                          <svg
-                                            viewBox="0 0 12 12"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="1.3"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            className="h-2.5 w-2.5 text-champagne"
-                                          >
-                                            <path d="m2.5 6 2.2 2.2L9.5 3.5" />
-                                          </svg>
-                                        )}
-                                      </span>
-                                    </button>
-                                  );
-                                })
-                              ) : (
-                                <p className="px-4 py-8 text-center text-xs text-muted">
-                                  No countries found
-                                </p>
-                              )}
-                            </div>
-                          </div>
-                        )}
-                      </div>
+                      {/* COUNTRY SELECTOR — shared with the Contact Us page. */}
+                      <CountryDialSelect
+                        id="contact-dial"
+                        value={selectedCountry}
+                        onChange={setSelectedCountry}
+                      />
 
                       {/* PHONE NUMBER */}
                       <div className="relative flex-1">
@@ -874,11 +522,16 @@ export function Contact({
                     </p>
                   )}
 
-                  {/* SUBMIT */}
+                  {/* SUBMIT — white, not champagne. The warm fill made the one
+                      action on the page read as a brand swatch rather than a
+                      button; white is the strongest mark on a black ground and
+                      needs no colour to be found. Hover inverts to an outline
+                      rather than shifting hue, so the state change is legible
+                      without introducing a second colour. */}
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="mt-10 w-full border border-champagne bg-champagne py-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-bg transition-colors duration-300 hover:border-white hover:bg-white disabled:cursor-default disabled:opacity-70"
+                    className="mt-10 w-full border border-text bg-text py-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-bg transition-colors duration-300 hover:bg-transparent hover:text-text focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text disabled:cursor-default disabled:opacity-70 disabled:hover:bg-text disabled:hover:text-bg"
                   >
                     {status === "sending" ? "Sending…" : contact.submitLabel}
                   </button>

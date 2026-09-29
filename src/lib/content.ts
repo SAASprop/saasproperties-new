@@ -6,6 +6,8 @@
  * one-file edit; no component changes are needed.
  */
 
+import { ROUTES } from './routes';
+
 export const BRAND = {
   name: "SAAS",
   logoInitials: "SP",
@@ -86,17 +88,39 @@ export const PROPERTY_NAV = [
  *
  * Four items, which is the point: a company nav that lists every section reads
  * as a table of contents, and the sections are found by scrolling anyway.
- * Properties opens the portfolio panel instead of jumping anywhere.
+ * Our Projects opens the portfolio panel instead of jumping anywhere. Contact
+ * Us is added by the bar itself (see ENQUIRE).
  *
- * TODO(route): Leasing has no page or section yet — it is a placeholder in the
- * footer too. It points at the enquiry form so the item is not a dead end, and
- * `noHighlight` keeps it from lighting up alongside Contact Us, which owns that
- * section. Give it a real page and this becomes `{ label, to }`.
+ * Leasing is handled on Fedary, so it leaves the site in a new tab.
  */
+export const LEASING_URL = "https://www.fedary.com/en";
+
 export const HOME_NAV = [
   { label: "About Us", id: "about" },
-  { label: "Properties", id: "properties", panel: "properties" },
-  { label: "Leasing", id: "contact", noHighlight: true },
+  { label: "Our Projects", id: "properties", panel: "properties" },
+  { label: "Leasing", id: "leasing", href: LEASING_URL },
+] as const;
+
+/**
+ * The Projects page's bar — the same four items, pointed from here. About Us
+ * returns to the home page's section; Our Projects opens the same panel and,
+ * pressed, scrolls to this page's grid; Contact Us lands on this page's own
+ * enquiry form.
+ */
+/**
+ * The Contact Us page's bar. Contact Us, added by the bar, lands on this page's
+ * own contact section.
+ */
+export const CONTACT_NAV = [
+  { label: "About Us", id: "about", to: ROUTES.home },
+  { label: "Our Projects", id: "projects", panel: "properties", to: ROUTES.projects },
+  { label: "Leasing", id: "leasing", href: LEASING_URL },
+] as const;
+
+export const PROJECTS_NAV = [
+  { label: "About Us", id: "about", to: ROUTES.home },
+  { label: "Our Projects", id: "projects", panel: "properties" },
+  { label: "Leasing", id: "leasing", href: LEASING_URL },
 ] as const;
 
 /** @deprecated Use PROPERTY_NAV. Retained so older imports keep resolving. */
@@ -181,9 +205,9 @@ export const FOOTER = {
   /** The short run of site-wide links, set apart from the columns above. */
   primary: [
     { label: "About Us", href: null },
-    { label: "Contact Us", href: "#contact" },
-    { label: "Properties", href: null },
-    { label: "Leasing", href: null },
+    { label: "Contact Us", href: ROUTES.contact },
+    { label: "Our Projects", href: ROUTES.projects },
+    { label: "Leasing", href: LEASING_URL },
     { label: "Media", href: null },
   ],
 

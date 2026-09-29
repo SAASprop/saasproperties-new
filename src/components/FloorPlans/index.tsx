@@ -8,6 +8,7 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROPERTY } from "../../lib/property";
+import { scrollToId } from "../../lib/router";
 import { MediaLightbox, type LightboxMedia } from "../MediaLightbox";
 import { DocumentGate, type GatedDocument } from "../DocumentGate";
 import { useMotionDisabled } from "../../lib/motion";
@@ -275,6 +276,12 @@ export function FloorPlans() {
                 <a
                   key={doc.label}
                   href={`#${PROPERTY.cta.targetId}`}
+                  // Through scrollToId rather than the bare hash: the page no
+                  // longer smooth-scrolls hash links in CSS (see index.css).
+                  onClick={(event) => {
+                    event.preventDefault();
+                    scrollToId(PROPERTY.cta.targetId);
+                  }}
                   className="flex flex-1 items-center justify-center gap-2 border border-champagne/60 whitespace-nowrap px-6 py-4 text-[11px] font-medium uppercase tracking-[0.14em] text-text transition-colors duration-300 hover:border-champagne hover:bg-champagne hover:text-bg"
                 >
                   {doc.requestLabel}

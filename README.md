@@ -13,14 +13,14 @@ Vite · React 19 · TypeScript (strict) · Tailwind CSS · GSAP · Framer Motion
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173/saasproperties-new/
+npm run dev      # http://localhost:5173/
 npm run build    # tsc -b && vite build  → dist/
 npm run preview  # serve the production build
 npm run lint     # oxlint
 ```
 
-The dev URL includes `/saasproperties-new/` because `base` in
-[vite.config.ts](vite.config.ts) matches the GitHub Pages repo name.
+The site is built for the root (`/`). The only exception is a GitHub Pages
+project site, which the deploy workflow handles on its own — see below.
 
 ## Deployment
 
@@ -30,8 +30,18 @@ builds and publishes `dist/` to GitHub Pages.
 
 One-time setup: **Settings → Pages → Source = GitHub Actions**.
 
-The repo must be named `saasproperties-new` — the Vite `base` is hardcoded to it. If
-the repo is renamed, update `base` in `vite.config.ts` to match.
+**Where it is served depends on the repository's name**, and nothing in the code
+has to change for either:
+
+- Named `saasprop.github.io` → served at **https://saasprop.github.io/**. This is
+  what the site is built for.
+- Named anything else, e.g. `saasproperties-new` → served at
+  `https://saasprop.github.io/<repo>/`.
+
+The workflow asks Pages for the base path on every build, so renaming the
+repository and re-running the workflow is the whole move. Old links under
+`/saasproperties-new/` keep working after it: the app drops that prefix (see
+`src/main.tsx`).
 
 ## Editing content
 

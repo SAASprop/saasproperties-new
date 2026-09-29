@@ -89,7 +89,8 @@ export function PropertyMedia({ media, active, inView = true, className }: Prope
     <video
       ref={videoRef}
       className={className}
-      src={media.mp4}
+      // With a phone rendition, the choice is made by <source media> below.
+      src={media.mp4Mobile ? undefined : media.mp4}
       poster={media.poster}
       // 'metadata' rather than 'auto': 'auto' asks the browser to pull the whole
       // file up front, which for a multi-megabyte reel is a large download
@@ -101,6 +102,17 @@ export function PropertyMedia({ media, active, inView = true, className }: Prope
       disablePictureInPicture
       tabIndex={-1}
       aria-label={media.alt}
-    />
+    >
+      {media.mp4Mobile && (
+        <>
+          {/* Desktop first, and conditional. A browser too old to read the
+              media attribute takes the first source it can play — this one —
+              so the fallback is full quality everywhere, never a phone file
+              stretched across a monitor. */}
+          <source src={media.mp4} type="video/mp4" media="(min-width: 768px)" />
+          <source src={media.mp4Mobile} type="video/mp4" />
+        </>
+      )}
+    </video>
   )
 }

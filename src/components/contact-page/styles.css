@@ -1,0 +1,820 @@
+/* ===========================================================
+   The Contact Us page — contact, locations, questions.
+
+   Built on the site's own parts: the container, the eyebrow, the display face,
+   hairlines in text/0.1, champagne for labels and focus, the expo-out ease.
+   The one new colour is --ct-error, a muted terracotta for validation: the
+   palette has no red, and a pure one would be the loudest thing on the page.
+   =========================================================== */
+
+.cp-section {
+  --cp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ct-error: 6 62% 64%;
+  --cp-rule: hsl(var(--text) / 0.1);
+
+  position: relative;
+  padding-block: clamp(4.5rem, 8vw, 8rem);
+  background-color: hsl(var(--bg));
+}
+
+/* Less above: the hero's own foot is the breathing room on top. */
+.cp-contact {
+  padding-top: clamp(3.5rem, 6vw, 6rem);
+}
+
+/* One step lifted off the page, so three sections read as three movements
+   without a rule drawn between them. */
+.cp-locations {
+  background-color: hsl(var(--surface) / 0.55);
+}
+
+.cp-hide {
+  visibility: hidden;
+}
+
+.cp-heading {
+  margin: 1.25rem 0 0;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: hsl(var(--text));
+}
+
+.cp-intro {
+  margin: 1.5rem 0 0;
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  color: hsl(var(--muted));
+}
+
+/* --- Contact: the two columns --------------------------------- */
+
+.cp-contact-grid {
+  display: grid;
+  gap: clamp(3.5rem, 6vw, 5rem);
+}
+
+@media (min-width: 1024px) {
+  .cp-contact-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .cp-contact-aside {
+    grid-column: 1 / span 5;
+  }
+
+  .cp-contact-form {
+    grid-column: 7 / span 6;
+  }
+}
+
+/* --- The specification sheet ---------------------------------- */
+
+/* Label against value, on hairlines. Used for the contact details and for each
+   gallery, so every fact on the page is found in the same place. */
+.cp-sheet {
+  margin: clamp(2.5rem, 4vw, 3.5rem) 0 0;
+  border-bottom: 1px solid var(--cp-rule);
+}
+
+.cp-sheet-row {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--cp-rule);
+}
+
+@media (min-width: 640px) {
+  .cp-sheet-row {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+}
+
+.cp-sheet-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: hsl(var(--champagne));
+}
+
+.cp-sheet-value {
+  margin: 0;
+  min-width: 0;
+  color: hsl(var(--text));
+}
+
+/* The number and the inbox, large enough to read across a room. */
+.cp-bigline {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: hsl(var(--text));
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  /* Cormorant sets old-style figures by default, which make a phone number
+     bob above and below the line. A number to be read and dialled wants
+     lining figures, all on one height. */
+  font-variant-numeric: lining-nums;
+  transition: color 400ms var(--cp-ease);
+}
+
+.cp-sheet--compact {
+  margin-top: 1.5rem;
+}
+
+.cp-sheet--compact .cp-sheet-row {
+  padding: 1rem 0;
+}
+
+@media (min-width: 640px) {
+  .cp-sheet--compact .cp-sheet-row {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+  }
+}
+
+.cp-address {
+  max-width: 38ch;
+  font-style: normal;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.cp-link {
+  color: hsl(var(--text));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--text) / 0.25);
+  text-underline-offset: 0.3em;
+  transition:
+    color 400ms var(--cp-ease),
+    text-decoration-color 400ms var(--cp-ease);
+}
+
+/* --- Hours ----------------------------------------------------- */
+
+.cp-hours {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 24rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-hours-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.cp-hours-days {
+  color: hsl(var(--muted));
+}
+
+.cp-hours-time {
+  color: hsl(var(--text));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* --- The form -------------------------------------------------- */
+
+.cp-form-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--cp-rule);
+}
+
+.cp-form-title {
+  margin: 0;
+  font-size: clamp(1.4rem, 1.8vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: hsl(var(--text));
+}
+
+.cp-form-note {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: hsl(var(--muted));
+}
+
+.cp-fields {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .cp-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.75rem;
+  }
+
+  .cp-field[data-wide='true'] {
+    grid-column: 1 / -1;
+  }
+}
+
+.cp-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--muted));
+  transition: color 300ms var(--cp-ease);
+}
+
+.cp-req {
+  color: hsl(var(--champagne));
+}
+
+.cp-field:focus-within .cp-label {
+  color: hsl(var(--text));
+}
+
+/* The field's line. A hairline at rest; on focus a champagne rule draws across
+   it from the left — the one moment the form moves. */
+.cp-control {
+  position: relative;
+  margin-top: 0.5rem;
+  border-bottom: 1px solid hsl(var(--stroke));
+  transition: border-color 300ms var(--cp-ease);
+}
+
+.cp-control::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: hsl(var(--champagne));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms var(--cp-ease);
+}
+
+.cp-control:focus-within::after {
+  transform: scaleX(1);
+}
+
+.cp-field[data-invalid='true'] .cp-control {
+  border-bottom-color: hsl(var(--ct-error));
+}
+
+.cp-field[data-invalid='true'] .cp-control::after {
+  background-color: hsl(var(--ct-error));
+}
+
+.cp-input {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0 0.75rem;
+  border: 0;
+  background: transparent;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: hsl(var(--text));
+  outline: none;
+}
+
+/* Browser autofill paints its own pale yellow; this keeps it on the page's
+   ground and in the page's text colour. */
+.cp-input:-webkit-autofill {
+  -webkit-text-fill-color: hsl(var(--text));
+  box-shadow: 0 0 0 100px hsl(var(--bg)) inset;
+  caret-color: hsl(var(--text));
+}
+
+.cp-textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+/* The picker brings its own underline; inside a labelled row the row's line is
+   the one to keep, so the picker's is dropped and it sits on the same baseline
+   as the number. */
+.cp-phone {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.cp-phone button[aria-haspopup='listbox'] {
+  height: auto;
+  margin-top: 0;
+  padding: 0.55rem 1rem 0.75rem 0;
+  border-bottom: 0;
+  border-right: 1px solid var(--cp-rule);
+}
+
+.cp-error {
+  min-height: 1.35em;
+  margin: 0.45rem 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: hsl(var(--ct-error));
+}
+
+.cp-form-alert {
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1rem;
+  border-left: 2px solid hsl(var(--ct-error));
+  background-color: hsl(var(--ct-error) / 0.06);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: hsl(var(--text));
+}
+
+.cp-form-alert a {
+  color: inherit;
+}
+
+/* White, as the site's one submit is everywhere; hover inverts to an outline. */
+.cp-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.5rem;
+  border: 1px solid hsl(var(--text));
+  background-color: hsl(var(--text));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: hsl(var(--bg));
+  cursor: pointer;
+  transition:
+    background-color 300ms var(--cp-ease),
+    color 300ms var(--cp-ease);
+}
+
+.cp-submit svg {
+  transition: translate 500ms var(--cp-ease);
+}
+
+.cp-submit:focus-visible {
+  outline: 1px solid hsl(var(--text));
+  outline-offset: 4px;
+}
+
+.cp-submit:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.cp-privacy {
+  margin: 1.25rem 0 0;
+  font-size: 11px;
+  line-height: 1.65;
+  color: hsl(var(--muted));
+}
+
+.cp-form-done {
+  padding: 3rem 0;
+}
+
+.cp-rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background-color: hsl(var(--champagne) / 0.6);
+}
+
+.cp-form-done-text {
+  margin: 1.75rem 0 2rem;
+  max-width: 26ch;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.25;
+  color: hsl(var(--text));
+}
+
+/* A word with a rule that grows under it — the site's text button. */
+.cp-textbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0 0.3rem;
+  border: 0;
+  background: none;
+  background-image: linear-gradient(hsl(var(--champagne)), hsl(var(--champagne)));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--text));
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-size 600ms var(--cp-ease);
+}
+
+.cp-textbtn svg {
+  color: hsl(var(--champagne));
+  transition: translate 500ms var(--cp-ease);
+}
+
+.cp-textbtn:focus-visible,
+.cp-btn:focus-visible,
+.cp-jump-btn:focus-visible,
+.cp-inline-link:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.8);
+  outline-offset: 4px;
+}
+
+/* --- Locations ------------------------------------------------- */
+
+.cp-sec-head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 4.5rem);
+}
+
+@media (min-width: 1024px) {
+  .cp-sec-head {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: 2rem;
+  }
+
+  .cp-sec-intro {
+    margin: 0;
+    justify-self: end;
+  }
+}
+
+/* The phone's way between the two galleries. */
+.cp-jump {
+  display: flex;
+  gap: 2rem;
+  margin: 0 0 2.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--cp-rule);
+}
+
+@media (min-width: 1024px) {
+  .cp-jump {
+    display: none;
+  }
+}
+
+.cp-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--text));
+  cursor: pointer;
+}
+
+.cp-jump-btn::after {
+  content: '↓';
+  font-size: 10px;
+  color: hsl(var(--champagne));
+}
+
+.cp-galleries {
+  display: grid;
+  gap: clamp(4rem, 8vw, 5rem);
+}
+
+@media (min-width: 1024px) {
+  .cp-galleries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+.cp-gallery {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 6rem;
+}
+
+.cp-gallery-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 1.75rem;
+}
+
+.cp-gallery-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: hsl(var(--champagne));
+}
+
+.cp-gallery-idx {
+  letter-spacing: 0.1em;
+  color: hsl(var(--text) / 0.3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-gallery-name {
+  margin: 0.65rem 0 0;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: hsl(var(--text));
+}
+
+/* Pushed to the panel's foot, so the two galleries' buttons share a line
+   whatever each address runs to. */
+.cp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+.cp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.5rem;
+  border: 1px solid hsl(var(--text) / 0.35);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--text));
+  text-decoration: none;
+  transition:
+    background-color 400ms var(--cp-ease),
+    border-color 400ms var(--cp-ease),
+    color 400ms var(--cp-ease);
+}
+
+.cp-btn svg {
+  color: hsl(var(--champagne));
+  transition:
+    translate 500ms var(--cp-ease),
+    color 400ms var(--cp-ease);
+}
+
+/* --- FAQ ------------------------------------------------------- */
+
+.cp-faq-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .cp-faq-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .cp-faq-aside {
+    grid-column: 1 / span 4;
+  }
+
+  .cp-faq-list {
+    grid-column: 6 / span 7;
+  }
+}
+
+.cp-faq-help {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--cp-rule);
+}
+
+.cp-faq-help-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.8vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: hsl(var(--text));
+}
+
+.cp-faq-help .cp-intro {
+  margin-top: 0.75rem;
+}
+
+.cp-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: hsl(var(--text));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--champagne) / 0.6);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition: color 400ms var(--cp-ease);
+}
+
+.cp-faq-list {
+  border-top: 1px solid var(--cp-rule);
+}
+
+.cp-faq-item {
+  border-bottom: 1px solid var(--cp-rule);
+}
+
+.cp-faq-h {
+  margin: 0;
+}
+
+.cp-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  padding: 1.6rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: hsl(var(--text));
+  cursor: pointer;
+}
+
+.cp-faq-q:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.8);
+  outline-offset: 2px;
+}
+
+.cp-faq-q-text {
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+  transition: color 400ms var(--cp-ease);
+}
+
+/* A plus whose upright turns flat as the answer opens — a minus. */
+.cp-faq-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.cp-faq-icon::before,
+.cp-faq-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: hsl(var(--champagne));
+  transition: rotate 500ms var(--cp-ease);
+}
+
+.cp-faq-icon::after {
+  rotate: 90deg;
+}
+
+.cp-faq-item[data-open='true'] .cp-faq-icon::after {
+  rotate: 0deg;
+}
+
+/* Opens to its content's real height with nothing measured: the grid row
+   eases from 0fr to 1fr. */
+.cp-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 550ms var(--cp-ease),
+    opacity 400ms var(--cp-ease);
+}
+
+.cp-faq-item[data-open='true'] .cp-faq-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.cp-faq-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cp-faq-a {
+  max-width: 62ch;
+  margin: 0;
+  padding: 0 3rem 1.75rem 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: hsl(var(--muted));
+}
+
+/* --- Hover, where there is a pointer -------------------------- */
+
+@media (hover: hover) {
+  a.cp-bigline:hover,
+  .cp-link:hover,
+  .cp-inline-link:hover {
+    color: hsl(var(--champagne));
+  }
+
+  .cp-link:hover {
+    text-decoration-color: hsl(var(--champagne) / 0.6);
+  }
+
+  .cp-submit:hover:not(:disabled) {
+    background-color: transparent;
+    color: hsl(var(--text));
+  }
+
+  .cp-submit:hover:not(:disabled) svg {
+    translate: 3px 0;
+  }
+
+  .cp-textbtn:hover {
+    background-size: 100% 1px;
+  }
+
+  .cp-textbtn:hover svg {
+    translate: 2px -2px;
+  }
+
+  .cp-btn:hover {
+    background-color: hsl(var(--text));
+    border-color: hsl(var(--text));
+    color: hsl(var(--bg));
+  }
+
+  .cp-btn:hover svg {
+    color: hsl(var(--bg));
+    translate: 2px -2px;
+  }
+
+  .cp-faq-q:hover .cp-faq-q-text {
+    color: hsl(var(--champagne));
+  }
+}
+
+/* --- Reduced motion ------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-hide {
+    visibility: visible !important;
+  }
+
+  .cp-control::after,
+  .cp-faq-panel,
+  .cp-faq-icon::before,
+  .cp-faq-icon::after,
+  .cp-submit,
+  .cp-submit svg,
+  .cp-textbtn,
+  .cp-textbtn svg,
+  .cp-btn,
+  .cp-btn svg,
+  .cp-bigline,
+  .cp-link {
+    transition: none;
+  }
+}
+
+/* In-page destinations — the form from an "Enquire", the details from the FAQ —
+   stop clear of the fixed bar, as sections do. */
+.cp-form,
+.cp-sheet {
+  scroll-margin-top: 6rem;
+}

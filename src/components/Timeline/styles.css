@@ -1,148 +1,296 @@
 /* ===========================================================
-   Legacy — the house's record, drawn as a line.
+   Legacy — the house's record, read sideways and newest first.
 
-   An editorial spread: photograph, hairline, passage. The two outer columns
-   swap sides down the page, which is what keeps five milestones from reading as
-   five identical cards.
+   Two modes, one markup:
 
-   Everything vertical is measured in one unit, --tl-gap, so the rhythm of the
-   section can be retuned from a single line.
+   - Default: a swipe strip. Phones, tablets, short screens, reduced motion.
+   - [data-mode='pin']: set by the component on a desktop. The section holds
+     the screen at exactly 100svh and the page's scroll moves the track.
+
+   The default is the fallback, so if the script never runs the section is
+   still a complete, usable strip rather than a clipped row.
    =========================================================== */
 
 .tl-section {
-  /* The space between milestones, and so the pace of the whole section. Large
-     on purpose: the emptiness is the luxury, and it is what stops the rule from
-     reading as a list bullet. */
-  --tl-gap: clamp(3rem, 5.5vw, 5.5rem);
-  /* Where the rule sits on a phone — far enough in to clear the marker. */
-  --tl-rail-x: 0.5rem;
+  --tl-gutter: 1.25rem;
+  /* Lines the first card up with the container once it starts centring. */
+  --tl-inset: max(var(--tl-gutter), calc((100vw - 1600px) / 2 + var(--tl-gutter)));
+  --tl-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   position: relative;
-  padding-block: clamp(4rem, 7vw, 7rem);
+  padding-block: clamp(3.5rem, 6vw, 6rem);
   background-color: hsl(var(--bg));
   overflow: clip;
 }
 
-/* A single wide, very low wash behind the section. It is the only gradient
-   here: enough to lift the middle of the page off flat black so the frames have
-   something to sit in, and nowhere near enough to read as a colour. */
+@media (min-width: 768px) {
+  .tl-section {
+    --tl-gutter: 3.75rem;
+  }
+}
+
+/* A single wide, very low wash — enough to lift the middle of the page off flat
+   black so the frames have something to sit in, and nowhere near a colour. */
 .tl-section::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(
-      120% 60% at 50% 0%,
-      hsl(var(--champagne) / 0.05) 0%,
-      transparent 60%
-    ),
+    radial-gradient(120% 60% at 50% 0%, hsl(var(--champagne) / 0.05) 0%, transparent 60%),
     radial-gradient(90% 50% at 50% 100%, hsl(var(--champagne) / 0.03) 0%, transparent 65%);
 }
 
-.tl-section > * {
+.tl-stage {
   position: relative;
 }
 
-/* --- Heading ------------------------------------------------ */
-
-.tl-heading {
-  margin: 0;
-  font-size: clamp(2rem, 4.6vw, 3.75rem);
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  max-width: 22ch;
+.tl-container {
+  /* Explicit, because in pin mode this is a flex item, and a flex item with
+     auto inline margins shrinks to its content instead of stretching — the
+     header then sat 20px in from the cards beneath it. */
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--tl-gutter);
 }
 
-/* Set before the reveal runs, and released by it. The reduced-motion escape at
-   the foot of this file is what keeps the section visible when the animation
-   never builds. */
+/* Set before the reveal runs, and released by it. */
 .tl-hide {
   visibility: hidden;
 }
 
-/* --- The spread -------------------------------------------- */
+/* --- Heading ------------------------------------------------ */
 
-.tl-spread {
-  position: relative;
+.tl-head {
+  display: grid;
+  gap: 1.25rem;
 }
 
-.tl-list {
-  position: relative;
-  margin: clamp(2.5rem, 4.5vw, 4.5rem) 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--tl-gap);
+@media (min-width: 1024px) {
+  .tl-head {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: 2rem;
+  }
 }
 
-/* The rule. Absolute over the whole list so it is continuous through the gaps
-   between milestones rather than restarting at each one. */
+.tl-heading {
+  margin: 1.25rem 0 0;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.tl-intro {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: hsl(var(--muted));
+}
+
+/* --- The rail ----------------------------------------------- */
+
 .tl-rail {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--tl-rail-x);
-  width: 1px;
-  /* The unlit length: present, but barely. Without it the drawn line has
-     nothing to travel along and the section looks broken above the fold. */
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    hsl(var(--text) / 0.08) 6%,
-    hsl(var(--text) / 0.08) 94%,
-    transparent
-  );
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(2rem, 3.25vw, 3rem);
 }
 
-.tl-rail-fill {
+.tl-rail-track {
+  /* The rule's y, which every dot is centred on. One value for both, so they
+     cannot drift apart: they used to be placed by two different paddings and
+     every dot sat 3px above the line. 8px keeps the 1px rule on a whole pixel,
+     and the dots are an odd 9px so their centre lands on that same row. */
+  --tl-axis: 0.5rem;
+
+  position: relative;
+  flex: 1;
+  height: 2.5rem;
+  /* The first and last years hang half their width past the rule's ends, so
+     the rule is inset by that much and they stay inside the container. */
+  margin-inline: 1rem;
+}
+
+.tl-rail-line {
+  position: absolute;
+  top: var(--tl-axis);
+  left: 0;
+  right: 0;
   display: block;
-  width: 100%;
-  height: 100%;
-  /* Champagne, brightest at the head where the reading is, fading behind. */
-  background: linear-gradient(
-    to bottom,
-    hsl(var(--champagne) / 0.15),
-    hsl(var(--champagne) / 0.75)
-  );
-  /* scaleY is animated, so this gets its own layer once and keeps it. */
+  height: 1px;
+  background-color: hsl(var(--text) / 0.12);
+  transform-origin: left center;
+}
+
+/* How far back in time you have travelled. Written every frame by the
+   component, so it carries no transition of its own — the scrub supplies the
+   smoothing. */
+.tl-rail-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(to right, hsl(var(--champagne) / 0.35), hsl(var(--champagne)));
+  transform: scaleX(0);
+  transform-origin: left center;
   will-change: transform;
 }
 
-/* --- One milestone ----------------------------------------- */
-
-.tl-item {
-  position: relative;
-  display: grid;
-  /* Phone: the rule down the left, everything else in one column beside it. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
-  padding-left: 2.25rem;
-}
-
-.tl-figure {
+.tl-ticks {
+  position: absolute;
+  inset: 0;
   margin: 0;
-  min-width: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* The window the photograph is revealed through. The clip-path is animated
-   from the component; the aspect-ratio is what reserves the height so nothing
-   shifts as the image decodes. */
-.tl-frame {
-  display: block;
+.tl-tick-slot {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+}
+
+.tl-tick {
   position: relative;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background-color: hsl(var(--surface));
-  /* A hairline rather than a border: at this scale a visible frame edge makes
-     the photograph look like a component instead of a plate. */
+  display: block;
+  /* A generous hit area around a small mark. The top padding is the room the
+     dot occupies above the year; the dot itself is placed absolutely on the
+     axis, so this only has to be tall enough to clear it. */
+  padding: calc(var(--tl-axis) * 2 + 0.5rem) 0.6rem 0.4rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.tl-tick:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.8);
+  outline-offset: 2px;
+}
+
+.tl-tick-dot {
+  position: absolute;
+  /* Half a pixel down: the 1px rule occupies the row from the axis to one
+     pixel below it, so its centre is half a pixel below the axis. */
+  top: calc(var(--tl-axis) + 0.5px);
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  /* Drawn on the ground colour so the rule seems to pass behind it. */
+  background-color: hsl(var(--bg));
+  box-shadow: 0 0 0 1px hsl(var(--text) / 0.35);
+  transition:
+    background-color 500ms var(--tl-ease),
+    box-shadow 500ms var(--tl-ease),
+    scale 500ms var(--tl-ease);
+}
+
+.tl-tick-year {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: hsl(var(--text) / 0.35);
+  font-variant-numeric: tabular-nums;
+  transition: color 500ms var(--tl-ease);
+}
+
+/* Only where a pointer can hover. On a touch screen :hover sticks to the last
+   tick tapped, which lit a second year beside the current one. */
+@media (hover: hover) {
+  .tl-tick:hover .tl-tick-year {
+    color: hsl(var(--text) / 0.75);
+  }
+}
+
+.tl-tick[data-state='passed'] .tl-tick-dot {
+  background-color: hsl(var(--champagne) / 0.85);
+  box-shadow: 0 0 0 1px hsl(var(--champagne) / 0.85);
+}
+
+.tl-tick[data-state='passed'] .tl-tick-year {
+  color: hsl(var(--champagne) / 0.6);
+}
+
+/* The year being read. The only lit thing on the rail. */
+.tl-tick[data-state='current'] .tl-tick-dot {
+  background-color: hsl(var(--champagne));
   box-shadow:
-    inset 0 0 0 1px hsl(var(--text) / 0.06),
-    0 2.5rem 5rem -2rem rgb(0 0 0 / 0.75);
+    0 0 0 4px hsl(var(--champagne) / 0.14),
+    0 0 1.25rem hsl(var(--champagne) / 0.45);
+  scale: 1.35;
+}
+
+.tl-tick[data-state='current'] .tl-tick-year {
+  color: hsl(var(--text));
+}
+
+.tl-counter {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: hsl(var(--text) / 0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-counter [data-tl='counter'] {
+  color: hsl(var(--text));
+}
+
+.tl-counter-sep {
+  width: 1.5rem;
+  height: 1px;
+  background-color: hsl(var(--text) / 0.25);
+}
+
+/* --- The track ---------------------------------------------- */
+
+.tl-viewport {
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--tl-inset);
+  scrollbar-width: none;
+}
+
+.tl-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.tl-track {
+  display: flex;
+  gap: clamp(1rem, 3.5vw, 4.5rem);
+  width: max-content;
+  margin: 0;
+  padding: 0 var(--tl-inset);
+  list-style: none;
+}
+
+.tl-card {
+  flex: 0 0 auto;
+  width: min(80vw, 26rem);
+  scroll-snap-align: start;
+}
+
+.tl-frame {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: hsl(var(--surface));
+  box-shadow: inset 0 0 0 1px hsl(var(--text) / 0.06);
 }
 
 .tl-media {
@@ -151,202 +299,179 @@
   height: 100%;
   object-fit: cover;
   will-change: transform;
+  user-select: none;
 }
 
-/* --- The marker on the rule -------------------------------- */
-
-.tl-marker {
+/* A scrim at the foot for the year to stand on, resolving to the page's own
+   black so it reads as the photograph sinking into the page. */
+.tl-frame::after {
+  content: '';
   position: absolute;
-  left: var(--tl-rail-x);
-  top: 0.4rem;
-  translate: -50% 0;
-  display: grid;
-  place-items: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  /* The ring is drawn on the ground colour so the rule appears to pass behind
-     the marker rather than through it. */
-  border-radius: 50%;
-  background-color: hsl(var(--bg));
-  box-shadow: 0 0 0 1px hsl(var(--text) / 0.14);
-  transition:
-    box-shadow 600ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 600ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, hsl(var(--bg) / 0.72) 0%, hsl(var(--bg) / 0.2) 32%, transparent 55%);
 }
 
-.tl-marker-dot {
-  width: 0.3rem;
-  height: 0.3rem;
-  border-radius: 50%;
-  background-color: hsl(var(--text) / 0.3);
-  transition:
-    background-color 600ms cubic-bezier(0.16, 1, 0.3, 1),
-    scale 600ms cubic-bezier(0.16, 1, 0.3, 1);
+.tl-yearmark {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 0.5rem;
+  z-index: 1;
+  font-size: clamp(2.5rem, 4.2vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: hsl(var(--text));
+  font-variant-numeric: lining-nums;
 }
-
-/* The milestone currently being read. The only state change in the section, so
-   it can afford to be a little brighter than everything around it. */
-.tl-item[data-current='true'] .tl-marker {
-  box-shadow:
-    0 0 0 1px hsl(var(--champagne) / 0.7),
-    0 0 1.75rem hsl(var(--champagne) / 0.25);
-}
-
-.tl-item[data-current='true'] .tl-marker-dot {
-  background-color: hsl(var(--champagne));
-  scale: 1.35;
-}
-
-.tl-item[data-current='true'] .tl-year {
-  color: hsl(var(--champagne));
-}
-
-/* --- The passage ------------------------------------------- */
 
 .tl-copy {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  position: relative;
+  padding-top: 1.1rem;
 }
 
-.tl-year {
-  margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: hsl(var(--muted));
-  transition: color 600ms cubic-bezier(0.16, 1, 0.3, 1);
-  font-variant-numeric: tabular-nums;
+/* A champagne rule that draws across the foot of the photograph when its card
+   becomes the one being read, and withdraws when it is not. The focus shows in
+   the fade already; this is the one crisp mark that says "here". */
+.tl-copy::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: hsl(var(--champagne) / 0.7);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--tl-ease);
+}
+
+.tl-card[data-current='true'] .tl-copy::before {
+  transform: scaleX(1);
 }
 
 .tl-title {
-  margin: 1rem 0 0;
-  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  margin: 0;
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
   font-weight: 400;
-  font-style: normal;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: hsl(var(--text));
 }
 
 .tl-body {
-  margin: 1.25rem 0 0;
+  margin: 0.6rem 0 0;
   max-width: 42ch;
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: 0.9375rem;
+  line-height: 1.6;
   letter-spacing: 0.01em;
   color: hsl(var(--muted));
 }
 
-/* The counter. Quiet, and the only place the section admits to being a list. */
-.tl-index {
-  margin: 2rem 0 0;
-  font-size: 0.6875rem;
-  letter-spacing: 0.24em;
-  color: hsl(var(--text) / 0.28);
-  font-variant-numeric: tabular-nums;
+/* --- Pin mode ------------------------------------------------ */
+
+/* Exactly one screen while pinned. The top padding clears the fixed bar; the
+   stage centres what is left, so a taller screen gains air rather than a gap at
+   the foot. */
+.tl-section[data-mode='pin'] {
+  padding-block: 0;
 }
 
-.tl-index-sep {
-  margin: 0 0.4rem;
+.tl-section[data-mode='pin'] .tl-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  padding: 5.5rem 0 2rem;
+  box-sizing: border-box;
 }
 
-/* --- Desktop: the spread proper ---------------------------- */
-
-@media (min-width: 1024px) {
-  .tl-section {
-    /* The rule moves to the middle of the grid. Half of the 1600px container,
-       clamped so it stays put once the container stops growing. */
-    --tl-rail-x: 50%;
-  }
-
-  .tl-list {
-    /* Room either side of the rule for the marker to sit clear of both columns. */
-    gap: var(--tl-gap);
-  }
-
-  .tl-item {
-    grid-template-columns: 1fr 1fr;
-    column-gap: clamp(3rem, 7vw, 7rem);
-    align-items: center;
-    padding-left: 0;
-  }
-
-  /* Odd milestones: photograph left, passage right. Even ones swap, which is
-     what gives the column its rhythm. Written as explicit grid placement rather
-     than `order` so the reading order in the markup — and so for a screen
-     reader — is unchanged either way. */
-  .tl-item > .tl-figure,
-  .tl-item > .tl-copy {
-    grid-row: 1;
-  }
-
-  .tl-item:nth-child(even) .tl-figure {
-    grid-column: 1;
-  }
-
-  .tl-item:nth-child(even) .tl-copy {
-    grid-column: 2;
-  }
-
-  .tl-item:nth-child(odd) .tl-figure {
-    grid-column: 2;
-  }
-
-  .tl-item:nth-child(odd) .tl-copy {
-    grid-column: 1;
-    /* The text hangs off the rule on this side, so it is set to the right and
-       reads inward towards the line. */
-    align-items: flex-end;
-    text-align: right;
-  }
-
-  .tl-item:nth-child(odd) .tl-body {
-    /* max-width plus a right-hand alignment needs the block itself pushed over,
-       or the measure sits in the middle of its own column. */
-    margin-left: auto;
-  }
-
-  .tl-marker {
-    /* Centred on its milestone rather than at the top: at this size the row is
-       tall and a marker at the top would point at nothing. */
-    top: 50%;
-    translate: -50% -50%;
-  }
-
-  /* The first and last markers get a little more presence — they are the ends
-     of the story, and the rule stops at them. */
-  .tl-item:first-child .tl-marker,
-  .tl-item:last-child .tl-marker {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
+.tl-section[data-mode='pin'] .tl-viewport {
+  overflow: visible;
+  scroll-snap-type: none;
 }
 
-@media (min-width: 1440px) {
-  .tl-frame {
-    aspect-ratio: 3 / 2;
-  }
+.tl-section[data-mode='pin'] .tl-track {
+  will-change: transform;
 }
 
-/* --- Reduced motion ---------------------------------------- */
+.tl-section[data-mode='pin'] .tl-card {
+  width: min(30vw, 34rem);
+}
 
-/* Nothing is animated, so nothing may start hidden — and the rule is drawn in
-   full rather than waiting for a scrub that will never run. */
+/* Height from the screen as well as the width, so a short laptop gets a
+   shorter photograph rather than a stage taller than itself. */
+.tl-section[data-mode='pin'] .tl-frame {
+  aspect-ratio: auto;
+  height: min(34svh, 21vw);
+}
+
+/* --- Reduced motion ------------------------------------------ */
+
 @media (prefers-reduced-motion: reduce) {
   .tl-hide {
     visibility: visible !important;
   }
 
-  .tl-rail-fill {
-    transform: none !important;
+  .tl-tick-dot,
+  .tl-tick-year,
+  .tl-copy::before {
+    transition: none;
   }
 
-  .tl-marker,
-  .tl-marker-dot,
-  .tl-year {
-    transition: none;
+  .tl-viewport {
+    scroll-behavior: auto;
+  }
+}
+
+/* --- Phones ---------------------------------------------------- */
+
+/* The rail needs the full width on a phone. The counter repeats what the lit
+   year already says, and at 360px it took a third of the rule and pushed the
+   five years into one another; the smaller type keeps them apart. */
+@media (max-width: 639px) {
+  .tl-counter {
+    display: none;
+  }
+
+  .tl-rail {
+    margin-top: 1.75rem;
+  }
+
+  .tl-rail-track {
+    margin-inline: 0.9rem;
+  }
+
+  .tl-tick {
+    padding-inline: 0.35rem;
+  }
+
+  .tl-tick-year {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .tl-intro {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .tl-viewport {
+    margin-top: 1.5rem;
+  }
+
+  /* Wide enough for the photograph to carry, narrow enough that the next card
+     shows at the edge — the only cue that the strip swipes. */
+  .tl-card {
+    width: 84vw;
+  }
+
+  .tl-yearmark {
+    left: 0.9rem;
+    font-size: 2.75rem;
+  }
+
+  .tl-title {
+    font-size: 1.375rem;
   }
 }

@@ -4,6 +4,7 @@ import { LoadingScreen } from './LoadingScreen'
 import { Navbar, type NavItem } from './Navbar'
 import { RevealProvider } from './RevealProvider'
 import { MotionProvider } from './MotionProvider'
+import { startSmoothScroll } from '../lib/lenis-setup'
 
 /**
  * The frame both pages sit in.
@@ -22,12 +23,21 @@ export function PageShell({
   projectMark,
   hero,
   belowFold,
+  floating,
+  contactTo,
 }: {
   navLinks: readonly NavItem[]
   /** The wordmark on the right of the bar. Omitted on the company home page. */
   projectMark?: { src: string; alt: string }
   hero: ReactNode
   belowFold: ReactNode
+  /**
+   * Anything pinned over the page rather than in it — the WhatsApp button.
+   * Rendered inside its own reveal gate, so it can wait for the loader.
+   */
+  floating?: ReactNode
+  /** Where Contact Us in the bar goes, when this page has no #contact. */
+  contactTo?: string
 }) {
   const [revealed, setRevealed] = useState(false)
   /** Whether the sections below the hero have been put on the page yet. */
@@ -81,13 +91,42 @@ export function PageShell({
     return () => cancelAnimationFrame(frame)
   }, [revealed])
 
+  // Lenis, for the life of the page. See lib/lenis-setup.
+  useEffect(() => startSmoothScroll(), [])
+
+  // And again when the webfonts actually arrive.
+  //
+  // Every section waits on `document.fonts.ready` before it measures, but that
+  // promise only covers fonts already requested — and index.html loads the
+  // Google Fonts stylesheet non-blocking, so for the first second or so no font
+  // has been requested at all and it resolves at once. The fonts then land,
+  // Cormorant reflows the display type, and everything below moves: the
+  // Introduction grows by 26px at 1440 wide, which left the pinned Legacy
+  // timeline starting 26px early and jumping by that much as it let go.
+  // `loadingdone` fires when a face genuinely finishes, which is the moment the
+  // measurements go stale.
+  useEffect(() => {
+    const fonts = document.fonts
+    if (!fonts?.addEventListener) return
+    let frame = 0
+    const refresh = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => ScrollTrigger.refresh())
+    }
+    fonts.addEventListener('loadingdone', refresh)
+    return () => {
+      fonts.removeEventListener('loadingdone', refresh)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
     <MotionProvider>
       <LoadingScreen onComplete={() => setRevealed(true)} />
 
       {/* The bar sits outside the reveal gate so it is in place the moment the
           loader clears. */}
-      <Navbar links={navLinks} projectMark={projectMark} />
+      <Navbar links={navLinks} projectMark={projectMark} contactTo={contactTo} />
 
       {/*
         Not opacity-gated on the loader.
@@ -110,6 +149,8 @@ export function PageShell({
             real thing replaced it. Nothing here is above the fold. */}
         {belowFoldMounted && <Suspense fallback={null}>{belowFold}</Suspense>}
       </main>
+
+      {floating && <RevealProvider revealed={revealed}>{floating}</RevealProvider>}
     </MotionProvider>
   )
 }

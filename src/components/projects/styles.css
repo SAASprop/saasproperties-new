@@ -1,0 +1,313 @@
+/* ===========================================================
+   The Our Projects index. See ProjectsIndex.tsx.
+   =========================================================== */
+
+.pj-section {
+  --pj-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  /* Less above than below: the hero's own foot is the breathing room on top. */
+  padding: clamp(3rem, 5vw, 5rem) 0 clamp(4.5rem, 8vw, 8rem);
+  background-color: hsl(var(--bg));
+}
+
+/* Set before the reveal runs, and released by it. */
+.pj-hide {
+  visibility: hidden;
+}
+
+/* --- Header ------------------------------------------------- */
+
+.pj-head {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 4.5rem);
+}
+
+@media (min-width: 1024px) {
+  .pj-head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+/* The filter: three words on a hairline, the chosen one underlined by a rule
+   that slides to it. A segmented pill would be the app-store version; this is
+   the same control in the site's editorial voice. */
+.pj-filter {
+  --pj-ind-x: 0px;
+  --pj-ind-w: 0px;
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid hsl(var(--text) / 0.12);
+}
+
+.pj-filter-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--muted));
+  cursor: pointer;
+  transition: color 400ms var(--pj-ease);
+}
+
+.pj-filter-btn[aria-pressed='true'] {
+  color: hsl(var(--text));
+}
+
+.pj-filter-btn:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.8);
+  outline-offset: 4px;
+}
+
+.pj-filter-count {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: hsl(var(--champagne) / 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sits on the hairline, over the chosen word. */
+.pj-filter-ind {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: var(--pj-ind-w);
+  height: 1px;
+  background-color: hsl(var(--champagne));
+  translate: var(--pj-ind-x) 0;
+  transition:
+    translate 600ms var(--pj-ease),
+    width 600ms var(--pj-ease);
+}
+
+@media (hover: hover) {
+  .pj-filter-btn:hover {
+    color: hsl(var(--text));
+  }
+}
+
+/* --- The grid ----------------------------------------------- */
+
+.pj-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .pj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem 1.75rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .pj-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4.5rem 2.25rem;
+  }
+}
+
+.pj-card {
+  visibility: hidden;
+}
+
+/* The anchor for the stretched link, below. */
+.pj-article {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pj-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: hsl(var(--surface));
+}
+
+/* A hairline that draws around the plate on hover — the portfolio's detail. */
+.pj-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px hsl(var(--champagne) / 0);
+  transition: box-shadow 700ms var(--pj-ease);
+}
+
+.pj-zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: scale 1400ms var(--pj-ease);
+}
+
+.pj-media {
+  will-change: transform;
+}
+
+/* --- Words -------------------------------------------------- */
+
+.pj-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 1.25rem;
+}
+
+.pj-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: hsl(var(--champagne));
+}
+
+.pj-idx {
+  letter-spacing: 0.1em;
+  color: hsl(var(--text) / 0.3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pj-title {
+  margin: 0.6rem 0 0;
+  font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: hsl(var(--text));
+}
+
+.pj-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole card is the link's hit area. */
+.pj-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.pj-link:focus-visible {
+  outline: none;
+}
+
+.pj-card:has(.pj-link:focus-visible) .pj-frame::after {
+  box-shadow: inset 0 0 0 1px hsl(var(--champagne) / 0.8);
+}
+
+.pj-summary {
+  margin: 0.75rem 0 0;
+  max-width: 38ch;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  color: hsl(var(--muted));
+}
+
+/* Pushed to the card's foot, so the actions line up across a row whatever
+   length each summary runs to. */
+.pj-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  /* The same bottom padding as the button variant's underline room, so a
+     "View project" and an "Enquire" in one row sit on one line. */
+  padding-top: 1.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--text));
+}
+
+.pj-cta svg {
+  color: hsl(var(--champagne));
+  transition: translate 500ms var(--pj-ease);
+}
+
+.pj-cta--button {
+  position: relative;
+  z-index: 2;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  /* A rule that grows under the word on hover — the only affordance a text
+     button needs. */
+  background-image: linear-gradient(hsl(var(--champagne)), hsl(var(--champagne)));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 600ms var(--pj-ease);
+}
+
+.pj-cta--button:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.8);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .pj-card:hover .pj-zoom {
+    scale: 1.05;
+  }
+
+  .pj-card[data-linked='true']:hover .pj-frame::after {
+    box-shadow: inset 0 0 0 1px hsl(var(--champagne) / 0.55);
+  }
+
+  .pj-card[data-linked='true']:hover .pj-cta svg {
+    translate: 2px -2px;
+  }
+
+  .pj-cta--button:hover {
+    background-size: 100% 1px;
+  }
+
+  .pj-cta--button:hover svg {
+    translate: 3px 0;
+  }
+}
+
+/* --- Reduced motion ------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-hide,
+  .pj-card {
+    visibility: visible !important;
+  }
+
+  .pj-zoom,
+  .pj-frame::after,
+  .pj-filter-ind,
+  .pj-cta svg,
+  .pj-cta--button {
+    transition: none;
+  }
+}

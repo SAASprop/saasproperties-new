@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { PROPERTY, type Media } from "../../lib/property";
 import { PropertyMedia } from "../PropertyMedia";
+import { Link } from "../Link";
 import { useRevealed } from "../../lib/reveal";
 import { useMotionDisabled } from "../../lib/motion";
 import "./hero-v3.css";
@@ -12,10 +13,25 @@ import "./hero-v3.css";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 /**
- * Everything the hero needs to render. Both pages supply this shape: the
- * property page from PROPERTY, the company home page from COMPANY.
+ * Everything the hero needs to render. Every page supplies this shape: the
+ * property page from PROPERTY, the home page from COMPANY, the inner pages from
+ * their own content.
  */
 export interface HeroContent {
+  /**
+   * `full` is the landing hero — a whole screen, a scroll cue. `page` is the
+   * inner-page hero for Our Projects, and for About Us and Contact Us when they
+   * become pages: the same scrim, meta line, rule, type and entrance, at about
+   * two-thirds of the height, with a breadcrumb in place of the eyebrow and no
+   * cue, because the content starts in view below it. One family, so moving
+   * between pages feels like one site rather than several templates.
+   */
+  variant?: "full" | "page";
+  /**
+   * Shown in place of the eyebrow on an inner page. The last entry is the page
+   * itself and is not a link.
+   */
+  breadcrumb?: readonly { label: string; to?: string }[];
   eyebrow: string;
   place: { name: string; detail: string };
   /** Stacked, one line per entry. Two short words is the design intent. */
@@ -30,7 +46,8 @@ export interface HeroContent {
    */
   standfirst?: boolean;
   summary: string;
-  scrollHint: string;
+  /** The landing hero's cue. An inner page leaves it out. */
+  scrollHint?: string;
   media: Media;
 }
 
@@ -78,7 +95,8 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
         gsap.set(standfirstWords.words, { opacity: 0, y: 30, rotationX: -45 });
       }
       gsap.set('[data-hero="body"]', { opacity: 0, y: 40 });
-      gsap.set('[data-hero="scroll"]', { opacity: 0, y: 20 });
+      const cue = root.current?.querySelector('[data-hero="scroll"]');
+      if (cue) gsap.set(cue, { opacity: 0, y: 20 });
       gsap.set('[data-hero="meta"]', { opacity: 0, y: -20 });
 
       // Offsets pulled in across the board. The sequence is unchanged — title,
@@ -106,8 +124,8 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
 
       intro
         .to('[data-hero="body"]', { opacity: 1, y: 0, duration: 0.75 }, 0.5)
-        .to('[data-hero="scroll"]', { opacity: 1, y: 0, duration: 0.7 }, 0.95)
         .to('[data-hero="meta"]', { opacity: 1, y: 0, duration: 0.7 }, 0.8);
+      if (cue) intro.to(cue, { opacity: 1, y: 0, duration: 0.7 }, 0.95);
 
       // The cue is an instruction, so it stops once it has been followed.
       // A toggled attribute rather than a tween: the sweep is a CSS animation
@@ -171,6 +189,7 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
       // on the copy rather than on the hero the visitor is already looking at.
       ref={root}
       className="hero-v3 full-bleed"
+      data-variant={content.variant ?? "full"}
       aria-label={`${content.name} — hero`}
     >
       <div data-hero="bg" className="hero-v3__bg">
@@ -189,7 +208,27 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
 
       <div className="hero-v3__inner">
         <div data-hero="meta" className="hero-v3__meta">
-          <span>{content.eyebrow}</span>
+          {content.breadcrumb ? (
+            <nav aria-label="Breadcrumb">
+              <ol className="hero-v3__crumbs">
+                {content.breadcrumb.map((crumb, i) => (
+                  <li key={crumb.label}>
+                    {crumb.to ? (
+                      <Link to={crumb.to} className="hero-v3__crumb-link">
+                        {crumb.label}
+                      </Link>
+                    ) : (
+                      <span aria-current={i === content.breadcrumb!.length - 1 ? "page" : undefined}>
+                        {crumb.label}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : (
+            <span>{content.eyebrow}</span>
+          )}
           <span>
             {content.place.name} · {content.place.detail}
           </span>
@@ -225,6 +264,7 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
                 {content.summary}
               </p>
             </div>
+            {content.scrollHint && (
             <div data-hero="scroll" className="hero-v3__scroll">
               {content.scrollHint}
               {/* The travelling rule, which is the part that reads as an
@@ -235,6 +275,7 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
                 <span className="hero-v3__scroll-glint" />
               </span>
             </div>
+            )}
           </div>
         </div>
       </div>

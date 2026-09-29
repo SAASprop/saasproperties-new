@@ -3,6 +3,7 @@ import { PageShell } from '../components/PageShell'
 import { ScrollStory } from '../components/scroll-story'
 import { PROPERTY_NAV } from '../lib/content'
 import { PROPERTY } from '../lib/property'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 /** Split at the page, because each page has its own chunk to fetch. */
 const PropertyBelowFold = lazy(() => import('../components/PropertyBelowFold'))
@@ -17,6 +18,8 @@ const PropertyBelowFold = lazy(() => import('../components/PropertyBelowFold'))
  * on the right of the bar on a project page and nowhere else.
  */
 export default function ReemEleven() {
+  useDocumentTitle(`${PROPERTY.name} — SAAS Properties`)
+
   return (
     <PageShell
       navLinks={PROPERTY_NAV}

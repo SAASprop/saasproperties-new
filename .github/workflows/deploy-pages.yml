@@ -28,18 +28,25 @@ jobs:
 
       - run: npm ci
 
-      # A Pages *project* site is served from /<repo>/, so the build needs the
-      # base path. Every other host — a custom domain, a local run — uses "/",
-      # which is the default in vite.config.ts.
-      - run: npm run build
-        env:
-          VITE_BASE: /saasproperties-new/
-
       # enablement lets the first run turn Pages on itself and set the source to
-      # Actions, instead of failing until someone configures it by hand.
-      - uses: actions/configure-pages@v5
+      # Actions, instead of failing until someone configures it by hand. It runs
+      # before the build because the build needs its answer, below.
+      - id: pages
+        uses: actions/configure-pages@v5
         with:
           enablement: true
+
+      # Where Pages serves this site, asked of Pages rather than written down.
+      # A repository named <owner>.github.io is served from the root and gets
+      # "" here; any other repository is a project site under /<repo>/ and gets
+      # "/<repo>". So the same workflow builds correctly for
+      # saasprop.github.io/saasproperties-new/ today and for
+      # saasprop.github.io/ once the repository is renamed saasprop.github.io —
+      # it was hardcoded to /saasproperties-new/ before, which would have
+      # shipped a blank page the moment the site moved.
+      - run: npm run build
+        env:
+          VITE_BASE: ${{ steps.pages.outputs.base_path }}/
 
       - uses: actions/upload-pages-artifact@v3
         with:

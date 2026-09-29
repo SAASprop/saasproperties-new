@@ -20,6 +20,8 @@ const PROPERTY_SECTION_IDS = new Set<string>(PROPERTY_NAV.map(({ id }) => id))
  */
 const Home = lazy(() => import('./pages/Home'))
 const ReemEleven = lazy(() => import('./pages/ReemEleven'))
+const Projects = lazy(() => import('./pages/Projects'))
+const Contact = lazy(() => import('./pages/Contact'))
 
 export default function App() {
   const path = useRoute()
@@ -50,7 +52,16 @@ export default function App() {
    * here — see the redirect note in public/_redirects for how the host is told
    * to send `/` traffic on, and lib/router for the hash handling.
    */
-  const page = path === ROUTES.reemEleven ? <ReemEleven /> : <Home />
+  const page =
+    path === ROUTES.reemEleven ? (
+      <ReemEleven />
+    ) : path === ROUTES.projects ? (
+      <Projects />
+    ) : path === ROUTES.contact ? (
+      <Contact />
+    ) : (
+      <Home />
+    )
 
   // No fallback: index.html paints a first frame of its own, and each page opens
   // with its loader, so a spinner here would be a third loading state.

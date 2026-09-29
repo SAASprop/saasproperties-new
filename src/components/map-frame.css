@@ -1,0 +1,51 @@
+/* ===========================================================
+   The dark Google map frame — shared by the Reem Eleven Location section and
+   the Contact Us page's two sales galleries, so every map on the site is the
+   same object. Class names keep their original loc- prefix so nothing that
+   already used them had to change.
+   =========================================================== */
+
+/* ---- Dark map ----
+   A `maps/embed?pb=` iframe takes no style parameters and its document is
+   cross-origin, so the styled-map JSON that the Maps JavaScript API accepts is
+   not available here without an API key. Filtering the iframe from the outside
+   is the only treatment that reaches the tiles: invert flips the light basemap
+   to dark, and the hue rotation puts the blues back where they belong so the
+   Gulf still reads as water rather than orange.
+
+   Two honest side effects: Google's own marker and the attribution are
+   recoloured by the same filter — both stay fully legible, which is what the
+   embed terms require — and a filter on a large element is composited work, so
+   the iframe is only mounted once the section is near the viewport. */
+.loc-map-frame iframe {
+  filter: invert(0.92) hue-rotate(187deg) saturate(0.55) brightness(0.98)
+    contrast(1.04);
+  /* The embed ships a white page behind the tiles; without this it flashes
+     bright for a frame before the filter has anything to invert. */
+  background-color: hsl(var(--bg));
+}
+
+/* The map frame is pressable, so it answers to the pointer: the champagne
+   hairline comes up and the whole plate lifts very slightly out of the page.
+   Only border-color and transform, both cheap, and neither touches the iframe
+   itself — filtering that would repaint the map every frame. */
+.loc-map-frame {
+  transition:
+    border-color 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.loc-map-frame:has(.loc-map-open:where(:hover, :focus-visible)) {
+  border-color: hsl(var(--champagne) / 0.65);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loc-map-frame {
+    transition: none;
+  }
+
+  .loc-map-frame:has(.loc-map-open:where(:hover, :focus-visible)) {
+    transform: none;
+  }
+}

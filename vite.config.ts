@@ -63,14 +63,15 @@ function staticRoutes(): Plugin {
  * The one deployment that cannot use `/` is a GitHub Pages *project* site, which
  * is served from `https://<user>.github.io/<repo>/` — there, every emitted URL
  * has to carry the repo name or the page loads blank. That is a property of the
- * host, not of the code, so it comes in as an environment variable and the
- * workflow sets it. Nothing else in the codebase names a base path: components
- * read `import.meta.env.BASE_URL` (see `asset()` in lib/property) and Vite
- * rewrites the root-relative URLs in index.html, so both cases follow from this
- * one value.
+ * host, not of the code, so it comes in as an environment variable. The deploy
+ * workflow asks Pages for it (configure-pages' `base_path`), so a repository
+ * named <owner>.github.io builds for `/` and any other for `/<repo>/` without
+ * an edit here. Nothing else in the codebase names a base path: components read
+ * `import.meta.env.BASE_URL` (see `asset()` in lib/property) and Vite rewrites
+ * the root-relative URLs in index.html, so every case follows from this value.
  *
- *   VITE_BASE=/saasproperties-new/ npm run build   # GitHub Pages project site
- *   npm run build                                  # any root-level host
+ *   npm run build                          # the root: saasprop.github.io, any domain
+ *   VITE_BASE=/<repo>/ npm run build       # a GitHub Pages project site
  */
 const base = process.env.VITE_BASE || '/'
 

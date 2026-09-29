@@ -15,6 +15,12 @@ export type Media =
       kind: "video";
       /** Progressive MP4. Any normal web encode works; no scrub encoding needed. */
       mp4: string;
+      /**
+       * A smaller rendition for phones, served below 768px. A portrait phone
+       * shows only a narrow central slice of a landscape reel, so the full-width
+       * file is mostly spent on pixels that are cropped away.
+       */
+      mp4Mobile?: string;
       /** Shown while the video loads, and used outright under reduced motion. */
       poster: string;
       /**
@@ -229,8 +235,10 @@ export interface Timeline {
   /** One line of standfirst under the heading. */
   intro: string;
   /**
-   * In order, earliest first. The rule and the counter are both derived from
-   * this, so adding a milestone needs no change to the component.
+   * In order, earliest first — the way a history is written down. The page
+   * reverses it and shows the newest first. The rail, the ticks and the counter
+   * are all derived from this, so adding a milestone needs no change to the
+   * component.
    */
   milestones: Milestone[];
 }

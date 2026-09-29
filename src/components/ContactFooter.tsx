@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { BRAND, FOOTER } from "../lib/content";
 import { useMotionDisabled } from "../lib/motion";
 import { SaasLogo } from "./SaasLogo";
+import { Link } from "./Link";
 
 /** Rise-and-fade, staggered by band so the footer arrives in reading order. */
 const BANDS = [0, 0.08, 0.16, 0.24];
@@ -24,21 +25,41 @@ function FooterLink({ label, href }: { label: string; href: string | null }) {
   }
 
   const external = href.startsWith("http");
+  const className =
+    "group inline-flex items-start gap-1.5 text-sm leading-relaxed text-muted transition-colors duration-300 hover:text-text focus-visible:text-text";
+  const inner = (
+    <>
+      <span className="underline-offset-4 group-hover:underline">{label}</span>
+      <ArrowUpRight
+        size={13}
+        strokeWidth={1.25}
+        aria-hidden="true"
+        className="mt-1 shrink-0 text-champagne opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+      />
+    </>
+  );
+
+  // A route of this site goes through Link, which adds the deployment's base
+  // path — a bare "/properties/" would miss the subdirectory GitHub Pages
+  // serves from — and changes page without reloading the document.
+  if (href.startsWith("/")) {
+    return (
+      <li>
+        <Link to={href} className={className}>
+          {inner}
+        </Link>
+      </li>
+    );
+  }
 
   return (
     <li>
       <a
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="group inline-flex items-start gap-1.5 text-sm leading-relaxed text-muted transition-colors duration-300 hover:text-text focus-visible:text-text"
+        className={className}
       >
-        <span className="underline-offset-4 group-hover:underline">{label}</span>
-        <ArrowUpRight
-          size={13}
-          strokeWidth={1.25}
-          aria-hidden="true"
-          className="mt-1 shrink-0 text-champagne opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-        />
+        {inner}
       </a>
     </li>
   );

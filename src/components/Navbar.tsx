@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { BRAND, ENQUIRE } from "../lib/content";
+import { ArrowUpRight } from "lucide-react";
 import { SaasLogo } from "./SaasLogo";
 import { PropertiesPanel } from "./PropertiesPanel";
 import "./navbar.css";
 import { useMotionDisabled } from "../lib/motion";
 import { ROUTES } from "../lib/routes";
 import { currentPath, navigate, scrollToId } from "../lib/router";
+import { scrollPageTo } from "../lib/smooth-scroll";
 
 /** One link in the bar: a label and the section id it scrolls to. */
 export interface NavItem {
@@ -20,6 +22,17 @@ export interface NavItem {
    * so the bar cannot show two items lit at once.
    */
   noHighlight?: boolean;
+  /**
+   * Leaves the site: opens in a new tab and carries a small arrow, so nobody
+   * clicks it expecting a section of this page. Leasing, which is handled on
+   * Fedary.
+   */
+  href?: string;
+  /**
+   * The page `id` lives on, when it is not this one — About Us from the
+   * Projects page goes back to the home page's #about.
+   */
+  to?: string;
 }
 
 /**
@@ -33,11 +46,21 @@ export interface NavItem {
 export function Navbar({
   links,
   projectMark,
+  contactTo,
 }: {
   links: readonly NavItem[];
   /** The wordmark on the right. A project page has one; the home page does not. */
   projectMark?: { src: string; alt: string };
+  /**
+   * The page Contact Us goes to, for a page with no enquiry section of its own.
+   * Left out, Contact Us scrolls to this page's #contact, as it always has.
+   */
+  contactTo?: string;
 }) {
+  /** Contact Us, which the bar adds after the page's own items. */
+  const contactItem: NavItem = contactTo
+    ? { id: ENQUIRE.targetId, label: ENQUIRE.label, to: contactTo }
+    : { id: ENQUIRE.targetId, label: ENQUIRE.label };
   const [activeId, setActiveId] = useState<string>(links[0].id);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -158,8 +181,11 @@ export function Navbar({
    */
   useEffect(() => {
     const ids = [
-      ...links.filter(({ noHighlight }) => !noHighlight).map(({ id }) => id),
-      ENQUIRE.targetId,
+      ...links
+        .filter(({ noHighlight, href, to }) => !noHighlight && !href && !to)
+        .map(({ id }) => id),
+      // Only when the enquiry section is on this page.
+      ...(contactTo ? [] : [ENQUIRE.targetId]),
     ];
     let frame = 0;
 
@@ -192,14 +218,56 @@ export function Navbar({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [links]);
+  }, [links, contactTo]);
+
+  /**
+   * The bar steps out of the way on the way down and comes back on the way up.
+   *
+   * Going down, the reader is reading, and a 70px band across the top of every
+   * photograph is only in the way. Going up is the gesture of someone looking
+   * for somewhere to go, so any upward scroll brings it straight back.
+   *
+   * It never hides near the top, where it belongs to the hero, and never while
+   * something in it is open or focused: a menu that slides away from under the
+   * pointer, or a focused link scrolled off-screen, would both be lost.
+   */
+  const [hidden, setHidden] = useState(false);
+  /** Whether keyboard focus is inside the bar, which pins it in view. */
+  const focusInside = useRef(false);
+  const holdOpen = menuOpen || panel !== null;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 100);
-    onScroll();
+    let lastY = window.scrollY;
+    let frame = 0;
+
+    const measure = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+
+      setScrolled(y > 100);
+
+      if (holdOpen || focusInside.current || y < 160) {
+        setHidden(false);
+        return;
+      }
+      // A few pixels either way is a trackpad settling, not a direction.
+      if (delta > 6) setHidden(true);
+      else if (delta < -6) setHidden(false);
+    };
+
+    const onScroll = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(measure);
+    };
+
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [holdOpen]);
 
   // Lock the page behind the mobile overlay.
   useEffect(() => {
@@ -228,7 +296,7 @@ export function Navbar({
   const toBrandHome = () => {
     setMenuOpen(false);
     if (currentPath() === ROUTES.home) {
-      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      scrollPageTo(0, { immediate: reducedMotion });
       return;
     }
     navigate(ROUTES.home);
@@ -243,13 +311,52 @@ export function Navbar({
     scrollToId(id);
   };
 
+  /** A bar item was pressed: its section here, or its section on its own page. */
+  const go = (link: NavItem) => {
+    if (link.to && currentPath() !== link.to) {
+      setMenuOpen(false);
+      setSheetOpen(false);
+      closePanelNow();
+      // Contact Us arrives at the top of its page, like any page visit; a
+      // section item lands on its section.
+      navigate(link.to, link.id === ENQUIRE.targetId ? {} : { hash: link.id });
+      return;
+    }
+    scrollTo(link.id);
+  };
+
+  /** Close whatever is open as an external link opens its new tab. */
+  const leave = () => {
+    setMenuOpen(false);
+    setSheetOpen(false);
+    closePanelNow();
+  };
+
   return (
     <>
       {/* The bar draws itself in as the page leaves the hero: it tightens
           against the top edge and a faint ground fades up behind it, so the pill
           keeps its contrast once content rather than the reel is underneath. */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[padding,background-color,backdrop-filter] duration-500 ease-out ${
+        data-hidden={hidden ? "true" : "false"}
+        onFocus={(event) => {
+          // Keyboard focus only. A mouse click focuses the button too, and
+          // counting that would keep the bar pinned after every nav click.
+          if (!(event.target as HTMLElement).matches(":focus-visible")) return;
+          focusInside.current = true;
+          setHidden(false);
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            focusInside.current = false;
+          }
+        }}
+        // Slid up by its own height rather than faded, so it reads as the bar
+        // tucking away above the page rather than disappearing from it. The
+        // ease is the page's own expo-out: quick to go, soft to land.
+        className={`fixed inset-x-0 top-0 z-50 transition-[padding,background-color,backdrop-filter,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+          hidden ? "-translate-y-full" : "translate-y-0"
+        } ${
           scrolled
             ? "bg-bg/70 py-3 backdrop-blur-md sm:py-3.5"
             : "bg-transparent py-4 sm:py-6"
@@ -326,7 +433,7 @@ export function Navbar({
                   >
                     <button
                       type="button"
-                      onClick={() => scrollTo(link.id)}
+                      onClick={() => go(link)}
                       onFocus={() => openPanel(link.panel as string)}
                       aria-expanded={panel === link.panel}
                       aria-haspopup="true"
@@ -356,11 +463,33 @@ export function Navbar({
                 );
               }
 
+              if (link.href) {
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={leave}
+                    className="group inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] text-muted transition-colors duration-300 hover:text-text"
+                  >
+                    {link.label}
+                    <ArrowUpRight
+                      size={11}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                      className="text-champagne/70 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px"
+                    />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                );
+              }
+
               return (
                 <button
                   key={link.id}
                   type="button"
-                  onClick={() => scrollTo(link.id)}
+                  onClick={() => go(link)}
                   className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition-colors duration-300 ${
                     lit ? "text-text" : "text-muted hover:text-text"
                   }`}
@@ -372,7 +501,7 @@ export function Navbar({
             })}
             <button
               type="button"
-              onClick={() => scrollTo(ENQUIRE.targetId)}
+              onClick={() => go(contactItem)}
               // Styled as one more nav link rather than a button: same classes,
               // same active state, no arrow.
               className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition-colors duration-300 ${
@@ -430,6 +559,8 @@ export function Navbar({
         surely as unmounting did, and the fade is a plain transition.
       */}
       <div
+        // Its own scroller: Lenis must leave the wheel to it.
+        data-lenis-prevent
         className="nav-overlay fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-bg lg:hidden"
         data-open={menuOpen ? "true" : "false"}
         aria-hidden={!menuOpen}
@@ -442,7 +573,7 @@ export function Navbar({
                 Same gutters as the nav itself: the links start on exactly the
                 vertical of the button that opened them. */}
             <div className="flex min-h-full flex-col justify-center gap-1 px-5 pb-12 pt-28 md:px-[3.75rem]">
-              {[...links, { id: ENQUIRE.targetId, label: ENQUIRE.label } as NavItem].map(
+              {[...links, contactItem].map(
                 (link) =>
                   link.panel ? (
                     // Properties expands in place rather than opening a second
@@ -470,11 +601,24 @@ export function Navbar({
                         <PropertiesPanel variant="sheet" onNavigate={() => setMenuOpen(false)} />
                       )}
                     </div>
+                  ) : link.href ? (
+                    <a
+                      key={link.id}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={leave}
+                      className="flex items-center gap-3 py-2 text-left font-display text-[clamp(1.75rem,6.5vh,2.25rem)] italic leading-tight text-text"
+                    >
+                      {link.label}
+                      <ArrowUpRight size={20} strokeWidth={1.25} aria-hidden="true" className="text-champagne" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
                   ) : (
                     <button
                       key={link.id}
                       type="button"
-                      onClick={() => scrollTo(link.id)}
+                      onClick={() => go(link)}
                       // Sized against the viewport's height rather than a
                       // breakpoint: what runs out on a short screen is vertical
                       // room, and no width-based step can see that.

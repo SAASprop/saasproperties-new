@@ -1,13 +1,14 @@
 /* ===========================================================
-   The Properties popover.
+   The Our Projects menu.
 
-   Compact by design. This replaced a full-width mega-panel that covered most of
-   the screen for three entries — the luxury is meant to come from proportion
-   and restraint, not from scale, and a menu that swallows the page is neither.
+   Desktop: a preview beside a numbered, two-emirate index. Still a popover, not
+   a mega-menu — it sits under its own nav item at the width of its contents and
+   leaves the page visible around it. At ten projects the list is what carries
+   the menu; the preview is there to recognise a building, not to find one.
 
-   Two hosts, one set of contents: `data-variant="pop"` is the popover anchored
-   under the nav item, `sheet` is the same list expanded inside the mobile
-   overlay. Only the frame differs, so the typography cannot drift between them.
+   Mobile: the same index inside the overlay, without the preview.
+
+   One set of type for both, so they cannot drift.
    =========================================================== */
 
 .pp {
@@ -15,36 +16,69 @@
 }
 
 .pp[data-variant='pop'] {
-  /* Narrow enough to read as a card belonging to one word in the bar. Any wider
-     and it starts to look like a section rather than a menu. */
-  width: 20.5rem;
-  padding: 1rem 1rem 0.75rem;
+  /* Clamped to the viewport so it can never be the thing that makes the page
+     scroll sideways at the lg breakpoint. */
+  width: min(43rem, calc(100vw - 2.5rem));
+  padding: 1.25rem 1.25rem 0;
   background-color: hsl(var(--bg) / 0.97);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  /* One hairline all round, and a shadow deep enough to lift it off the page
-     without becoming the thing you notice. */
   border: 1px solid hsl(var(--text) / 0.1);
-  box-shadow: 0 1.75rem 3.5rem -1.25rem rgb(0 0 0 / 0.85);
+  box-shadow: 0 2rem 4rem -1.5rem rgb(0 0 0 / 0.9);
 }
 
 .pp[data-variant='sheet'] {
-  padding: 0.25rem 0 0.5rem;
+  padding: 0.5rem 0 0.25rem;
 }
 
-/* --- Groups ------------------------------------------------- */
-
-/* One block per emirate. The hairline between them is what makes two lists read
-   as one panel rather than as two panels stacked. */
-.pp-group + .pp-group {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid hsl(var(--text) / 0.08);
+.pp-body {
+  display: flex;
+  gap: 1.75rem;
 }
 
-.pp-place {
-  margin: 0 0 0.5rem;
-  padding-inline: 0.5rem;
+/* --- Preview ------------------------------------------------ */
+
+.pp-preview {
+  display: flex;
+  flex: 0 0 12.5rem;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.pp-preview-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: hsl(var(--surface));
+}
+
+/* Stacked; the active one fades up and settles back from a slight overscale,
+   the same two-speed gesture the page uses everywhere else, at menu tempo. */
+.pp-preview-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  scale: 1.06;
+  transition:
+    opacity 450ms var(--pp-ease),
+    scale 900ms var(--pp-ease);
+}
+
+.pp-preview-layer[data-active='true'] {
+  opacity: 1;
+  scale: 1;
+}
+
+.pp-preview-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.85rem;
+}
+
+.pp-preview-place {
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.26em;
@@ -52,17 +86,76 @@
   color: hsl(var(--champagne));
 }
 
-.pp[data-variant='sheet'] .pp-place {
-  padding-inline: 0;
-  margin-bottom: 0.75rem;
+.pp-preview-name {
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: hsl(var(--text));
 }
 
-/* --- Rows --------------------------------------------------- */
+.pp-preview-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--muted));
+  transition: color 400ms var(--pp-ease);
+}
+
+a.pp-preview:hover .pp-preview-cta {
+  color: hsl(var(--champagne));
+}
+
+.pp-preview-cta[data-hidden='true'] {
+  visibility: hidden;
+}
+
+/* --- The index ---------------------------------------------- */
+
+.pp-groups {
+  display: flex;
+  flex: 1;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.pp-group {
+  min-width: 0;
+}
+
+/* Abu Dhabi holds eight and takes the room; Dubai holds two. */
+.pp-group:first-child {
+  flex: 1.35;
+}
+
+.pp-group:last-child {
+  flex: 1;
+}
+
+.pp-place {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.6rem;
+  padding: 0 0 0.6rem;
+  border-bottom: 1px solid hsl(var(--text) / 0.08);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: hsl(var(--champagne));
+}
+
+.pp-count {
+  letter-spacing: 0.12em;
+  color: hsl(var(--text) / 0.3);
+  font-variant-numeric: tabular-nums;
+}
 
 .pp-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -70,110 +163,122 @@
 
 .pp-row {
   display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  padding: 0.5rem;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
   text-decoration: none;
-  transition: background-color 400ms var(--pp-ease);
-}
-
-.pp-item[data-linked='true'] .pp-row:where(:hover, :focus-visible) {
-  background-color: hsl(var(--text) / 0.05);
-}
-
-.pp-item[data-linked='false'] .pp-row {
   cursor: default;
+}
+
+.pp-item[data-linked='true'] .pp-row {
+  cursor: pointer;
 }
 
 .pp-row:focus-visible {
   outline: 1px solid hsl(var(--champagne) / 0.7);
-  outline-offset: -1px;
+  outline-offset: 2px;
 }
 
-/* --- Thumbnail ---------------------------------------------- */
-
-.pp-thumb {
-  position: relative;
-  display: block;
+.pp-idx {
   flex-shrink: 0;
-  width: 3.75rem;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background-color: hsl(var(--surface));
+  width: 1.1rem;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: hsl(var(--text) / 0.28);
+  font-variant-numeric: tabular-nums;
+  transition: color 400ms var(--pp-ease);
 }
-
-.pp[data-variant='sheet'] .pp-thumb {
-  /* Larger on a phone, where there is width to spare and the photograph is
-     doing more of the work of identifying the building — but only as large as
-     lets all five rows and the rest of the menu share one screen. At 6rem the
-     expanded list pushed Leasing and Contact Us below the fold. */
-  width: 4.5rem;
-}
-
-.pp-thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: scale 700ms var(--pp-ease);
-}
-
-.pp-item[data-linked='true'] .pp-row:where(:hover, :focus-visible) .pp-thumb img {
-  scale: 1.08;
-}
-
-.pp-item[data-linked='false'] .pp-thumb img {
-  opacity: 0.55;
-}
-
-/* --- Text --------------------------------------------------- */
 
 .pp-name {
   flex: 1;
   min-width: 0;
   font-size: 1.0625rem;
-  font-style: normal;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.005em;
-  color: hsl(var(--text));
-  /* One line: the popover's width is fixed, and a wrapped name would push the
-     rows to different heights. */
+  /* A project without a page sits a step back from the one with a page, so
+     the menu shows at a glance where there is somewhere to go — without a
+     badge saying so. */
+  color: hsl(var(--text) / 0.66);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition:
+    color 400ms var(--pp-ease),
+    translate 500ms var(--pp-ease);
 }
 
-.pp[data-variant='sheet'] .pp-name {
-  font-size: 1.125rem;
+.pp-item[data-linked='true'] .pp-name {
+  color: hsl(var(--text));
+}
+
+/* Hover brightens and nudges every row, linked or not, because every row
+   drives the preview. Only the linked one gets the arrow. */
+.pp-row:focus-visible .pp-name {
+  color: hsl(var(--text));
+  translate: 0.2rem 0;
+}
+
+.pp-row:focus-visible .pp-idx {
+  color: hsl(var(--champagne));
+}
+
+/* Hover only where there is a pointer: in the mobile sheet a tapped row would
+   otherwise stay nudged and lit after the finger lifts. */
+@media (hover: hover) {
+  .pp-item:hover .pp-name {
+    color: hsl(var(--text));
+    translate: 0.2rem 0;
+  }
+
+  .pp-item:hover .pp-idx {
+    color: hsl(var(--champagne));
+  }
 }
 
 .pp-arrow {
   flex-shrink: 0;
-  color: hsl(var(--text) / 0.3);
-  transition:
-    color 400ms var(--pp-ease),
-    translate 400ms var(--pp-ease);
+  align-self: center;
+  color: hsl(var(--champagne) / 0.75);
+  transition: translate 400ms var(--pp-ease);
 }
 
-.pp-item[data-linked='true'] .pp-row:where(:hover, :focus-visible) .pp-arrow {
-  color: hsl(var(--champagne));
+.pp-row:focus-visible .pp-arrow {
   translate: 2px -2px;
 }
 
-/* --- The way out -------------------------------------------- */
+@media (hover: hover) {
+  .pp-item[data-linked='true']:hover .pp-arrow {
+    translate: 2px -2px;
+  }
+}
 
-.pp-all {
+/* --- Foot ----------------------------------------------------- */
+
+.pp-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 0.75rem;
-  padding: 0.75rem 0.5rem 0.25rem;
+  margin-top: 1.25rem;
+  padding: 0.9rem 0;
   border-top: 1px solid hsl(var(--text) / 0.08);
+}
+
+.pp-summary {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--text) / 0.35);
+}
+
+.pp-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: hsl(var(--muted));
+  color: hsl(var(--text));
   text-decoration: none;
   transition: color 400ms var(--pp-ease);
 }
@@ -182,16 +287,36 @@
   color: hsl(var(--champagne));
 }
 
-.pp[data-variant='sheet'] .pp-all {
-  padding-inline: 0;
-  margin-top: 0.5rem;
+/* --- Mobile sheet ------------------------------------------- */
+
+.pp[data-variant='sheet'] .pp-groups {
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pp[data-variant='sheet'] .pp-name {
+  font-size: 1.1875rem;
+}
+
+.pp[data-variant='sheet'] .pp-row {
+  padding: 0.45rem 0;
+}
+
+.pp[data-variant='sheet'] .pp-foot {
+  margin-top: 1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pp-thumb img,
+  .pp-preview-layer,
+  .pp-name,
+  .pp-idx,
   .pp-arrow,
-  .pp-row,
-  .pp-all {
+  .pp-all,
+  .pp-preview-cta {
     transition: none;
+  }
+
+  .pp-preview-layer {
+    scale: 1;
   }
 }

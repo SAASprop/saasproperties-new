@@ -1,8 +1,11 @@
 import { lazy } from 'react'
 import { PageShell } from '../components/PageShell'
+import { WhatsAppButton } from '../components/WhatsAppButton'
 import { ScrollStory } from '../components/scroll-story'
 import { HOME_NAV } from '../lib/content'
 import { COMPANY } from '../lib/company'
+import { ROUTES } from '../lib/routes'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 /** Split at the page, because each page has its own chunk to fetch. */
 const HomeBelowFold = lazy(() => import('../components/HomeBelowFold'))
@@ -18,11 +21,18 @@ const HomeBelowFold = lazy(() => import('../components/HomeBelowFold'))
  * No project mark in the bar: this is the house, not one of its buildings.
  */
 export default function Home() {
+  useDocumentTitle('SAAS Properties — Luxury Residences in Abu Dhabi & Dubai')
+
   return (
     <PageShell
       navLinks={HOME_NAV}
       hero={<ScrollStory content={COMPANY.hero} />}
       belowFold={<HomeBelowFold />}
+      floating={<WhatsAppButton />}
+      // Contact Us now leads to its own page, as it does from Our Projects,
+      // rather than to the Register Your Interest section further down this
+      // one.
+      contactTo={ROUTES.contact}
     />
   )
 }

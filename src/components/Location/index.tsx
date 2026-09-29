@@ -6,6 +6,7 @@ import { PROPERTY } from "../../lib/property";
 import { FeatureGlyph } from "../FeatureGlyph";
 import { useMotionDisabled } from "../../lib/motion";
 import "./styles.css";
+import "../map-frame.css";
 
 gsap.registerPlugin(ScrollTrigger);
 

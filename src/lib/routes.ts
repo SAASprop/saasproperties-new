@@ -12,6 +12,14 @@ export const ROUTES = {
    * is a new entry here and a new page component. Nothing else needs to know.
    */
   reemEleven: '/properties/abu-dhabi/reem-eleven/',
+  /**
+   * Every project in one grid — the "View all projects" destination. It sits at
+   * the root of the same /properties/ path the project pages live under, so the
+   * address reads as the index it is.
+   */
+  projects: '/properties/',
+  /** Contact Us — the details, the form, both sales galleries, and the FAQ. */
+  contact: '/contact-us/',
 } as const
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES]
