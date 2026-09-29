@@ -1,0 +1,289 @@
+/* ===========================================================
+   The country picker — calling code and nationality. See CountryPicker.tsx.
+
+   Square, one hairline, one soft shadow: the site's own panel, not a menu
+   borrowed from an app. Type is the body face at reading size, so a list of
+   two hundred names can be scanned rather than decoded.
+   =========================================================== */
+
+.cpk {
+  --cpk-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --cpk-row: 2.5rem;
+
+  position: relative;
+}
+
+/* --- Trigger ------------------------------------------------ */
+
+.cpk-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  /* The same box as the text inputs beside it, so the code and the number sit
+     on one baseline and share the field's underline. */
+  padding: 0.55rem 0 0.75rem;
+  border: 0;
+  background: none;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: hsl(var(--text));
+  text-align: left;
+  cursor: pointer;
+}
+
+.cpk-trigger:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.8);
+  outline-offset: 3px;
+}
+
+.cpk[data-variant='dial'] .cpk-trigger {
+  width: auto;
+  padding-right: 0.9rem;
+}
+
+.cpk-flag {
+  display: block;
+  flex-shrink: 0;
+  width: 21px;
+  height: 14px;
+  object-fit: cover;
+  /* A hairline so white-edged flags do not dissolve into a light surface, and
+     a ground so a flag still loading is a quiet block rather than a gap. */
+  box-shadow: 0 0 0 1px hsl(var(--text) / 0.14);
+  background-color: hsl(var(--text) / 0.06);
+}
+
+.cpk-code {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.cpk-value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.cpk-value-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpk-placeholder {
+  flex: 1;
+  color: hsl(var(--muted));
+}
+
+.cpk-chevron {
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: auto;
+  color: hsl(var(--muted));
+  transition:
+    rotate 300ms var(--cpk-ease),
+    color 300ms var(--cpk-ease);
+}
+
+.cpk[data-variant='dial'] .cpk-chevron {
+  margin-left: 0.15rem;
+}
+
+.cpk[data-open='true'] .cpk-chevron {
+  rotate: 180deg;
+  color: hsl(var(--champagne));
+}
+
+/* --- Panel -------------------------------------------------- */
+
+.cpk-pop {
+  position: absolute;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  min-width: 16rem;
+  background-color: hsl(0 0% 9%);
+  border: 1px solid hsl(var(--text) / 0.1);
+  box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.7);
+  animation: cpk-in 180ms var(--cpk-ease) both;
+}
+
+.cpk[data-variant='dial'] .cpk-pop {
+  width: min(20rem, calc(100vw - 2.5rem));
+}
+
+/* A nationality field can run the full width of a form; a list that wide puts
+   each name a long way from its check mark. Held to a reading width instead. */
+.cpk[data-variant='country'] .cpk-pop {
+  width: min(100%, 24rem);
+}
+
+.cpk-pop[data-align='end'] {
+  left: auto;
+  right: 0;
+}
+
+.cpk-pop[data-placement='bottom'] {
+  top: calc(100% + 0.5rem);
+}
+
+.cpk-pop[data-placement='top'] {
+  bottom: calc(100% + 0.5rem);
+  animation-name: cpk-in-up;
+}
+
+@keyframes cpk-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@keyframes cpk-in-up {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+/* The search: a line, like every other field on the site. */
+.cpk-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid hsl(var(--text) / 0.08);
+}
+
+.cpk-search-icon {
+  flex-shrink: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  color: hsl(var(--muted));
+}
+
+.cpk-search-input {
+  width: 100%;
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* 16px on touch screens stops iOS zooming the page when it takes focus. */
+  font-size: max(0.875rem, 16px);
+  color: hsl(var(--text));
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cpk-search-input {
+    font-size: 0.875rem;
+  }
+}
+
+.cpk-search-input::placeholder {
+  color: hsl(var(--muted));
+}
+
+.cpk-list {
+  max-height: var(--cpk-list-max, 18rem);
+  margin: 0;
+  padding: 0.3rem 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--stroke)) transparent;
+}
+
+.cpk-group {
+  padding: 0.7rem 0.9rem 0.35rem;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: hsl(var(--champagne) / 0.85);
+}
+
+.cpk-group:not(:first-child) {
+  margin-top: 0.3rem;
+  border-top: 1px solid hsl(var(--text) / 0.06);
+  padding-top: 0.85rem;
+}
+
+.cpk-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto 0.75rem;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: var(--cpk-row);
+  padding: 0 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: hsl(var(--text) / 0.82);
+  cursor: pointer;
+}
+
+.cpk[data-variant='country'] .cpk-option {
+  grid-template-columns: auto minmax(0, 1fr) 0.75rem;
+}
+
+.cpk-option[data-active='true'] {
+  background-color: hsl(var(--text) / 0.055);
+  color: hsl(var(--text));
+}
+
+.cpk-option[aria-selected='true'] {
+  color: hsl(var(--text));
+}
+
+.cpk-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpk-dial {
+  font-size: 0.8125rem;
+  color: hsl(var(--muted));
+  font-variant-numeric: tabular-nums;
+}
+
+.cpk-check {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: hsl(var(--champagne));
+  opacity: 0;
+}
+
+.cpk-option[aria-selected='true'] .cpk-check {
+  opacity: 1;
+}
+
+.cpk-empty {
+  padding: 1.1rem 0.9rem;
+  font-size: 0.8125rem;
+  color: hsl(var(--muted));
+}
+
+/* A finger needs a taller row than a pointer. */
+@media (pointer: coarse) {
+  .cpk {
+    --cpk-row: 2.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpk-pop {
+    animation: none;
+  }
+
+  .cpk-chevron {
+    transition: none;
+  }
+}

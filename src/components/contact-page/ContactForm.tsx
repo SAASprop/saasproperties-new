@@ -1,19 +1,21 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { CONTACT_PAGE } from '../../lib/contact-page'
 import { PROPERTY } from '../../lib/property'
 import { clearEnquiryInterest, peekEnquiryInterest, sendEnquiry } from '../../lib/enquiry'
-import { CountryDialSelect } from '../Contact/CountryDialSelect'
-import { COUNTRIES, type Country } from '../Contact/countries'
+import { CountryPicker } from '../forms/CountryPicker'
+import { DEFAULT_COUNTRY, type Country } from '../forms/countries'
+import { Field } from '../forms/Field'
+import { fieldA11y, isEmail } from '../forms/field-helpers'
 
 const copy = CONTACT_PAGE.form
 
-type Name = 'firstName' | 'lastName' | 'email' | 'phone' | 'nationality' | 'message'
+type Name = 'firstName' | 'lastName' | 'email' | 'phone' | 'message'
 type Values = Record<Name, string>
 type Errors = Partial<Record<Name, string>>
 type Status = 'idle' | 'sending' | 'done' | 'handoff' | 'error'
 
-const EMPTY: Values = { firstName: '', lastName: '', email: '', phone: '', nationality: '', message: '' }
+const EMPTY: Values = { firstName: '', lastName: '', email: '', phone: '', message: '' }
 
 /** What each field needs to be sent. The order is the order errors are checked in. */
 function validate(values: Values): Errors {
@@ -21,8 +23,7 @@ function validate(values: Values): Errors {
   if (!values.firstName.trim()) errors.firstName = 'Please enter your first name.'
   if (!values.lastName.trim()) errors.lastName = 'Please enter your last name.'
   if (!values.email.trim()) errors.email = 'Please enter your email address.'
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim()))
-    errors.email = 'Please enter a valid email address, like name@example.com.'
+  else if (!isEmail(values.email)) errors.email = 'Please enter a valid email address, like name@example.com.'
   const digits = values.phone.replace(/\D/g, '')
   if (!digits) errors.phone = 'Please enter your phone number.'
   else if (digits.length < 6) errors.phone = 'That number looks too short — please check it.'
@@ -33,11 +34,10 @@ function validate(values: Values): Errors {
 /**
  * The Contact Us page's form.
  *
- * The same underline fields as the Register Your Interest form, with two
- * differences a dedicated contact page earns: every field has a visible label
- * rather than a placeholder that disappears as you type, and the form says what
- * is wrong, where, before it sends. It shares the dialling-code picker and the
- * sending logic with that form rather than keeping a second copy of either.
+ * Built from the shared form parts (components/forms) — the same fields, pickers
+ * and button as the Register Your Interest form, at the roomier density a
+ * dedicated contact page can afford. Every field has a label that stays, and
+ * the form says what is wrong, where, before it sends.
  *
  * Errors appear once a field has been left, or on submit — never while someone
  * is still typing their first character. On submit the first problem gets the
@@ -52,7 +52,8 @@ export function ContactForm() {
     const interest = peekEnquiryInterest()
     return interest ? { ...EMPTY, message: `I would like to know more about ${interest}.` } : EMPTY
   })
-  const [country, setCountry] = useState<Country>(COUNTRIES[0])
+  const [country, setCountry] = useState<Country>(DEFAULT_COUNTRY)
+  const [nationality, setNationality] = useState<Country | null>(null)
   const [touched, setTouched] = useState<Partial<Record<Name, boolean>>>({})
   const [submitted, setSubmitted] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
@@ -88,13 +89,13 @@ export function ContactForm() {
           `Name: ${values.firstName.trim()} ${values.lastName.trim()}`,
           `Email: ${values.email.trim()}`,
           `Phone: ${phone}`,
-          values.nationality.trim() && `Nationality: ${values.nationality.trim()}`,
+          nationality && `Nationality: ${nationality.name}`,
           '',
           values.message.trim(),
           '',
           'Sent from the Contact Us page.',
         ],
-        payload: { ...values, phone, source: 'Contact Us page' },
+        payload: { ...values, phone, nationality: nationality?.name ?? '', source: 'Contact Us page' },
       })
       setStatus(result)
     } catch {
@@ -104,16 +105,17 @@ export function ContactForm() {
 
   if (status === 'done' || status === 'handoff') {
     return (
-      <div role="status" className="cp-form-done">
-        <span aria-hidden="true" className="cp-rule" />
-        <p className="cp-form-done-text font-display">
+      <div role="status" className="fm fm-done">
+        <span aria-hidden="true" className="fm-rule" />
+        <p className="fm-done-text font-display">
           {status === 'handoff' ? copy.handoffMessage : copy.successMessage}
         </p>
         <button
           type="button"
-          className="cp-textbtn"
+          className="fm-textbtn"
           onClick={() => {
             setValues(EMPTY)
+            setNationality(null)
             setTouched({})
             setSubmitted(false)
             setStatus('idle')
@@ -126,15 +128,22 @@ export function ContactForm() {
   }
 
   return (
-    <form id="contact-form" ref={form} className="cp-form" onSubmit={onSubmit} noValidate aria-labelledby={`${uid}-h`}>
-      <div className="cp-form-head">
-        <h3 id={`${uid}-h`} className="cp-form-title font-display">
+    <form
+      id="contact-form"
+      ref={form}
+      className="fm cp-form"
+      onSubmit={onSubmit}
+      noValidate
+      aria-labelledby={`${uid}-h`}
+    >
+      <div className="fm-head">
+        <h3 id={`${uid}-h`} className="fm-title font-display">
           {copy.heading}
         </h3>
-        <p className="cp-form-note">{copy.note}</p>
+        <p className="fm-note">{copy.note}</p>
       </div>
 
-      <div className="cp-fields">
+      <div className="fm-fields">
         <Field id={`${uid}-first`} label="First name" required error={shown('firstName')}>
           <input
             id={`${uid}-first`}
@@ -146,7 +155,7 @@ export function ContactForm() {
             onChange={set('firstName')}
             onBlur={leave('firstName')}
             {...fieldA11y(`${uid}-first`, shown('firstName'))}
-            className="cp-input"
+            className="fm-input"
           />
         </Field>
 
@@ -161,7 +170,7 @@ export function ContactForm() {
             onChange={set('lastName')}
             onBlur={leave('lastName')}
             {...fieldA11y(`${uid}-last`, shown('lastName'))}
-            className="cp-input"
+            className="fm-input"
           />
         </Field>
 
@@ -177,18 +186,18 @@ export function ContactForm() {
             onChange={set('email')}
             onBlur={leave('email')}
             {...fieldA11y(`${uid}-email`, shown('email'))}
-            className="cp-input"
+            className="fm-input"
           />
         </Field>
 
         <Field id={`${uid}-phone`} label="Phone number" required error={shown('phone')} wide>
-          <div className="cp-phone">
-            <CountryDialSelect
+          <div className="fm-phone">
+            <CountryPicker
               id={`${uid}-dial`}
+              variant="dial"
               value={country}
               onChange={setCountry}
               label="Country code"
-              hideLabel
               invalid={Boolean(shown('phone'))}
             />
             <input
@@ -202,28 +211,20 @@ export function ContactForm() {
               onChange={set('phone')}
               onBlur={leave('phone')}
               {...fieldA11y(`${uid}-phone`, shown('phone'))}
-              className="cp-input"
+              className="fm-input"
             />
           </div>
         </Field>
 
         <Field id={`${uid}-nat`} label="Nationality" error={undefined} wide>
-          <input
+          <CountryPicker
             id={`${uid}-nat`}
-            name="nationality"
-            type="text"
-            autoComplete="country-name"
-            list={`${uid}-nat-list`}
-            maxLength={80}
-            value={values.nationality}
-            onChange={set('nationality')}
-            className="cp-input"
+            variant="country"
+            value={nationality}
+            onChange={setNationality}
+            label="Nationality"
+            placeholder="Select your nationality"
           />
-          <datalist id={`${uid}-nat-list`}>
-            {COUNTRIES.map((c) => (
-              <option key={c.iso} value={c.name} />
-            ))}
-          </datalist>
         </Field>
 
         <Field id={`${uid}-msg`} label="Message" required error={shown('message')} wide>
@@ -236,13 +237,13 @@ export function ContactForm() {
             onChange={set('message')}
             onBlur={leave('message')}
             {...fieldA11y(`${uid}-msg`, shown('message'))}
-            className="cp-input cp-textarea"
+            className="fm-input fm-textarea"
           />
         </Field>
       </div>
 
       {status === 'error' && (
-        <p role="alert" className="cp-form-alert">
+        <p role="alert" className="fm-alert">
           {copy.errorMessage}{' '}
           <a href={`mailto:${CONTACT_PAGE.contact.email}`}>{CONTACT_PAGE.contact.email}</a>.
         </p>
@@ -256,57 +257,12 @@ export function ContactForm() {
           : ''}
       </p>
 
-      <button type="submit" className="cp-submit" disabled={status === 'sending'}>
+      <button type="submit" className="fm-submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : copy.submitLabel}
         <ArrowRight size={15} strokeWidth={1.25} aria-hidden="true" />
       </button>
 
-      <p className="cp-privacy">{copy.privacyNote}</p>
+      <p className="fm-privacy">{copy.privacyNote}</p>
     </form>
-  )
-}
-
-/** The accessible wiring an invalid field needs. */
-function fieldA11y(id: string, error: string | undefined) {
-  return {
-    'aria-invalid': error ? (true as const) : undefined,
-    'aria-describedby': error ? `${id}-err` : undefined,
-    'aria-required': true as const,
-  }
-}
-
-function Field({
-  id,
-  label,
-  required = false,
-  error,
-  wide = false,
-  children,
-}: {
-  id: string
-  label: string
-  required?: boolean
-  error: string | undefined
-  /** Spans both columns. */
-  wide?: boolean
-  children: ReactNode
-}) {
-  return (
-    <div className="cp-field" data-wide={wide ? 'true' : 'false'} data-invalid={error ? 'true' : 'false'}>
-      <label htmlFor={id} className="cp-label">
-        {label}
-        {required && (
-          <span className="cp-req" aria-hidden="true">
-            {' '}
-            *
-          </span>
-        )}
-        {required && <span className="sr-only"> (required)</span>}
-      </label>
-      <div className="cp-control">{children}</div>
-      <p id={`${id}-err`} className="cp-error" aria-live="polite">
-        {error ?? ''}
-      </p>
-    </div>
   )
 }

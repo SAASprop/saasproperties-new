@@ -9,26 +9,19 @@
   visibility: hidden;
 }
 
-/* Underline-only fields. The placeholder doubles as the label, so it has to stay
-   legible rather than sitting at the usual muted placeholder grey. */
-.ct-input::placeholder {
-  color: hsl(var(--muted));
-  opacity: 1;
-}
-
-/* The clear button appears only once a field has content. Done in CSS with
-   :placeholder-shown rather than from React state — it needs no re-render, and
-   it keeps working for an autofilled value that never fired a change event. */
-.ct-clear {
-  display: none;
-}
-
-.ct-input:not(:placeholder-shown) ~ .ct-clear {
-  display: flex;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ct-hide {
     visibility: visible !important;
   }
+}
+
+/* The panel the Register Your Interest form sits in, over the photograph.
+   A step of the page's surface and one hairline: enough ground to read the
+   fields on, and nothing that competes with them. */
+.ct-panel {
+  padding: clamp(1.4rem, 2.6vw, 2.25rem);
+  border: 1px solid hsl(var(--text) / 0.08);
+  background-color: hsl(var(--surface) / 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }

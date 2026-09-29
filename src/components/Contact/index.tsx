@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,57 +9,11 @@ import { SocialGlyph } from "./SocialGlyph";
 import { useMotionDisabled } from "../../lib/motion";
 
 import "./styles.css";
-import { CountryDialSelect } from "./CountryDialSelect";
-import { COUNTRIES, type Country } from "./countries";
-import { sendEnquiry } from "../../lib/enquiry";
+import { InterestForm } from "./InterestForm";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const { contact } = PROPERTY;
-
-/**
- * Text fields, in the order they are asked for.
- * Phone is handled separately.
- */
-const FIELDS = [
-  {
-    name: "firstName",
-    type: "text",
-    label: "First name",
-    required: true,
-    autoComplete: "given-name",
-    half: true,
-  },
-  {
-    name: "lastName",
-    type: "text",
-    label: "Last name",
-    required: true,
-    autoComplete: "family-name",
-    half: true,
-  },
-  {
-    name: "email",
-    type: "email",
-    label: "Email",
-    required: true,
-    autoComplete: "email",
-    half: false,
-  },
-] as const;
-
-type FieldName = (typeof FIELDS)[number]["name"] | "phone";
-
-type Values = Record<FieldName, string>;
-
-type Status = "idle" | "sending" | "done" | "handoff" | "error";
-
-const EMPTY: Values = {
-  firstName: "",
-  lastName: "",
-  email: "",
-  phone: "",
-};
 
 /**
  * Everything in the "reach us" row.
@@ -101,12 +55,6 @@ export function Contact({
   const root = useRef<HTMLElement>(null);
 
   const reducedMotion = useMotionDisabled();
-
-  const [values, setValues] = useState<Values>(EMPTY);
-  const [selectedCountry, setSelectedCountry] = useState<Country>(COUNTRIES[0]);
-  const dial = selectedCountry.dial;
-
-  const [status, setStatus] = useState<Status>("idle");
 
   useLayoutEffect(() => {
     if (reducedMotion) return;
@@ -197,46 +145,6 @@ export function Contact({
       ctx.revert();
     };
   }, [reducedMotion]);
-
-  const setField = (name: FieldName, value: string) =>
-    setValues((current) => ({
-      ...current,
-      [name]: value,
-    }));
-
-  const clearField = (name: FieldName) => {
-    setField(name, "");
-
-    root.current?.querySelector<HTMLInputElement>(`[name="${name}"]`)?.focus();
-  };
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setStatus("sending");
-
-    try {
-      const result = await sendEnquiry({
-        endpoint: contact.endpoint,
-        to: BRAND.email,
-        subject: `${source} — viewing request`,
-        lines: [
-          `Name: ${values.firstName} ${values.lastName}`.trim(),
-          `Email: ${values.email}`,
-          values.phone && `Phone: ${dial} ${values.phone}`,
-          "",
-          `Enquiry from: ${source}.`,
-        ],
-        payload: {
-          ...values,
-          phone: values.phone ? `${dial} ${values.phone}` : "",
-          property: PROPERTY.name,
-        },
-      });
-      setStatus(result);
-    } catch {
-      setStatus("error");
-    }
-  };
 
   return (
     <section
@@ -357,190 +265,12 @@ export function Contact({
             data-anim="element"
             className="ct-hide lg:col-span-6 lg:col-start-7"
           >
-            <div className="border border-champagne/20 bg-surface/80 p-7 backdrop-blur-md sm:p-10 lg:p-12">
-              {status === "done" || status === "handoff" ? (
-                <div role="status" className="py-10 text-center">
-                  <span
-                    aria-hidden="true"
-                    className="mx-auto block h-px w-12 bg-champagne/50"
-                  />
-
-                  <p className="mt-6 font-display text-2xl italic leading-snug text-text sm:text-3xl">
-                    {status === "handoff"
-                      ? contact.handoffMessage
-                      : contact.successMessage}
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setValues(EMPTY);
-                      setStatus("idle");
-                    }}
-                    className="mt-8 text-[11px] uppercase tracking-[0.25em] text-muted transition-colors duration-300 hover:text-text"
-                  >
-                    Send another
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate={false}>
-                  <p className="text-sm leading-relaxed text-muted">
-                    {contact.formNote}
-                  </p>
-
-                  <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
-                    {/* TEXT FIELDS */}
-                    {FIELDS.map((field) => (
-                      <div
-                        key={field.name}
-                        className={`relative ${
-                          field.half ? "" : "sm:col-span-2"
-                        }`}
-                      >
-                        <input
-                          id={`contact-${field.name}`}
-                          name={field.name}
-                          type={field.type}
-                          autoComplete={field.autoComplete}
-                          required={field.required}
-                          maxLength={256}
-                          value={values[field.name]}
-                          onChange={(event) =>
-                            setField(field.name, event.target.value)
-                          }
-                          placeholder={field.label}
-                          aria-label={field.label}
-                          className="ct-input w-full border-0 border-b border-stroke bg-transparent pb-3 pr-12 pt-8 font-display text-base not-italic uppercase tracking-[0.06em] text-text outline-none transition-colors duration-200 focus:border-champagne/60"
-                        />
-
-                        <button
-                          type="button"
-                          onClick={() => clearField(field.name)}
-                          aria-label={`Clear ${field.label}`}
-                          className="ct-clear absolute bottom-1 right-0 h-10 w-10 items-center justify-center text-muted transition-colors duration-200 hover:text-text"
-                        >
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={1.3}
-                            strokeLinecap="round"
-                            className="h-4 w-4"
-                            aria-hidden="true"
-                          >
-                            <path d="M18 6 6 18M6 6l12 12" />
-                          </svg>
-                        </button>
-                      </div>
-                    ))}
-
-                    {/* PHONE */}
-                    <div className="flex items-end gap-4 sm:col-span-2">
-                      {/* COUNTRY SELECTOR — shared with the Contact Us page. */}
-                      <CountryDialSelect
-                        id="contact-dial"
-                        value={selectedCountry}
-                        onChange={setSelectedCountry}
-                      />
-
-                      {/* PHONE NUMBER */}
-                      <div className="relative flex-1">
-                        <input
-                          id="contact-phone"
-                          name="phone"
-                          type="tel"
-                          inputMode="tel"
-                          autoComplete="tel-national"
-                          maxLength={32}
-                          value={values.phone}
-                          onChange={(event) =>
-                            setField("phone", event.target.value)
-                          }
-                          placeholder="Phone"
-                          aria-label="Phone number"
-                          className="
-        ct-input
-        w-full
-        border-0
-        border-b border-stroke
-        bg-transparent
-        pb-3
-        pr-12
-        pt-8
-        font-display
-        text-base
-        not-italic
-        uppercase
-        tracking-[0.06em]
-        text-text
-        outline-none
-        transition-colors duration-200
-        focus:border-champagne/60
-      "
-                        />
-
-                        <button
-                          type="button"
-                          onClick={() => clearField("phone")}
-                          aria-label="Clear phone number"
-                          className="
-        ct-clear
-        absolute bottom-1 right-0
-        h-10 w-10
-        items-center justify-center
-        text-muted
-        transition-colors duration-200
-        hover:text-text
-      "
-                        >
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={1.3}
-                            strokeLinecap="round"
-                            className="h-4 w-4"
-                            aria-hidden="true"
-                          >
-                            <path d="M18 6 6 18M6 6l12 12" />
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* ERROR */}
-                  {status === "error" && (
-                    <p
-                      role="alert"
-                      className="mt-8 border border-champagne/30 bg-champagne/5 p-4 text-sm text-text"
-                    >
-                      {contact.errorMessage}{" "}
-                      <a href={`mailto:${BRAND.email}`} className="underline">
-                        {BRAND.email}
-                      </a>
-                    </p>
-                  )}
-
-                  {/* SUBMIT — white, not champagne. The warm fill made the one
-                      action on the page read as a brand swatch rather than a
-                      button; white is the strongest mark on a black ground and
-                      needs no colour to be found. Hover inverts to an outline
-                      rather than shifting hue, so the state change is legible
-                      without introducing a second colour. */}
-                  <button
-                    type="submit"
-                    disabled={status === "sending"}
-                    className="mt-10 w-full border border-text bg-text py-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-bg transition-colors duration-300 hover:bg-transparent hover:text-text focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text disabled:cursor-default disabled:opacity-70 disabled:hover:bg-text disabled:hover:text-bg"
-                  >
-                    {status === "sending" ? "Sending…" : contact.submitLabel}
-                  </button>
-
-                  <p className="mt-6 text-[11px] leading-relaxed text-muted">
-                    {contact.privacyNote}
-                  </p>
-                </form>
-              )}
+            {/* A panel only because the form sits over a photograph and needs a
+                ground to be read on. A hairline and a step of the page's own
+                surface — no champagne frame — so the form, not its box, is what
+                the eye meets. */}
+            <div className="ct-panel">
+              <InterestForm source={source} />
             </div>
           </div>
         </div>

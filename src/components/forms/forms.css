@@ -1,0 +1,403 @@
+/* ===========================================================
+   Form fields — shared by the Contact Us and Register Your Interest forms.
+
+   Underline fields with a label that stays: a hairline at rest, a champagne
+   rule drawing across it on focus, a muted terracotta when something is
+   wrong. --fm-error is the one colour the palette lacks; a pure red would be
+   the loudest thing on the page.
+
+   `data-density="compact"` on the form tightens the rhythm for a form set
+   inside a panel, where every row of height is felt.
+   =========================================================== */
+
+.fm {
+  --fm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fm-error: 6 62% 64%;
+  --fm-rule: hsl(var(--text) / 0.1);
+  --fm-gap: 1.75rem;
+  --fm-label-gap: 0.5rem;
+  --fm-pad: 0.55rem 0 0.75rem;
+  --fm-error-gap: 0.45rem;
+}
+
+.fm[data-density='compact'] {
+  --fm-gap: 1.1rem;
+  --fm-label-gap: 0.3rem;
+  --fm-pad: 0.45rem 0 0.6rem;
+  --fm-error-gap: 0.3rem;
+}
+
+/* --- Head --------------------------------------------------- */
+
+.fm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--fm-rule);
+}
+
+.fm[data-density='compact'] .fm-head {
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.fm-title {
+  margin: 0;
+  font-size: clamp(1.4rem, 1.8vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: hsl(var(--text));
+}
+
+.fm-note {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: hsl(var(--muted));
+}
+
+/* A longer note under a title, rather than beside it. */
+.fm-lede {
+  margin: 0.6rem 0 0;
+  flex-basis: 100%;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: hsl(var(--muted));
+}
+
+/* --- Fields -------------------------------------------------- */
+
+.fm-fields {
+  display: grid;
+  gap: var(--fm-gap);
+}
+
+@media (min-width: 640px) {
+  .fm-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.75rem;
+  }
+
+  .fm-field[data-wide='true'] {
+    grid-column: 1 / -1;
+  }
+}
+
+.fm-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--muted));
+  transition: color 300ms var(--fm-ease);
+}
+
+.fm-req {
+  color: hsl(var(--champagne));
+}
+
+.fm-field:focus-within .fm-label {
+  color: hsl(var(--text));
+}
+
+.fm-control {
+  position: relative;
+  margin-top: var(--fm-label-gap);
+  border-bottom: 1px solid hsl(var(--stroke));
+  transition: border-color 300ms var(--fm-ease);
+}
+
+/* The rule that draws across on focus — the one moment the form moves. */
+.fm-control::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: hsl(var(--champagne));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms var(--fm-ease);
+  pointer-events: none;
+}
+
+/* Focus anywhere in the field counts — including a picker's search, so the
+   line stays drawn while its panel is open. */
+.fm-control:focus-within::after {
+  transform: scaleX(1);
+}
+
+.fm-field[data-invalid='true'] .fm-control {
+  border-bottom-color: hsl(var(--fm-error));
+}
+
+.fm-field[data-invalid='true'] .fm-control::after {
+  background-color: hsl(var(--fm-error));
+}
+
+.fm-input {
+  display: block;
+  width: 100%;
+  padding: var(--fm-pad);
+  border: 0;
+  background: transparent;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: hsl(var(--text));
+  outline: none;
+}
+
+/* Browser autofill paints its own pale yellow; keep the page's ground. */
+.fm-input:-webkit-autofill {
+  -webkit-text-fill-color: hsl(var(--text));
+  box-shadow: 0 0 0 100px hsl(var(--bg)) inset;
+  caret-color: hsl(var(--text));
+}
+
+.fm-textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+/* The phone row: the code picker and the number on one line, divided by a
+   hairline, sharing the field's underline. */
+.fm-phone {
+  display: flex;
+  align-items: stretch;
+}
+
+.fm-phone > .cpk {
+  flex-shrink: 0;
+  margin-right: 1rem;
+  border-right: 1px solid var(--fm-rule);
+}
+
+.fm-phone > .fm-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The pickers use the same box as the text inputs. */
+.fm .cpk-trigger {
+  padding: var(--fm-pad);
+}
+
+.fm .fm-phone .cpk-trigger {
+  padding-right: 0.9rem;
+}
+
+.fm-error {
+  min-height: 1.35em;
+  margin: var(--fm-error-gap) 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: hsl(var(--fm-error));
+}
+
+.fm[data-density='compact'] .fm-error {
+  min-height: 1.15em;
+  font-size: 11.5px;
+}
+
+.fm-alert {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1rem;
+  border-left: 2px solid hsl(var(--fm-error));
+  background-color: hsl(var(--fm-error) / 0.06);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: hsl(var(--text));
+}
+
+.fm-alert a {
+  color: inherit;
+}
+
+/* --- Submit --------------------------------------------------- */
+
+/* White, as the site's submit is everywhere; hover inverts to an outline. */
+.fm-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 1.05rem 1.5rem;
+  border: 1px solid hsl(var(--text));
+  background-color: hsl(var(--text));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: hsl(var(--bg));
+  cursor: pointer;
+  transition:
+    background-color 300ms var(--fm-ease),
+    color 300ms var(--fm-ease);
+}
+
+.fm[data-density='compact'] .fm-submit {
+  margin-top: 0.75rem;
+  padding: 0.95rem 1.5rem;
+}
+
+.fm-submit svg {
+  transition: translate 500ms var(--fm-ease);
+}
+
+.fm-submit:focus-visible {
+  outline: 1px solid hsl(var(--text));
+  outline-offset: 4px;
+}
+
+.fm-submit:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.fm-privacy {
+  margin: 1.1rem 0 0;
+  font-size: 11px;
+  line-height: 1.65;
+  color: hsl(var(--muted));
+}
+
+.fm[data-density='compact'] .fm-privacy {
+  margin-top: 0.9rem;
+}
+
+/* --- Sent ------------------------------------------------------ */
+
+.fm-done {
+  padding: 2.5rem 0;
+}
+
+.fm-rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background-color: hsl(var(--champagne) / 0.6);
+}
+
+.fm-done-text {
+  margin: 1.5rem 0 1.75rem;
+  max-width: 28ch;
+  font-size: clamp(1.4rem, 2vw, 1.85rem);
+  line-height: 1.25;
+  color: hsl(var(--text));
+}
+
+/* A word with a rule that grows under it — the site's text button. */
+.fm-textbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0 0.3rem;
+  border: 0;
+  background: none;
+  background-image: linear-gradient(hsl(var(--champagne)), hsl(var(--champagne)));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--text));
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-size 600ms var(--fm-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.fm-textbtn svg {
+  color: hsl(var(--champagne));
+  transition: translate 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fm-textbtn:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.8);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .fm-submit:hover:not(:disabled) {
+    background-color: transparent;
+    color: hsl(var(--text));
+  }
+
+  .fm-submit:hover:not(:disabled) svg {
+    translate: 3px 0;
+  }
+
+  .fm-textbtn:hover {
+    background-size: 100% 1px;
+  }
+
+  .fm-textbtn:hover svg {
+    translate: 2px -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-control::after,
+  .fm-submit,
+  .fm-submit svg,
+  .fm-textbtn,
+  .fm-textbtn svg {
+    transition: none;
+  }
+}
+
+/* A lede with no title above it opens the head rather than following one. */
+.fm-head > .fm-lede:first-child {
+  margin-top: 0;
+}
+
+/* --- Compact, in full ---------------------------------------- */
+
+/* Room for a message only when there is one. At the roomy density the space
+   is reserved so nothing shifts; in a panel, three reserved lines were a fifth
+   of the form's height spent on nothing. */
+.fm[data-density='compact'] .fm-error {
+  min-height: 0;
+  margin: 0;
+}
+
+.fm[data-density='compact'] .fm-field[data-invalid='true'] .fm-error {
+  margin-top: var(--fm-error-gap);
+}
+
+/* The note sits as one quiet paragraph, not a ruled header. */
+.fm[data-density='compact'] .fm-head {
+  display: block;
+  padding: 0;
+  margin-bottom: 1.4rem;
+  border: 0;
+}
+
+/* First and last name share a row at every width: two short answers, and on
+   a phone one row saved is a thumb's-length less form. */
+.fm[data-density='compact'] .fm-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
+}
+
+.fm[data-density='compact'] .fm-field[data-wide='true'] {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+  .fm[data-density='compact'] .fm-fields {
+    column-gap: 1.75rem;
+  }
+}

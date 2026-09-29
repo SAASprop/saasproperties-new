@@ -7,6 +7,7 @@ import { useSectionReveal } from '../../lib/useSectionReveal'
 import { MapFrame } from '../MapFrame'
 import { Hours } from './Hours'
 import './styles.css'
+import '../forms/forms.css'
 
 const { locations, maps } = CONTACT_PAGE
 
@@ -160,7 +161,7 @@ function GalleryPanel({ gallery: g, index }: { gallery: Gallery; index: number }
             href={maps.view(g.mapQuery)}
             target="_blank"
             rel="noopener noreferrer"
-            className="cp-textbtn"
+            className="fm-textbtn"
             aria-label={`View the ${g.name} on Google Maps (opens in a new tab)`}
           >
             View on Google Maps
