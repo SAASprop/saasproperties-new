@@ -31,7 +31,8 @@
 [data-motion='off'] .ft-hide,
 [data-motion='off'] .fp-hide,
 [data-motion='off'] .loc-hide,
-[data-motion='off'] .ct-hide {
+[data-motion='off'] .ct-hide,
+[data-motion='off'] .hm-hide {
   visibility: visible !important;
 }
 

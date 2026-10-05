@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
 import { BRAND } from '../../lib/content'
 import { PROPERTY } from '../../lib/property'
 import { sendEnquiry } from '../../lib/enquiry'
 import { CountryPicker } from '../forms/CountryPicker'
 import { DEFAULT_COUNTRY, type Country } from '../forms/countries'
 import { Field } from '../forms/Field'
+import { PanelHead, SentMark, SubmitButton } from '../forms/PanelParts'
 import { fieldA11y, isEmail } from '../forms/field-helpers'
 
 const { contact } = PROPERTY
@@ -16,6 +16,7 @@ type Errors = Partial<Record<Name, string>>
 type Status = 'idle' | 'sending' | 'done' | 'handoff' | 'error'
 
 const EMPTY: Values = { firstName: '', lastName: '', email: '', phone: '' }
+const REQUIRED: Name[] = ['firstName', 'lastName', 'email']
 
 /**
  * The rules this form has always had — first name, last name and a valid email
@@ -36,9 +37,12 @@ function validate(values: Values): Errors {
  *
  * Built from the same parts as the Contact Us form (components/forms) at the
  * compact density: it sits in a panel over a photograph beside a large
- * heading, where a full-height form would outweigh both. Labels stay above
- * their lines instead of vanishing into placeholders, the calling code is the
- * shared country picker, and a problem is named under its field.
+ * heading, where a full-height form would outweigh both. The panel skin
+ * (`data-skin="panel"`, forms.css) sets each field in its own soft box with a
+ * label that rests inside it and rises on focus — never a placeholder that
+ * vanishes — ticks a field once it passes, and fills a line under the head as
+ * the required fields come in. The calling code is the shared country picker,
+ * and a problem is named under its field.
  *
  * What it sends, and how, is unchanged: the same draft or payload through
  * sendEnquiry, the same fields, the phone still optional.
@@ -54,6 +58,9 @@ export function InterestForm({ source }: { source: string }) {
 
   const errors = validate(values)
   const shown = (name: Name) => (submitted || touched[name] ? errors[name] : undefined)
+  const filled = (name: Name) => values[name].trim() !== ''
+  const valid = (name: Name) => filled(name) && !errors[name]
+  const complete = REQUIRED.filter(valid).length
   const set = (name: Name) => (event: { target: { value: string } }) =>
     setValues((v) => ({ ...v, [name]: event.target.value }))
   const leave = (name: Name) => () => setTouched((t) => ({ ...t, [name]: true }))
@@ -94,8 +101,8 @@ export function InterestForm({ source }: { source: string }) {
 
   if (status === 'done' || status === 'handoff') {
     return (
-      <div role="status" className="fm fm-done">
-        <span aria-hidden="true" className="fm-rule" />
+      <div role="status" className="fm fm-done" data-skin="panel">
+        <SentMark />
         <p className="fm-done-text font-display">
           {status === 'handoff' ? contact.handoffMessage : contact.successMessage}
         </p>
@@ -116,15 +123,26 @@ export function InterestForm({ source }: { source: string }) {
   }
 
   return (
-    <form ref={form} className="fm" data-density="compact" onSubmit={onSubmit} noValidate>
+    <form ref={form} className="fm" data-density="compact" data-skin="panel" onSubmit={onSubmit} noValidate>
       {/* The gold asterisks mark what is required; screen readers hear
           "required" on each of those fields. */}
-      <div className="fm-head">
-        <p className="fm-lede">{contact.formNote}</p>
-      </div>
+      <PanelHead
+        eyebrow={contact.formEyebrow}
+        title={contact.formTitle}
+        lede={contact.formNote}
+        complete={complete}
+        total={REQUIRED.length}
+      />
 
       <div className="fm-fields">
-        <Field id="contact-firstName" label="First name" required error={shown('firstName')}>
+        <Field
+          id="contact-firstName"
+          label="First name"
+          required
+          error={shown('firstName')}
+          filled={filled('firstName')}
+          valid={valid('firstName')}
+        >
           <input
             id="contact-firstName"
             name="firstName"
@@ -139,7 +157,14 @@ export function InterestForm({ source }: { source: string }) {
           />
         </Field>
 
-        <Field id="contact-lastName" label="Last name" required error={shown('lastName')}>
+        <Field
+          id="contact-lastName"
+          label="Last name"
+          required
+          error={shown('lastName')}
+          filled={filled('lastName')}
+          valid={valid('lastName')}
+        >
           <input
             id="contact-lastName"
             name="lastName"
@@ -154,7 +179,15 @@ export function InterestForm({ source }: { source: string }) {
           />
         </Field>
 
-        <Field id="contact-email" label="Email" required error={shown('email')} wide>
+        <Field
+          id="contact-email"
+          label="Email"
+          required
+          error={shown('email')}
+          filled={filled('email')}
+          valid={valid('email')}
+          wide
+        >
           <input
             id="contact-email"
             name="email"
@@ -170,9 +203,14 @@ export function InterestForm({ source }: { source: string }) {
           />
         </Field>
 
-        <Field id="contact-phone" label="Phone number" error={undefined} wide>
-          <div className="fm-phone">
+        {/* The code and the number as two boxes on one row: the code reads as
+            the control it is, rather than as text squeezed into the number's
+            box, and each gets its own label. */}
+        <div className="fm-row">
+          <Field id="contact-dial" label="Code" error={undefined} filled>
             <CountryPicker id="contact-dial" variant="dial" value={country} onChange={setCountry} label="Country code" />
+          </Field>
+          <Field id="contact-phone" label="Phone number" error={undefined} filled={filled('phone')}>
             <input
               id="contact-phone"
               name="phone"
@@ -184,8 +222,8 @@ export function InterestForm({ source }: { source: string }) {
               onChange={set('phone')}
               className="fm-input"
             />
-          </div>
-        </Field>
+          </Field>
+        </div>
       </div>
 
       {status === 'error' && (
@@ -200,10 +238,7 @@ export function InterestForm({ source }: { source: string }) {
           : ''}
       </p>
 
-      <button type="submit" className="fm-submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : contact.submitLabel}
-        <ArrowRight size={15} strokeWidth={1.25} aria-hidden="true" />
-      </button>
+      <SubmitButton label={contact.submitLabel} sending={status === 'sending'} />
 
       <p className="fm-privacy">{contact.privacyNote}</p>
     </form>

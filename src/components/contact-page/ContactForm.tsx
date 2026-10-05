@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
 import { CONTACT_PAGE } from '../../lib/contact-page'
 import { PROPERTY } from '../../lib/property'
 import { clearEnquiryInterest, peekEnquiryInterest, sendEnquiry } from '../../lib/enquiry'
 import { CountryPicker } from '../forms/CountryPicker'
 import { DEFAULT_COUNTRY, type Country } from '../forms/countries'
 import { Field } from '../forms/Field'
+import { PanelHead, SentMark, SubmitButton } from '../forms/PanelParts'
 import { fieldA11y, isEmail } from '../forms/field-helpers'
 
 const copy = CONTACT_PAGE.form
@@ -16,6 +16,7 @@ type Errors = Partial<Record<Name, string>>
 type Status = 'idle' | 'sending' | 'done' | 'handoff' | 'error'
 
 const EMPTY: Values = { firstName: '', lastName: '', email: '', phone: '', message: '' }
+const REQUIRED: Name[] = ['firstName', 'lastName', 'email', 'phone', 'message']
 
 /** What each field needs to be sent. The order is the order errors are checked in. */
 function validate(values: Values): Errors {
@@ -34,10 +35,11 @@ function validate(values: Values): Errors {
 /**
  * The Contact Us page's form.
  *
- * Built from the shared form parts (components/forms) — the same fields, pickers
- * and button as the Register Your Interest form, at the roomier density a
- * dedicated contact page can afford. Every field has a label that stays, and
- * the form says what is wrong, where, before it sends.
+ * Built from the shared form parts (components/forms) in the same panel skin as
+ * the Register Your Interest form — boxed fields with labels that rest inside
+ * them and rise on focus, a tick on each field that passes, a count and a
+ * line in the head that fill as the required fields come in, and the same
+ * submit bar. The form says what is wrong, where, before it sends.
  *
  * Errors appear once a field has been left, or on submit — never while someone
  * is still typing their first character. On submit the first problem gets the
@@ -63,6 +65,9 @@ export function ContactForm() {
 
   const errors = validate(values)
   const shown = (name: Name) => (submitted || touched[name] ? errors[name] : undefined)
+  const filled = (name: Name) => values[name].trim() !== ''
+  const valid = (name: Name) => filled(name) && !errors[name]
+  const complete = REQUIRED.filter(valid).length
 
   const set = (name: Name) => (event: { target: { value: string } }) =>
     setValues((v) => ({ ...v, [name]: event.target.value }))
@@ -105,8 +110,8 @@ export function ContactForm() {
 
   if (status === 'done' || status === 'handoff') {
     return (
-      <div role="status" className="fm fm-done">
-        <span aria-hidden="true" className="fm-rule" />
+      <div role="status" className="fm fm-done" data-skin="panel">
+        <SentMark />
         <p className="fm-done-text font-display">
           {status === 'handoff' ? copy.handoffMessage : copy.successMessage}
         </p>
@@ -132,19 +137,26 @@ export function ContactForm() {
       id="contact-form"
       ref={form}
       className="fm cp-form"
+      data-density="compact"
+      data-skin="panel"
       onSubmit={onSubmit}
       noValidate
       aria-labelledby={`${uid}-h`}
     >
-      <div className="fm-head">
-        <h3 id={`${uid}-h`} className="fm-title font-display">
-          {copy.heading}
-        </h3>
-        <p className="fm-note">{copy.note}</p>
-      </div>
+      <PanelHead
+        eyebrow={copy.eyebrow}
+        title={copy.heading}
+        titleId={`${uid}-h`}
+        lede={copy.note}
+        complete={complete}
+        total={REQUIRED.length}
+      />
 
       <div className="fm-fields">
-        <Field id={`${uid}-first`} label="First name" required error={shown('firstName')}>
+        <Field id={`${uid}-first`} label="First name" required error={shown('firstName')}
+          filled={filled('firstName')}
+          valid={valid('firstName')}
+        >
           <input
             id={`${uid}-first`}
             name="firstName"
@@ -159,7 +171,10 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id={`${uid}-last`} label="Last name" required error={shown('lastName')}>
+        <Field id={`${uid}-last`} label="Last name" required error={shown('lastName')}
+          filled={filled('lastName')}
+          valid={valid('lastName')}
+        >
           <input
             id={`${uid}-last`}
             name="lastName"
@@ -174,7 +189,11 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id={`${uid}-email`} label="Email" required error={shown('email')} wide>
+        <Field id={`${uid}-email`} label="Email" required error={shown('email')}
+          filled={filled('email')}
+          valid={valid('email')}
+          wide
+        >
           <input
             id={`${uid}-email`}
             name="email"
@@ -190,8 +209,10 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id={`${uid}-phone`} label="Phone number" required error={shown('phone')} wide>
-          <div className="fm-phone">
+        {/* The code and the number as two boxes on one row, as in the
+            Register Your Interest form. */}
+        <div className="fm-row">
+          <Field id={`${uid}-dial`} label="Code" error={undefined} filled>
             <CountryPicker
               id={`${uid}-dial`}
               variant="dial"
@@ -200,6 +221,15 @@ export function ContactForm() {
               label="Country code"
               invalid={Boolean(shown('phone'))}
             />
+          </Field>
+          <Field
+            id={`${uid}-phone`}
+            label="Phone number"
+            required
+            error={shown('phone')}
+            filled={filled('phone')}
+            valid={valid('phone')}
+          >
             <input
               id={`${uid}-phone`}
               name="phone"
@@ -213,10 +243,12 @@ export function ContactForm() {
               {...fieldA11y(`${uid}-phone`, shown('phone'))}
               className="fm-input"
             />
-          </div>
-        </Field>
+          </Field>
+        </div>
 
-        <Field id={`${uid}-nat`} label="Nationality" error={undefined} wide>
+        {/* Always "filled": the picker shows its placeholder where the label
+            would rest. */}
+        <Field id={`${uid}-nat`} label="Nationality" error={undefined} filled wide>
           <CountryPicker
             id={`${uid}-nat`}
             variant="country"
@@ -227,7 +259,11 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id={`${uid}-msg`} label="Message" required error={shown('message')} wide>
+        <Field id={`${uid}-msg`} label="Message" required error={shown('message')}
+          filled={filled('message')}
+          valid={valid('message')}
+          wide
+        >
           <textarea
             id={`${uid}-msg`}
             name="message"
@@ -257,10 +293,7 @@ export function ContactForm() {
           : ''}
       </p>
 
-      <button type="submit" className="fm-submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : copy.submitLabel}
-        <ArrowRight size={15} strokeWidth={1.25} aria-hidden="true" />
-      </button>
+      <SubmitButton label={copy.submitLabel} sending={status === 'sending'} />
 
       <p className="fm-privacy">{copy.privacyNote}</p>
     </form>

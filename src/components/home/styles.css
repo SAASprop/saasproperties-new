@@ -62,14 +62,178 @@
   display: block;
 }
 
+/* --- The house ------------------------------------------------ */
+
+/* One warm pool of light behind the heading, so the section is not a flat
+   black field between two photographs. Faint enough to read as atmosphere. */
+.hm-about-glow {
+  position: absolute;
+  top: -10%;
+  left: -15%;
+  z-index: -1;
+  width: min(70rem, 110vw);
+  aspect-ratio: 1.4;
+  background: radial-gradient(closest-side, hsl(var(--champagne) / 0.07), transparent);
+  pointer-events: none;
+}
+
+/* Each heading word in its own mask, so it can rise out of it. The padding
+   leaves room for an italic's overhang and a descender; the negative margin
+   gives that room back so the line spacing does not change. */
+.hm-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.06em 0.1em 0;
+  margin: 0 -0.06em -0.1em 0;
+}
+
+.hm-word > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* The first paragraph is the lead, a shade brighter than the second. */
+.hm-para-lead {
+  font-size: 1.0625rem;
+  color: hsl(var(--text) / 0.82);
+}
+
 /* --- Figures row -------------------------------------------- */
 
+/* Four cells divided by hairlines, each carrying a light that follows the
+   pointer (--hm-x / --hm-y, set from Introduction). On hover the cell's rule
+   warms to full champagne and the type lifts a step. */
+.hm-fig {
+  --hm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.25rem 2rem;
+  overflow: hidden;
+}
+
+.hm-fig + .hm-fig {
+  border-left: 1px solid hsl(var(--text) / 0.07);
+}
+
+.hm-fig:nth-child(odd) {
+  padding-left: 0;
+}
+
+.hm-fig:nth-child(3) {
+  border-left: 0;
+}
+
+@media (min-width: 1024px) {
+  .hm-fig,
+  .hm-fig:nth-child(odd) {
+    padding: 2rem 2rem 2.25rem;
+  }
+
+  .hm-fig:nth-child(3) {
+    border-left: 1px solid hsl(var(--text) / 0.07);
+  }
+
+  .hm-fig:first-child {
+    padding-left: 0;
+  }
+}
+
+.hm-fig::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    260px circle at var(--hm-x, 50%) var(--hm-y, 0%),
+    hsl(var(--champagne) / 0.09),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 600ms var(--hm-ease);
+  pointer-events: none;
+}
+
+.hm-fig-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, hsl(var(--champagne) / 0.5), hsl(var(--champagne) / 0.05));
+}
+
+/* The warm rule that fills over the resting one on hover. */
+.hm-fig-rule::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: hsl(var(--champagne));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 700ms var(--hm-ease);
+}
+
+.hm-fig-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--muted));
+  transition: color 400ms var(--hm-ease);
+}
+
+.hm-fig-index {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  color: hsl(var(--champagne) / 0.7);
+}
+
 .hm-figure-value {
-  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  transition: translate 600ms var(--hm-ease);
+}
+
+.hm-fig-detail {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: hsl(var(--muted) / 0.85);
+  transition:
+    color 400ms var(--hm-ease),
+    translate 600ms var(--hm-ease);
+}
+
+@media (hover: hover) {
+  .hm-fig:hover::before {
+    opacity: 1;
+  }
+
+  .hm-fig:hover .hm-fig-rule::after {
+    transform: scaleX(1);
+  }
+
+  .hm-fig:hover .hm-fig-label {
+    color: hsl(var(--text));
+  }
+
+  .hm-fig:hover .hm-figure-value,
+  .hm-fig:hover .hm-fig-detail {
+    translate: 0 -3px;
+  }
+
+  .hm-fig:hover .hm-fig-detail {
+    color: hsl(var(--text) / 0.8);
+  }
 }
 
 /* --- Reduced motion ----------------------------------------- */
@@ -80,6 +244,14 @@
   }
 
   .hm-hero-media img {
+    transition: none;
+  }
+
+  .hm-fig::before,
+  .hm-fig-rule::after,
+  .hm-fig-label,
+  .hm-figure-value,
+  .hm-fig-detail {
     transition: none;
   }
 }

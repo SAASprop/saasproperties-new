@@ -115,12 +115,16 @@ export const COMPANY = {
       'SAAS Properties has developed on Reem Island since 2011, and everything we hold in Abu Dhabi is within a few minutes of everything else we hold there. That was a deliberate constraint: it means we answer for a neighbourhood rather than for a series of unrelated sites.',
       'Dubai is the same standard on a second address. Every residence is delivered furnished and complete, because one that needs finishing is not finished.',
     ],
-    /** Read as a row beneath the copy. */
+    /**
+     * Read as a row beneath the copy. `count` and `from` drive the count-up —
+     * a year counts from a nearby year rather than from zero — and `suffix` is
+     * set after the number. `value` is what is read when nothing animates.
+     */
     figures: [
-      { value: '2011', label: 'Founded' },
-      { value: '10', label: 'Projects' },
-      { value: '900+', label: 'Residences' },
-      { value: '2', label: 'Emirates' },
+      { value: '2011', count: 2011, from: 1996, suffix: '', label: 'Founded', detail: 'Building on Reem Island' },
+      { value: '10', count: 10, from: 0, suffix: '', label: 'Projects', detail: 'Across Abu Dhabi and Dubai' },
+      { value: '900+', count: 900, from: 0, suffix: '+', label: 'Residences', detail: 'Delivered furnished' },
+      { value: '2', count: 2, from: 0, suffix: '', label: 'Emirates', detail: 'One standard in both' },
     ],
   },
 

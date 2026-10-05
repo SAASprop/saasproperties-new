@@ -73,6 +73,7 @@ export const CONTACT_PAGE = {
   },
 
   form: {
+    eyebrow: 'Contact form',
     heading: 'Send us a message',
     note: 'Fields marked * are required.',
     submitLabel: 'Submit',

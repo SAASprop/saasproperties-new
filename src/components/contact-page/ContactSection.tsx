@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { CONTACT_PAGE } from '../../lib/contact-page'
 import { useSectionReveal } from '../../lib/useSectionReveal'
 import { ContactForm } from './ContactForm'
+import { FormPanel } from '../forms/PanelParts'
 import { Hours } from './Hours'
 import './styles.css'
 
@@ -14,8 +15,8 @@ const { contact } = CONTACT_PAGE
  * Two columns with a job each. On the left, the details someone came to the
  * page for — set as a specification sheet, label against value on hairlines,
  * so the number and the inbox can be found at a glance and copied without
- * reading a paragraph. On the right, the form, unboxed: at this level of the
- * page a card around it would only be another border to look past.
+ * reading a paragraph. On the right, the form, in the same glass panel as the
+ * Register Your Interest form, so the site's two forms read as one design.
  *
  * `id="contact"` because this is what Contact Us in the bar lands on, as it
  * does on the other pages.
@@ -79,7 +80,9 @@ export function ContactSection() {
           </div>
 
           <div data-cp="rise" className="cp-hide cp-contact-form">
-            <ContactForm />
+            <FormPanel>
+              <ContactForm />
+            </FormPanel>
           </div>
         </div>
       </div>

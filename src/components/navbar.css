@@ -113,3 +113,388 @@
     translate: -50% 0;
   }
 }
+
+
+/* ===========================================================
+   The project dock — a project page's section navigation, floating at the
+   foot of the screen. See ProjectNav.tsx.
+
+   Frosted glass, one hairline, a lit inner top edge and a deep soft shadow,
+   so it reads as an object resting over the page rather than a band across
+   it. Rises in past the hero and sinks away at the enquiry form.
+
+   The bottom-right corner belongs to the chat bubble (60px, 20px in from the
+   edges). The wide dock is centred and only shown where its row ends well
+   short of that corner; the compact dock, on a phone, stops 5.75rem short of
+   the right edge and sits level with the bubble.
+   =========================================================== */
+
+.pdock {
+  --pdock-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pdock-glass: hsl(0 0% 9% / 0.74);
+  --pdock-line: hsl(var(--text) / 0.1);
+
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+  /* The strip itself lets presses through; only the dock takes them. */
+  pointer-events: none;
+  transform: translateY(calc(100% + 2.5rem));
+  opacity: 0;
+  transition:
+    transform 800ms var(--pdock-ease),
+    opacity 500ms var(--pdock-ease);
+}
+
+.pdock[data-shown='true'] {
+  transform: none;
+  opacity: 1;
+}
+
+/* --- The bar, both layouts ------------------------------------ */
+
+.pdock-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  padding: 0.3rem;
+  overflow: hidden;
+  border: 1px solid var(--pdock-line);
+  border-radius: 999px;
+  background-color: var(--pdock-glass);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow:
+    0 1.5rem 3.5rem -1rem rgb(0 0 0 / 0.85),
+    inset 0 1px 0 hsl(var(--text) / 0.07);
+  pointer-events: auto;
+}
+
+/* Filled champagne, the one solid object in the dock. */
+.pdock-cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.55rem;
+  height: 2.75rem;
+  padding: 0 1.3rem;
+  border-radius: 999px;
+  background-color: hsl(var(--champagne));
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: hsl(var(--bg));
+  transition: background-color 400ms var(--pdock-ease);
+}
+
+/* --- Wide ------------------------------------------------------ */
+
+.pdock-wide {
+  display: none;
+}
+
+.pdock-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 0.4rem 0 0;
+}
+
+/* The light behind the lit section, sliding to the next. */
+.pdock-pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+  background-color: hsl(var(--text) / 0.08);
+  box-shadow: inset 0 0 0 1px hsl(var(--text) / 0.05);
+  opacity: 0;
+  transition:
+    transform 650ms var(--pdock-ease),
+    width 650ms var(--pdock-ease),
+    opacity 300ms var(--pdock-ease);
+  pointer-events: none;
+}
+
+.pdock-link {
+  position: relative;
+  z-index: 1;
+  height: 2.75rem;
+  padding: 0 1.05rem;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: hsl(var(--muted));
+  transition: color 400ms var(--pdock-ease);
+}
+
+.pdock-link[aria-current='true'] {
+  color: hsl(var(--text));
+}
+
+.pdock-wide .pdock-cta {
+  margin-left: 0.25rem;
+}
+
+/* --- Compact --------------------------------------------------- */
+
+.pdock-compact {
+  position: relative;
+  width: min(27rem, 100%);
+}
+
+.pdock-compact .pdock-bar {
+  gap: 0.25rem;
+}
+
+/* The current section, which opens the list. */
+.pdock-current {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 0.6rem 0 0.85rem;
+  border-radius: 999px;
+  text-align: left;
+  color: hsl(var(--text));
+  transition: background-color 300ms var(--pdock-ease);
+}
+
+.pdock-num {
+  flex-shrink: 0;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--champagne));
+}
+
+.pdock-current-label {
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pdock-chevron {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: hsl(var(--muted));
+  transition:
+    rotate 400ms var(--pdock-ease),
+    color 300ms var(--pdock-ease);
+}
+
+.pdock-current[aria-expanded='true'] .pdock-chevron {
+  rotate: 180deg;
+  color: hsl(var(--champagne));
+}
+
+.pdock-compact .pdock-cta {
+  padding: 0 1.1rem;
+}
+
+/* The list of sections, rising out of the dock. */
+.pdock-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 0.6rem);
+  padding: 0.45rem;
+  border: 1px solid var(--pdock-line);
+  border-radius: 1.5rem;
+  background-color: hsl(0 0% 8% / 0.9);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow:
+    0 1.5rem 3.5rem -1rem rgb(0 0 0 / 0.85),
+    inset 0 1px 0 hsl(var(--text) / 0.07);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem) scale(0.98);
+  transform-origin: bottom center;
+  transition:
+    opacity 300ms var(--pdock-ease),
+    transform 450ms var(--pdock-ease),
+    visibility 0s linear 450ms;
+  pointer-events: auto;
+}
+
+.pdock-sheet[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 300ms var(--pdock-ease),
+    transform 450ms var(--pdock-ease),
+    visibility 0s linear 0s;
+}
+
+.pdock-sheet-title {
+  margin: 0;
+  padding: 0.7rem 0.95rem 0.45rem;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: hsl(var(--champagne));
+}
+
+.pdock-sheet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdock-sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  width: 100%;
+  height: 3rem;
+  padding: 0 0.95rem;
+  border-radius: 1rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  text-align: left;
+  color: hsl(var(--text) / 0.72);
+  transition:
+    background-color 250ms var(--pdock-ease),
+    color 250ms var(--pdock-ease);
+}
+
+.pdock-sheet-item .pdock-num {
+  color: hsl(var(--muted));
+}
+
+.pdock-sheet-item[aria-current='true'] {
+  background-color: hsl(var(--text) / 0.07);
+  font-style: italic;
+  color: hsl(var(--text));
+}
+
+.pdock-sheet-item[aria-current='true'] .pdock-num {
+  color: hsl(var(--champagne));
+}
+
+.pdock-total {
+  color: hsl(var(--muted));
+}
+
+/* On a phone: from the left edge to just short of the chat bubble. The row is
+   tight there, so the current section stacks — the count and the chevron on
+   a small line above, the name beneath with the full width to itself — and
+   Enquire draws in a little. */
+@media (max-width: 639px) {
+  .pdock {
+    justify-content: flex-start;
+    padding: 0 5.75rem 0 1rem;
+  }
+
+  .pdock-compact {
+    width: 100%;
+  }
+
+  .pdock-current {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'num chevron'
+      'label label';
+    align-content: center;
+    gap: 0.3rem 0.35rem;
+    padding: 0 0.5rem 0 0.75rem;
+    border-radius: 1.25rem;
+  }
+
+  .pdock-current .pdock-num {
+    grid-area: num;
+    font-size: 9px;
+    line-height: 1;
+  }
+
+  .pdock-current .pdock-chevron {
+    grid-area: chevron;
+    width: 10px;
+    height: 10px;
+    margin-left: 0;
+  }
+
+  .pdock-current-label {
+    grid-area: label;
+    font-size: 1.05rem;
+  }
+
+  .pdock-compact .pdock-cta {
+    padding: 0 0.95rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pdock-wide {
+    display: flex;
+  }
+
+  .pdock-compact {
+    display: none;
+  }
+}
+
+/* --- States ---------------------------------------------------- */
+
+@media (hover: hover) {
+  .pdock-link:hover {
+    color: hsl(var(--text));
+  }
+
+  .pdock-cta:hover {
+    background-color: hsl(var(--text));
+  }
+
+  .pdock-current:hover {
+    background-color: hsl(var(--text) / 0.05);
+  }
+
+  .pdock-sheet-item:hover {
+    background-color: hsl(var(--text) / 0.05);
+    color: hsl(var(--text));
+  }
+}
+
+.pdock-link:focus-visible,
+.pdock-cta:focus-visible,
+.pdock-current:focus-visible,
+.pdock-sheet-item:focus-visible {
+  outline: 1px solid hsl(var(--champagne) / 0.8);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdock,
+  .pdock-pill,
+  .pdock-link,
+  .pdock-cta,
+  .pdock-current,
+  .pdock-chevron,
+  .pdock-sheet,
+  .pdock-sheet-item {
+    transition: none;
+  }
+}

@@ -123,6 +123,18 @@ export const PROJECTS_NAV = [
   { label: "Leasing", id: "leasing", href: LEASING_URL },
 ] as const;
 
+/**
+ * The site bar on a project page — the same items as everywhere else, so the
+ * way home is where a visitor left it. Our Projects is marked current: a
+ * project page is a page inside it. The project's own sections (PROPERTY_NAV)
+ * move to the project bar beneath; see components/ProjectNav.
+ */
+export const PROPERTY_SITE_NAV = [
+  { label: "About Us", id: "about", to: ROUTES.home },
+  { label: "Our Projects", id: "projects", panel: "properties", to: ROUTES.projects, current: true },
+  { label: "Leasing", id: "leasing", href: LEASING_URL },
+] as const;
+
 /** @deprecated Use PROPERTY_NAV. Retained so older imports keep resolving. */
 export const NAV_LINKS = PROPERTY_NAV;
 

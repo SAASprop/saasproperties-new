@@ -166,6 +166,9 @@ export interface Contact {
   /** Stacked one line per entry, so the title reads as a display block. */
   headingLines: string[];
   body: string;
+  /** The small label and the title at the head of the form panel. */
+  formEyebrow: string;
+  formTitle: string;
   formNote: string;
   submitLabel: string;
   privacyNote: string;
@@ -460,11 +463,13 @@ export const PROPERTY: Property = {
     caption: "Enquire",
     headingLines: ["Register", "Your", "Interest"],
     body: "Get in touch with SAAS Properties to explore our luxury projects and tailored opportunities.",
+    formEyebrow: "Let’s Connect",
+    formTitle: "Begin Your Conversation",
     formNote:
-      "Leave your details and a member of our team will be in touch with you shortly.",
+      "Share your details and a member of our team will be in touch to assist you with your enquiry.",
     submitLabel: "Submit",
     privacyNote:
-      "By sending this request you agree to our privacy policy. Your details are used only to answer your enquiry.",
+      "By sending this request, you agree to our privacy policy. Your details will only be used to respond to your enquiry.",
     successMessage:
       "Thank you — your request has been received. We will be in touch shortly.",
     handoffMessage:

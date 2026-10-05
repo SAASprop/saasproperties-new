@@ -10,6 +10,7 @@ import { useMotionDisabled } from "../../lib/motion";
 
 import "./styles.css";
 import { InterestForm } from "./InterestForm";
+import { FormPanel } from "../forms/PanelParts";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -265,13 +266,12 @@ export function Contact({
             data-anim="element"
             className="ct-hide lg:col-span-6 lg:col-start-7"
           >
-            {/* A panel only because the form sits over a photograph and needs a
-                ground to be read on. A hairline and a step of the page's own
-                surface — no champagne frame — so the form, not its box, is what
-                the eye meets. */}
-            <div className="ct-panel">
+            {/* A panel because the form sits over a photograph and needs a
+                ground to be read on — the same panel the Contact Us form
+                sits in. */}
+            <FormPanel>
               <InterestForm source={source} />
-            </div>
+            </FormPanel>
           </div>
         </div>
       </div>

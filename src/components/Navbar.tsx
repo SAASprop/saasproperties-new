@@ -4,6 +4,7 @@ import { BRAND, ENQUIRE } from "../lib/content";
 import { ArrowUpRight } from "lucide-react";
 import { SaasLogo } from "./SaasLogo";
 import { PropertiesPanel } from "./PropertiesPanel";
+import { ProjectNav, type ProjectNavConfig } from "./ProjectNav";
 import "./navbar.css";
 import { useMotionDisabled } from "../lib/motion";
 import { ROUTES } from "../lib/routes";
@@ -33,24 +34,33 @@ export interface NavItem {
    * Projects page goes back to the home page's #about.
    */
   to?: string;
+  /**
+   * The section of the site this page sits inside — Our Projects, on a
+   * project page. Always lit, and announced as the current page.
+   */
+  current?: boolean;
 }
 
 /**
- * The bar, shared by both pages.
+ * The bar, shared by every page.
  *
- * The link list is passed in rather than imported, because the two pages have
- * different sections. Everything else — the scrolled state, the travelling
- * light, the active-section highlight, the mobile overlay — is identical and so
- * lives here once.
+ * The link list is passed in rather than imported, because the pages point
+ * their items at different places. Everything else — the scrolled state, the
+ * travelling light, the active-section highlight, the mobile overlay — is
+ * identical and so lives here once.
+ *
+ * A project page adds its section dock at the foot of the screen (see
+ * ProjectNav): the site bar stays the same everywhere, and that page's own
+ * sections live in the dock.
  */
 export function Navbar({
   links,
-  projectMark,
+  projectNav,
   contactTo,
 }: {
   links: readonly NavItem[];
-  /** The wordmark on the right. A project page has one; the home page does not. */
-  projectMark?: { src: string; alt: string };
+  /** The section dock, on a project page. */
+  projectNav?: ProjectNavConfig;
   /**
    * The page Contact Us goes to, for a page with no enquiry section of its own.
    * Left out, Contact Us scrolls to this page's #contact, as it always has.
@@ -61,7 +71,9 @@ export function Navbar({
   const contactItem: NavItem = contactTo
     ? { id: ENQUIRE.targetId, label: ENQUIRE.label, to: contactTo }
     : { id: ENQUIRE.targetId, label: ENQUIRE.label };
-  const [activeId, setActiveId] = useState<string>(links[0].id);
+  const [activeId, setActiveId] = useState<string | undefined>(
+    projectNav ? projectNav.links[0].id : links[0].id,
+  );
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   /** Which drop panel is open on desktop, if any. */
@@ -180,13 +192,17 @@ export function Navbar({
    * lit, and at the foot of the page the last section is the only candidate.
    */
   useEffect(() => {
-    const ids = [
-      ...links
-        .filter(({ noHighlight, href, to }) => !noHighlight && !href && !to)
-        .map(({ id }) => id),
-      // Only when the enquiry section is on this page.
-      ...(contactTo ? [] : [ENQUIRE.targetId]),
-    ];
+    // On a project page the sections being tracked are the dock's; the
+    // site bar's items all lead to other pages.
+    const ids = projectNav
+      ? [...projectNav.links.map(({ id }) => id), projectNav.cta.id]
+      : [
+          ...links
+            .filter(({ noHighlight, href, to }) => !noHighlight && !href && !to)
+            .map(({ id }) => id),
+          // Only when the enquiry section is on this page.
+          ...(contactTo ? [] : [ENQUIRE.targetId]),
+        ];
     let frame = 0;
 
     const measure = () => {
@@ -218,7 +234,7 @@ export function Navbar({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [links, contactTo]);
+  }, [links, contactTo, projectNav]);
 
   /**
    * The bar steps out of the way on the way down and comes back on the way up.
@@ -354,19 +370,19 @@ export function Navbar({
         // Slid up by its own height rather than faded, so it reads as the bar
         // tucking away above the page rather than disappearing from it. The
         // ease is the page's own expo-out: quick to go, soft to land.
-        className={`fixed inset-x-0 top-0 z-50 transition-[padding,background-color,backdrop-filter,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
           hidden ? "-translate-y-full" : "translate-y-0"
-        } ${
-          scrolled
-            ? "bg-bg/70 py-3 backdrop-blur-md sm:py-3.5"
-            : "bg-transparent py-4 sm:py-6"
-        }`}
+        } ${scrolled ? "bg-bg/70 backdrop-blur-md" : "bg-transparent"}`}
       >
         {/* Same container as the hero's own content — max-w-[1600px] from the
             page shell, then the hero's 1.25rem/3.75rem gutters. Without this the
             header spans the full viewport and the logo sits left of the display
             type it should line up with. */}
-        <nav className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 md:px-[3.75rem]">
+        <nav
+          className={`relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 transition-[padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:px-[3.75rem] ${
+            scrolled ? "py-3 sm:py-3.5" : "py-4 sm:py-6"
+          }`}
+        >
           {/* Left: the hamburger on a phone, then the house mark. The two sit
               together so the corner reads as one control group rather than a
               button marooned beside a logo. */}
@@ -396,7 +412,11 @@ export function Navbar({
               type="button"
               onClick={toBrandHome}
               className="flex shrink-0 items-center"
-              aria-label={`${BRAND.name} — back to the top`}
+              aria-label={
+                currentPath() === ROUTES.home
+                  ? `${BRAND.name} — back to the top`
+                  : `${BRAND.name} — home`
+              }
             >
               <SaasLogo className="h-7 w-auto text-text sm:h-9 md:h-10" aria-hidden="true" />
             </button>
@@ -420,7 +440,8 @@ export function Navbar({
             </span>
 
             {links.map((link) => {
-              const lit = !link.noHighlight && activeId === link.id;
+              const lit =
+                link.current || (!link.noHighlight && !projectNav && activeId === link.id);
               const opens = Boolean(link.panel);
 
               if (opens) {
@@ -437,7 +458,7 @@ export function Navbar({
                       onFocus={() => openPanel(link.panel as string)}
                       aria-expanded={panel === link.panel}
                       aria-haspopup="true"
-                      aria-current={lit ? "true" : undefined}
+                      aria-current={link.current ? "page" : lit ? "true" : undefined}
                       // Lit while its own section is in view, and while its panel
                       // is open. Reading only the panel state left this the one
                       // item in the bar that never marked its section.
@@ -493,7 +514,7 @@ export function Navbar({
                   className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition-colors duration-300 ${
                     lit ? "text-text" : "text-muted hover:text-text"
                   }`}
-                  aria-current={lit ? "true" : undefined}
+                  aria-current={link.current ? "page" : lit ? "true" : undefined}
                 >
                   {link.label}
                 </button>
@@ -505,36 +526,30 @@ export function Navbar({
               // Styled as one more nav link rather than a button: same classes,
               // same active state, no arrow.
               className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] transition-colors duration-300 ${
-                activeId === ENQUIRE.targetId
+                !projectNav && activeId === ENQUIRE.targetId
                   ? "text-text"
                   : "text-muted hover:text-text"
               }`}
-              aria-current={activeId === ENQUIRE.targetId ? "true" : undefined}
+              aria-current={!projectNav && activeId === ENQUIRE.targetId ? "true" : undefined}
             >
               {ENQUIRE.label}
             </button>
           </div>
 
-          {/* Right: the project's own mark, at both sizes. It is the far edge
-              of the bar on desktop too — past the links rather than beside
-              them — so the two marks bookend the row.
-
-              Only on a project page. On the company home page there is no one
-              project to name, and showing Reem Eleven's wordmark there would
-              claim the whole house was that one building. An empty span keeps
-              the row's three-part balance so the pill stays centred. */}
-          {projectMark ? (
+          {/* Right: the project's own mark, at both sizes, on a project page —
+              the far edge of the bar, so the two marks bookend the row. On
+              any other page there is no one project to name, and an empty span
+              keeps the row's three-part balance so the pill stays centred. */}
+          {projectNav ? (
             <button
               type="button"
-              onClick={() => scrollTo("overview")}
+              onClick={() => scrollTo(projectNav.links[0].id)}
               className="flex shrink-0 items-center"
-              aria-label={`${projectMark.alt} — jump to the overview`}
+              aria-label={`${projectNav.mark.alt} — jump to the overview`}
             >
-              {/* Already white on transparency, so it needs no recolouring.
-                  Eager, not lazy: it is above the fold and a lazy fetch would
-                  leave a gap on first paint. */}
+              {/* Eager, not lazy: it is above the fold. */}
               <img
-                src={projectMark.src}
+                src={projectNav.mark.src}
                 alt=""
                 aria-hidden="true"
                 width={896}
@@ -546,8 +561,16 @@ export function Navbar({
             <span className="h-5 w-11 shrink-0 sm:h-6 lg:w-0" aria-hidden="true" />
           )}
         </nav>
-
       </header>
+
+      {projectNav && (
+          <ProjectNav
+            config={projectNav}
+            activeId={activeId}
+            muted={menuOpen}
+            onSection={scrollTo}
+          />
+      )}
 
       {/*
         Always in the DOM, shown by CSS.

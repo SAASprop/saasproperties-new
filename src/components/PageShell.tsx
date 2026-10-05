@@ -2,6 +2,7 @@ import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { LoadingScreen } from './LoadingScreen'
 import { Navbar, type NavItem } from './Navbar'
+import type { ProjectNavConfig } from './ProjectNav'
 import { RevealProvider } from './RevealProvider'
 import { MotionProvider } from './MotionProvider'
 import { startSmoothScroll } from '../lib/lenis-setup'
@@ -20,15 +21,15 @@ import { startSmoothScroll } from '../lib/lenis-setup'
  */
 export function PageShell({
   navLinks,
-  projectMark,
+  projectNav,
   hero,
   belowFold,
   floating,
   contactTo,
 }: {
   navLinks: readonly NavItem[]
-  /** The wordmark on the right of the bar. Omitted on the company home page. */
-  projectMark?: { src: string; alt: string }
+  /** The project bar under the site bar, on a project page. */
+  projectNav?: ProjectNavConfig
   hero: ReactNode
   belowFold: ReactNode
   /**
@@ -126,7 +127,7 @@ export function PageShell({
 
       {/* The bar sits outside the reveal gate so it is in place the moment the
           loader clears. */}
-      <Navbar links={navLinks} projectMark={projectMark} contactTo={contactTo} />
+      <Navbar links={navLinks} projectNav={projectNav} contactTo={contactTo} />
 
       {/*
         Not opacity-gated on the loader.
