@@ -28,7 +28,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 /**
  * Names as countries-list writes them — full and formal ("Antigua and Barbuda",
  * not the "&" shorthand Unicode uses) — with its accents restored and two
- * official forms preferred.
+ * official forms preferred. Syria is shown as Salesforce stores it, the name the
+ * live site's form has sent since it was changed there.
+ *
+ * What a nationality is SENT as is not decided here: see
+ * src/components/forms/salesforce-nationality.ts.
  */
 const NAMES = {
   AX: 'Åland Islands',
@@ -36,6 +40,7 @@ const NAMES = {
   CI: 'Côte d’Ivoire',
   CW: 'Curaçao',
   RE: 'Réunion',
+  SY: 'Syrian Arab Republic',
   ST: 'São Tomé and Príncipe',
   TL: 'Timor-Leste',
 }
@@ -72,7 +77,7 @@ const TERMS = {
   FR: 'french',
   IR: 'iranian persia',
   IQ: 'iraqi',
-  SY: 'syrian',
+  SY: 'syria syrian',
   KR: 'korea korean',
   NL: 'holland dutch',
   CH: 'swiss',

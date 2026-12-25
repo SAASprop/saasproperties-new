@@ -32,7 +32,8 @@
 [data-motion='off'] .fp-hide,
 [data-motion='off'] .loc-hide,
 [data-motion='off'] .ct-hide,
-[data-motion='off'] .hm-hide {
+[data-motion='off'] .hm-hide,
+[data-motion='off'] .sp-hide {
   visibility: visible !important;
 }
 
@@ -143,3 +144,8 @@
 /* Nothing needed. The fades that blend the image-backed sections
    into the page are static gradients, not animations, so they are
    already correct in both states. */
+
+/* The Media list's late cards (another tab, "Show more") fade in by CSS. */
+[data-motion='off'] .sp-card-in {
+  animation: none !important;
+}

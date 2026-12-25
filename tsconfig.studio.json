@@ -1,0 +1,32 @@
+{
+  // Sanity Studio: sanity.config.ts, schemaTypes/ and src/sanity/, copied as
+  // they are from saasproperties-astro so the two Studios stay the same. That
+  // project type-checks them with Astro's "strict" preset, so these are its
+  // rules (strict, but unused imports allowed), not the site's stricter ones.
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.studio.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "node"],
+    "skipLibCheck": true,
+
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    "strict": true
+  },
+  "include": [
+    "sanity.config.ts",
+    "sanity.cli.ts",
+    "sanity.env.ts",
+    "schemaTypes",
+    "src/sanity",
+    "src/utils",
+    "src/lib/home-copy.ts"
+  ]
+}

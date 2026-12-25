@@ -490,6 +490,31 @@
   color: hsl(var(--muted));
 }
 
+/* An answer of several paragraphs or a list: tighter between its parts, the
+   full gap only after the last. */
+.cp-faq-block .cp-faq-a {
+  padding-bottom: 0.85rem;
+}
+
+.cp-faq-list-a {
+  max-width: 62ch;
+  margin: 0;
+  padding: 0 3rem 0.85rem 1.1rem;
+  list-style: disc;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: hsl(var(--muted));
+}
+
+.cp-faq-list-a li::marker {
+  color: hsl(var(--champagne));
+}
+
+.cp-faq-panel-inner > :last-child,
+.cp-faq-panel-inner > :last-child > :last-child {
+  padding-bottom: 1.75rem;
+}
+
 /* --- Hover, where there is a pointer -------------------------- */
 
 @media (hover: hover) {

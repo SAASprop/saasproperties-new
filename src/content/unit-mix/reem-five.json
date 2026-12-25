@@ -1,0 +1,55 @@
+{
+  "source": "Reem Five fact sheet, Unit Details",
+  "residential": [
+    {
+      "type": "Studio",
+      "units": 9,
+      "fromSqft": 468,
+      "toSqft": 479
+    },
+    {
+      "type": "1 Bedroom",
+      "units": 25,
+      "fromSqft": 1114,
+      "toSqft": 1547
+    },
+    {
+      "type": "2 Bedroom",
+      "units": 17,
+      "fromSqft": 1513,
+      "toSqft": 2100
+    },
+    {
+      "type": "3 Bedroom",
+      "units": 8,
+      "fromSqft": 2105,
+      "toSqft": 2316
+    }
+  ],
+  "commercial": [
+    {
+      "type": "Retail",
+      "units": 2,
+      "fromSqft": 2140,
+      "toSqft": 2502
+    }
+  ],
+  "parking": 76,
+  "paymentPlan": [
+    {
+      "label": "Down payment",
+      "when": "On booking",
+      "percent": 10
+    },
+    {
+      "label": "1st instalment",
+      "when": "Within 60 days",
+      "percent": 10
+    },
+    {
+      "label": "Final payment",
+      "when": "On completion",
+      "percent": 80
+    }
+  ]
+}

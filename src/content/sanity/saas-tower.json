@@ -1,0 +1,148 @@
+{
+  "_id": "d2ff4936-9bcb-4cc1-a2a4-3e9445ca603f",
+  "_updatedAt": "2025-09-04T06:05:26Z",
+  "amenities": {
+    "eyebrow": "SAAS TOWER AMENITIES",
+    "items": [
+      {
+        "name": "Gym With a Panoramic View"
+      },
+      {
+        "name": "Restaurants and Cafes"
+      },
+      {
+        "name": "Landscaped Garden"
+      },
+      {
+        "name": "Sauna and Steam Room"
+      },
+      {
+        "name": "24/7 CCTV and Building Security"
+      },
+      {
+        "name": "Pool and Jacuzzi"
+      },
+      {
+        "name": "EV Charging"
+      }
+    ],
+    "title": "Tons of attractions and facilities at services for an enhanced lifestyle."
+  },
+  "city": "Dubai",
+  "excerpt": [
+    "Your elegant Business Bay home awaits. Experience fully furnished, world-class living in the heart of Dubai, just moments away from iconic landmarks like the Burj Khalifa and Dubai Mall."
+  ],
+  "gallery": {
+    "eyebrow": "SAAS TOWER GALLERY",
+    "groups": [
+      {
+        "items": [
+          {
+            "alt": "Saas Tower Exterior 1",
+            "ref": "image-b6fc39b43f81cf398c185f6787b3e98d330c0668-4973x3527-jpg"
+          }
+        ],
+        "title": "Enterior"
+      },
+      {
+        "items": [
+          {
+            "alt": "Saas tower Interior 1",
+            "ref": "image-db93b59b7afb7de80ab68f2092e442e5a539ca98-2048x1368-jpg"
+          },
+          {
+            "alt": "Saas tower Interior 2",
+            "ref": "image-75137d19bbca17b5ed5f8e89b3940f5f36799570-2048x1368-jpg"
+          },
+          {
+            "alt": "Saas tower Interior 3",
+            "ref": "image-bf937bca2cda6e9482105dadff475d965b237fb8-2048x1368-jpg"
+          },
+          {
+            "alt": "Saas tower Interior 4",
+            "ref": "image-3af3e9006b86a6fad2c40d82544d9dd02a213002-2048x1368-jpg"
+          },
+          {
+            "alt": "Saas tower Interior 5",
+            "ref": "image-db9766b48bc53f1da5d1d430cdfbc3dce3d00ed8-2048x1368-jpg"
+          }
+        ],
+        "title": "Interior"
+      }
+    ],
+    "title": "Luxurious Homes and Scenic Views in Every Direction."
+  },
+  "hero": {
+    "background": {
+      "alt": "SAAS Tower Hero",
+      "ref": "image-b6fc39b43f81cf398c185f6787b3e98d330c0668-4973x3527-jpg"
+    },
+    "enableVideo": false,
+    "logo": {
+      "alt": "SAAS Tower Logo",
+      "ref": "image-db1cb434c110d868b47960f414642706070c3082-624x131-png"
+    },
+    "title": "Convenience amplified",
+    "video": null,
+    "videoSourceType": null
+  },
+  "interestForm": {
+    "background": {
+      "alt": "SAAS Tower Form Image",
+      "ref": "image-e7ed92875b469bef9e2a9e65a12ac9ea18c36542-1600x800-webp"
+    }
+  },
+  "location": {
+    "body": "The building is within a few minutes’ walk from Sheikh Mohammed Bin Rashid Boulevard, Downtown Dubai, the Dubai Water Canal, and The Dubai Mall with easy access to the city’s main highways, Sheikh Zayed Road and Al Khail Road - get ride of ensure. The Business Bay Metro Station, located just over 1 km from the building, further enhances connectivity for residents.",
+    "eyebrow": "SAAS TOWER LOCATION",
+    "landmarks": [
+      {
+        "minutes": 22,
+        "name": "Dubai International Airport"
+      },
+      {
+        "minutes": 10,
+        "name": "Downtown Dubai"
+      },
+      {
+        "minutes": 15,
+        "name": "Dubai World Trade Centre"
+      },
+      {
+        "minutes": 16,
+        "name": "International Financial Centre"
+      },
+      {
+        "minutes": 10,
+        "name": "The Dubai Mall"
+      },
+      {
+        "minutes": 25,
+        "name": "Mall of the Emirates"
+      }
+    ],
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.4379367399274!2d55.26764337608105!3d25.18844967771662!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6981b5f49673%3A0x164c7ef8a5876b01!2sSAAS%20Tower!5e0!3m2!1sen!2sae!4v1755781435103!5m2!1sen!2sae",
+    "title": "SAAS Tower is strategically located at the intersection of Business Bay and Downtown Dubai"
+  },
+  "overview": {
+    "bedrooms": "1, 2, 3",
+    "body": [
+      "An architectural masterpiece inside and out, SAAS Tower is located in the highly sought-after Business Bay area of Dubai. Just a five-minute drive from iconic landmarks such as the Burj Khalifa and Dubai Mall, few developments offer the unparalleled convenience, breathtaking views, extensive on-site amenities, and major road connectivity of SAAS Tower.",
+      "Built to five-star hotel standards, with a stunning 10,000-square-foot lobby, the 403 serviced apartments within SAAS Tower boast world-class facilities, including a children’s pool and play areas, a health club with a jacuzzi, steam room, and sauna, a main pool, as well as a café, restaurant, juice bar, beauty clinic, spa, and salon."
+    ],
+    "documents": null,
+    "eyebrow": "SAAS TOWER OVERVIEW",
+    "finishDate": null,
+    "image": {
+      "alt": "SAAS Tower Overview",
+      "ref": "image-eeefaf49c6d86ca08c188894c0f1e8aef25f73cc-820x820-jpg"
+    },
+    "propertyType": "Apartments",
+    "title": "SAAS Tower",
+    "units": 403
+  },
+  "pathname": "/properties/dubai/saas-tower",
+  "seoDescription": "Live in style at SAAS Tower, Business Bay. 1–3BR serviced apartments near Burj Khalifa with top amenities, 5-star finishes & easy metro and highway access.",
+  "seoTitle": "Luxury Serviced Apartments in SAAS Tower, Business Bay, Dubai",
+  "title": "SAAS Tower"
+}

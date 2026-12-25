@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { PROPERTY, type GallerySet } from '../lib/property'
+import { type GallerySet } from '../lib/property'
+import { useProperty } from '../lib/property-context'
 
-const { sets } = PROPERTY.gallery
 
 /**
  * Which set of photography is on show.
@@ -19,6 +19,7 @@ export function useGallerySets(): {
   active: GallerySet
   items: GallerySet['items']
 } {
+  const { sets } = useProperty().gallery
   const [activeId, setActiveId] = useState(sets[0].id)
 
   // Falls back to the first set rather than trusting the id: the sets are data,

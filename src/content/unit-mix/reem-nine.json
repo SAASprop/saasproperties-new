@@ -1,0 +1,43 @@
+{
+  "source": "Reem Nine fact sheet, apartment table",
+  "residential": [
+    {
+      "type": "1 Bedroom",
+      "units": 54,
+      "fromSqft": 797,
+      "toSqft": 985
+    },
+    {
+      "type": "2 Bedroom",
+      "units": 130,
+      "fromSqft": 1347,
+      "toSqft": 2022
+    },
+    {
+      "type": "3 Bedroom",
+      "units": 22,
+      "fromSqft": 2182,
+      "toSqft": 2579
+    }
+  ],
+  "commercial": [
+    {
+      "type": "Retail, ground and basement",
+      "units": 4,
+      "fromSqft": 559,
+      "toSqft": 13870
+    }
+  ],
+  "paymentPlan": [
+    {
+      "label": "Down payment",
+      "when": "On booking",
+      "percent": 20
+    },
+    {
+      "label": "Final payment",
+      "when": "On completion",
+      "percent": 80
+    }
+  ]
+}

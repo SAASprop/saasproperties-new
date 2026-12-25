@@ -1,0 +1,106 @@
+/* Long-form text from Sanity: About Us, the legal pages, blog posts. */
+
+.rt {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  color: hsl(var(--muted));
+}
+
+.rt > * + * {
+  margin-top: 1.25rem;
+}
+
+.rt-p strong,
+.rt-list strong {
+  font-weight: 600;
+  color: hsl(var(--text));
+}
+
+.rt a {
+  color: hsl(var(--champagne));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--champagne) / 0.4);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 300ms ease;
+}
+
+.rt a:hover {
+  text-decoration-color: hsl(var(--champagne));
+}
+
+.rt-h2 {
+  margin-top: 3.25rem !important;
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-style: italic;
+  line-height: 1.15;
+  color: hsl(var(--text));
+  scroll-margin-top: 7rem;
+}
+
+.rt-h3 {
+  margin-top: 2.5rem !important;
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  line-height: 1.2;
+  color: hsl(var(--text));
+  scroll-margin-top: 7rem;
+}
+
+.rt-h4 {
+  margin-top: 2rem !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--champagne));
+}
+
+.rt > :first-child {
+  margin-top: 0 !important;
+}
+
+.rt-h2 + *,
+.rt-h3 + *,
+.rt-h4 + * {
+  margin-top: 0.85rem;
+}
+
+.rt-list {
+  padding-left: 1.25rem;
+}
+
+ul.rt-list {
+  list-style: disc;
+}
+
+ol.rt-list {
+  list-style: decimal;
+}
+
+.rt-list li + li {
+  margin-top: 0.5rem;
+}
+
+.rt-list li::marker {
+  color: hsl(var(--champagne));
+}
+
+.rt-quote {
+  padding-left: 1.5rem;
+  border-left: 1px solid hsl(var(--champagne) / 0.5);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: hsl(var(--text));
+}
+
+.rt-figure {
+  margin-top: 2.5rem !important;
+  margin-bottom: 1rem;
+}
+
+.rt-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

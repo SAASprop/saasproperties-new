@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "one-reem-island",
+    "title": "One Reem Island",
+    "pathname": "/properties/abu-dhabi/one-reem-island",
+    "city": "Abu Dhabi",
+    "externalUrl": null
+  },
+  {
+    "slug": "reem-eight",
+    "title": "Reem Eight",
+    "pathname": "/properties/abu-dhabi/reem-eight",
+    "city": "Abu Dhabi",
+    "externalUrl": null
+  },
+  {
+    "slug": "reem-eleven",
+    "title": "Reem Eleven",
+    "pathname": "/properties/abu-dhabi/reem-eleven",
+    "city": "Abu Dhabi",
+    "externalUrl": null
+  },
+  {
+    "slug": "reem-five",
+    "title": "Reem Five",
+    "pathname": "/properties/abu-dhabi/reem-five",
+    "city": "Abu Dhabi",
+    "externalUrl": null
+  },
+  {
+    "slug": "reem-nine",
+    "title": "Reem Nine",
+    "pathname": "/properties/abu-dhabi/reem-nine",
+    "city": "Abu Dhabi",
+    "externalUrl": null
+  },
+  {
+    "slug": "saas-heights",
+    "title": "SAAS Heights",
+    "pathname": "/properties/abu-dhabi/saas-heights",
+    "city": "Abu Dhabi",
+    "externalUrl": null
+  },
+  {
+    "slug": "saas-hills",
+    "title": "SAAS Hills",
+    "pathname": "/properties/dubai/saas-hills",
+    "city": "Dubai",
+    "externalUrl": null
+  },
+  {
+    "slug": "saas-tower",
+    "title": "SAAS Tower",
+    "pathname": "/properties/dubai/saas-tower",
+    "city": "Dubai",
+    "externalUrl": null
+  },
+  {
+    "slug": "seamont-residences",
+    "title": "Seamont",
+    "pathname": "/properties/abu-dhabi/seamont-residences",
+    "city": "Abu Dhabi",
+    "externalUrl": null
+  },
+  {
+    "slug": null,
+    "title": "Ritz-Carlton Residences",
+    "pathname": null,
+    "city": "Abu Dhabi",
+    "externalUrl": "https://rcalmaryahisland.com/"
+  },
+  {
+    "slug": null,
+    "title": "St. Regis Residences",
+    "pathname": null,
+    "city": "Abu Dhabi",
+    "externalUrl": "https://sralmaryahisland.com/"
+  }
+]

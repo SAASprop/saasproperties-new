@@ -1,15 +1,15 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { ArrowUpRight } from 'lucide-react'
-import { CONTACT_PAGE, type Gallery } from '../../lib/contact-page'
+import { useContactPage, useGalleries, type Gallery } from '../../lib/contact-page'
 import { scrollToId } from '../../lib/router'
+import { stripMarkers } from '../../lib/stega'
 import { useSectionReveal } from '../../lib/useSectionReveal'
 import { MapFrame } from '../MapFrame'
 import { Hours } from './Hours'
 import './styles.css'
 import '../forms/forms.css'
 
-const { locations, maps } = CONTACT_PAGE
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -25,6 +25,8 @@ const pad = (n: number) => String(n).padStart(2, '0')
  * so they sit in the page rather than on it.
  */
 export function Locations() {
+  const { locations } = useContactPage()
+  const galleries = useGalleries()
   const root = useRef<HTMLElement>(null)
 
   useSectionReveal(root, (section) => {
@@ -76,7 +78,7 @@ export function Locations() {
 
         {/* Phones only: straight to either gallery. */}
         <nav className="cp-jump" aria-label="Jump to a sales gallery">
-          {locations.galleries.map((g) => (
+          {galleries.map((g) => (
             <button key={g.id} type="button" className="cp-jump-btn" onClick={() => scrollToId(`gallery-${g.id}`)}>
               {g.emirate}
             </button>
@@ -84,7 +86,7 @@ export function Locations() {
         </nav>
 
         <div className="cp-galleries">
-          {locations.galleries.map((g, i) => (
+          {galleries.map((g, i) => (
             <GalleryPanel key={g.id} gallery={g} index={i} />
           ))}
         </div>
@@ -94,14 +96,16 @@ export function Locations() {
 }
 
 function GalleryPanel({ gallery: g, index }: { gallery: Gallery; index: number }) {
+  // For labels: the name without visual editing's markers.
+  const name = stripMarkers(g.name)
   return (
     <article id={`gallery-${g.id}`} className="cp-gallery" aria-labelledby={`gallery-${g.id}-name`}>
       <div data-cp="map" className="cp-hide">
         <MapFrame
-          embedUrl={maps.embed(g.mapQuery)}
-          linkUrl={maps.view(g.mapQuery)}
-          title={`Map of the ${g.name}`}
-          linkLabel={`Open the ${g.name} in Google Maps`}
+          embedUrl={g.map.embed}
+          linkUrl={g.map.view}
+          title={`Map of the ${name}`}
+          linkLabel={`Open the ${name} in Google Maps`}
           className="aspect-[16/10]"
         />
       </div>
@@ -133,8 +137,8 @@ function GalleryPanel({ gallery: g, index }: { gallery: Gallery; index: number }
           <div className="cp-sheet-row">
             <dt className="cp-sheet-label">Email</dt>
             <dd className="cp-sheet-value">
-              <a href={`mailto:${g.email}`} className="cp-link">
-                {g.email}
+              <a href={`mailto:${g.email.address}`} className="cp-link">
+                {g.email.display}
               </a>
             </dd>
           </div>
@@ -148,21 +152,21 @@ function GalleryPanel({ gallery: g, index }: { gallery: Gallery; index: number }
 
         <div className="cp-actions">
           <a
-            href={maps.directions(g.mapQuery)}
+            href={g.map.directions}
             target="_blank"
             rel="noopener noreferrer"
             className="cp-btn"
-            aria-label={`Get directions to the ${g.name} (opens Google Maps in a new tab)`}
+            aria-label={`Get directions to the ${name} (opens Google Maps in a new tab)`}
           >
             Get directions
             <ArrowUpRight size={14} strokeWidth={1.25} aria-hidden="true" />
           </a>
           <a
-            href={maps.view(g.mapQuery)}
+            href={g.map.view}
             target="_blank"
             rel="noopener noreferrer"
             className="fm-textbtn"
-            aria-label={`View the ${g.name} on Google Maps (opens in a new tab)`}
+            aria-label={`View the ${name} on Google Maps (opens in a new tab)`}
           >
             View on Google Maps
             <ArrowUpRight size={13} strokeWidth={1.25} aria-hidden="true" />

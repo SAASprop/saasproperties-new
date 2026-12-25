@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { PROPERTY } from '../../lib/property'
+import { TIMELINE } from '../../lib/property'
 import { useSectionReveal } from '../../lib/useSectionReveal'
 import { scrollPageTo } from '../../lib/smooth-scroll'
 import './styles.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const { timeline } = PROPERTY
+const timeline = TIMELINE
 
 /**
  * Newest first. The data is kept earliest-first because that is how a history

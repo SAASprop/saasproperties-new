@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { inPresentation } from './lib/live'
 import './index.css'
 
 /**
@@ -26,8 +27,22 @@ if (
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing #root element')
 
-createRoot(root).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// In the Studio's Pages tab the app renders inside the visual-editing layer,
+// fetched only then (see lib/live): visitors never download it.
+if (inPresentation()) {
+  void import('./preview/Preview').then(({ PreviewRoot }) =>
+    createRoot(root).render(
+      <StrictMode>
+        <PreviewRoot>
+          <App />
+        </PreviewRoot>
+      </StrictMode>,
+    ),
+  )
+} else {
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}

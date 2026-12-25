@@ -1,0 +1,234 @@
+{
+  "_id": "5bf00333-877d-4306-bbcb-c6fda9780aae",
+  "_updatedAt": "2026-03-05T09:05:46Z",
+  "amenities": {
+    "eyebrow": "SAAS HEIGHTS AMENITIES",
+    "items": [
+      {
+        "name": "Vortex Biotech’s VLED technology"
+      },
+      {
+        "name": "Smart home system"
+      },
+      {
+        "name": "Outdoor Swimming Pool"
+      },
+      {
+        "name": "Private Cinema"
+      },
+      {
+        "name": "Prestigious Lounge & Meeting Room"
+      },
+      {
+        "name": "Concierge & Valet Services"
+      },
+      {
+        "name": "Indoor Swimming Pool"
+      },
+      {
+        "name": "Expansive 500m² Gym"
+      },
+      {
+        "name": "Salt Therapy & Spa"
+      },
+      {
+        "name": "Gaming & Entertainment Zones"
+      },
+      {
+        "name": "Yoga & Stretching Areas"
+      },
+      {
+        "name": "Community Kitchen"
+      },
+      {
+        "name": "Children's Play Area"
+      },
+      {
+        "name": "Abu Dhabi's Prime Location"
+      },
+      {
+        "name": "Luxurious Residences"
+      },
+      {
+        "name": "Modern Urban Design"
+      },
+      {
+        "name": "Grand Event Hall"
+      },
+      {
+        "name": "Private Ladies Gym"
+      }
+    ],
+    "title": "Exciting Amenities Await You"
+  },
+  "city": "Abu Dhabi",
+  "excerpt": [
+    "Experience the pinnacle of opulence and exclusivity at SAAS Heights, where every residence is a masterpiece, and every view is a breathtaking canvas of the sea."
+  ],
+  "gallery": {
+    "eyebrow": "SAAS HEIGHTS GALLERY",
+    "groups": [
+      {
+        "items": [
+          {
+            "alt": "Saas Heights Exterior 1",
+            "ref": "image-4e0621c25288c360ae186b9db4a3b77eeae02802-5230x6123-jpg"
+          },
+          {
+            "alt": "Saas Heights Exterior 2",
+            "ref": "image-3840d2f5798c4e1d1ba8e4d491315d11b284ec32-4350x5436-jpg"
+          },
+          {
+            "alt": "Saas Heights Exterior 3",
+            "ref": "image-2c978704ed7345e849fb5d8f353b118321b954b5-5000x3335-jpg"
+          },
+          {
+            "alt": "Saas Heights Exterior 4",
+            "ref": "image-f669e7fed08d7c02edf0a90bc21413a904f5cb1b-5000x2813-jpg"
+          },
+          {
+            "alt": "Saas Heights Exterior 5",
+            "ref": "image-319659505642238cb18e27cdac581f5fc3127cf9-5000x2813-jpg"
+          }
+        ],
+        "title": "Exterior"
+      },
+      {
+        "items": [
+          {
+            "alt": "Saas Heights Interior 1",
+            "ref": "image-7fa49223c1340690c5b71227efcfa6afeb7dd6be-1600x2000-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 2",
+            "ref": "image-c023ae5ab1a94db04dcb4a9441031f2908012e27-3500x2333-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 3",
+            "ref": "image-5db2d1912d6e292bc7b1789d52811d2dcb78ec53-3500x2333-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 4",
+            "ref": "image-234e2e19e3e92e52dd0d7df8c1497c698eda2c37-3500x3500-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 5",
+            "ref": "image-97b9ee7c3be90650e0195991045df935d4346b7e-3500x2625-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 6",
+            "ref": "image-100d318074f4fe616d69df3b21b47e115c0f5fab-3500x2333-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 7",
+            "ref": "image-b8c7ee4e7db2d2171d1c1880a84557d0e2e29f2f-3500x2333-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 8",
+            "ref": "image-a5589c3aee7761743c1c109c639fc74197c9972c-3500x2333-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 9",
+            "ref": "image-90112f333a04678c0d9bd7c2200bb85eece5cc5c-2000x1336-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 10",
+            "ref": "image-55ceadfc974c8284f93757bea93b95b286fdaa47-3500x2335-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 11",
+            "ref": "image-302cf50cbf0484acaffdcb7771a474ca41d6481a-3500x2632-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 12",
+            "ref": "image-f59de15f61642a1569a08e660285eaa8284e4029-3500x1750-jpg"
+          },
+          {
+            "alt": "Saas Heights Interior 13",
+            "ref": "image-acb6e054d1bb304497a141e4c191877e6ae686dc-3500x3500-jpg"
+          }
+        ],
+        "title": "Interior"
+      }
+    ],
+    "title": "Where Craftsmanship Meets Timeless Sophistication"
+  },
+  "hero": {
+    "background": {
+      "alt": "Saas Heights Hero",
+      "ref": "image-3a0951ca08c93965763f6372dbaddd285a76e3f9-3500x2335-jpg"
+    },
+    "enableVideo": true,
+    "logo": {
+      "alt": "Saas Heights Logo",
+      "ref": "image-afbea300689091c35b222b21728fb3a3e839dba6-312x57-png"
+    },
+    "title": "Designed for harmony. Built for life.",
+    "video": "file-bdedce369375ce92281e9e28607cacad368a81fd-mp4",
+    "videoSourceType": "upload"
+  },
+  "interestForm": {
+    "background": {
+      "alt": "Saas Heights interest form",
+      "ref": "image-e7ed92875b469bef9e2a9e65a12ac9ea18c36542-1600x800-webp"
+    }
+  },
+  "location": {
+    "body": "Ideally located in the heart of Al Reem Island, Abu Dhabi, SAAS Heights offers an exclusive collection of sea-view residences, meticulously designed to embody the ultimate in luxury, privacy, and sophistication.",
+    "eyebrow": "SAAS HEIGHTS LOCATION",
+    "landmarks": [
+      {
+        "minutes": 5,
+        "name": "Cleveland Clinic"
+      },
+      {
+        "minutes": 3,
+        "name": "Sorbonne University"
+      },
+      {
+        "minutes": 1,
+        "name": "Galleria Mall"
+      },
+      {
+        "minutes": 4,
+        "name": "Repton School"
+      },
+      {
+        "minutes": 20,
+        "name": "Zayed International Airport"
+      },
+      {
+        "minutes": 7,
+        "name": "Reem Mall"
+      }
+    ],
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3630.6360474304342!2d54.40510658620591!3d24.498064221874596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e67007a50d17d%3A0x17185ff4dd1d44a3!2sSAAS%20Heights!5e0!3m2!1sen!2sae!4v1756281416145!5m2!1sen!2sae",
+    "title": "Elevated Living in the Heart of Reem Island"
+  },
+  "overview": {
+    "bedrooms": "1, 2, 3, 4",
+    "body": [
+      "Experience the pinnacle of opulence and exclusivity at SAAS Heights, where every residence is a masterpiece, and every view is a breathtaking canvas of the sea.",
+      "With only five residences per floor, this prestigious address guarantees an unparalleled sense of exclusivity. The development features two iconic towers, connected by an exclusive bridge, redefining elevated coastal living. Designed for discerning residents, SAAS Heights offers resort-style amenities, pristine waterfront views, and seamless access to retail, entertainment, education, and wellness facilities, all just fifteen minutes from Downtown Abu Dhabi."
+    ],
+    "documents": [
+      {
+        "ref": "file-9385e6795f06cb627215a836d02883ec2f83995b-pdf",
+        "title": "Download brochure"
+      }
+    ],
+    "eyebrow": "SAAS HEIGHTS OVERVIEW",
+    "finishDate": "Q1 2028",
+    "image": {
+      "alt": "Saas Heights Overview",
+      "ref": "image-2c978704ed7345e849fb5d8f353b118321b954b5-5000x3335-jpg"
+    },
+    "propertyType": "Apartments, Duplexes, and Penthouses",
+    "title": "SAAS Heights",
+    "units": 268
+  },
+  "pathname": "/properties/abu-dhabi/saas-heights",
+  "seoDescription": "Experience the pinnacle of opulence and exclusivity at SAAS Heights, where every residence is a masterpiece, and every view is a breathtaking canvas of the sea.",
+  "seoTitle": "SAAS Heights - Apartments for Sale in Abu Dhabi",
+  "title": "SAAS Heights"
+}

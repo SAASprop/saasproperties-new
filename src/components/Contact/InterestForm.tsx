@@ -1,14 +1,13 @@
 import { useRef, useState } from 'react'
 import { BRAND } from '../../lib/content'
-import { PROPERTY } from '../../lib/property'
-import { sendEnquiry } from '../../lib/enquiry'
+import type { Property } from '../../lib/property'
 import { CountryPicker } from '../forms/CountryPicker'
 import { DEFAULT_COUNTRY, type Country } from '../forms/countries'
 import { Field } from '../forms/Field'
 import { PanelHead, SentMark, SubmitButton } from '../forms/PanelParts'
 import { fieldA11y, isEmail } from '../forms/field-helpers'
+import { leadErrorText, phoneProblem, useLead } from '../forms/useLead'
 
-const { contact } = PROPERTY
 
 type Name = 'firstName' | 'lastName' | 'email' | 'phone'
 type Values = Record<Name, string>
@@ -16,19 +15,20 @@ type Errors = Partial<Record<Name, string>>
 type Status = 'idle' | 'sending' | 'done' | 'handoff' | 'error'
 
 const EMPTY: Values = { firstName: '', lastName: '', email: '', phone: '' }
-const REQUIRED: Name[] = ['firstName', 'lastName', 'email']
+const REQUIRED: Name[] = ['firstName', 'lastName', 'email', 'phone']
 
 /**
- * The rules this form has always had — first name, last name and a valid email
- * required; the phone optional — now said in words under the field rather than
- * left to the browser's pop-up.
+ * The live site's rules, which are Salesforce's: first and last name, a valid
+ * email and a valid phone number, all required. Said in words under the field
+ * rather than left to the browser's pop-up.
  */
-function validate(values: Values): Errors {
+function validate(values: Values, phoneError: string | undefined): Errors {
   const errors: Errors = {}
   if (!values.firstName.trim()) errors.firstName = 'Please enter your first name.'
   if (!values.lastName.trim()) errors.lastName = 'Please enter your last name.'
   if (!values.email.trim()) errors.email = 'Please enter your email address.'
   else if (!isEmail(values.email)) errors.email = 'Please enter a valid email address.'
+  if (phoneError) errors.phone = phoneError
   return errors
 }
 
@@ -44,19 +44,31 @@ function validate(values: Values): Errors {
  * the required fields come in. The calling code is the shared country picker,
  * and a problem is named under its field.
  *
- * What it sends, and how, is unchanged: the same draft or payload through
- * sendEnquiry, the same fields, the phone still optional.
+ * It sends to Salesforce through useLead, as the live site's Register Your
+ * Interest form does: the same fields, under `projectName` (the property's, or
+ * none on the home page). The build without an endpoint drafts an email.
  */
-export function InterestForm({ source }: { source: string }) {
+export function InterestForm({
+  source,
+  property,
+  projectName,
+}: {
+  source: string
+  property: Property
+  /** The Salesforce project, from projectNameFor; "" when the form is about no one property. */
+  projectName: string
+}) {
+  const { contact } = property
   const form = useRef<HTMLFormElement>(null)
   const [values, setValues] = useState<Values>(EMPTY)
   const [country, setCountry] = useState<Country>(DEFAULT_COUNTRY)
   const [touched, setTouched] = useState<Partial<Record<Name, boolean>>>({})
   const [submitted, setSubmitted] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
-  const dial = country.dial
+  const [failure, setFailure] = useState<string | null>(null)
+  const lead = useLead('register_interest')
 
-  const errors = validate(values)
+  const errors = validate(values, phoneProblem(lead.lib, country, values.phone))
   const shown = (name: Name) => (submitted || touched[name] ? errors[name] : undefined)
   const filled = (name: Name) => values[name].trim() !== ''
   const valid = (name: Name) => filled(name) && !errors[name]
@@ -75,26 +87,32 @@ export function InterestForm({ source }: { source: string }) {
     }
 
     setStatus('sending')
+    setFailure(null)
     try {
-      const result = await sendEnquiry({
-        endpoint: contact.endpoint,
-        to: BRAND.email,
-        subject: `${source} — viewing request`,
-        lines: [
-          `Name: ${values.firstName} ${values.lastName}`.trim(),
-          `Email: ${values.email}`,
-          values.phone && `Phone: ${dial} ${values.phone}`,
-          '',
-          `Enquiry from: ${source}.`,
-        ],
-        payload: {
-          ...values,
-          phone: values.phone ? `${dial} ${values.phone}` : '',
-          property: PROPERTY.name,
+      const result = await lead.send(
+        {
+          firstName: values.firstName,
+          lastName: values.lastName,
+          email: values.email,
+          country,
+          phoneTyped: values.phone,
+          projectName,
         },
-      })
+        {
+          to: BRAND.email,
+          subject: `${source} — viewing request`,
+          lines: (phone) => [
+            `Name: ${values.firstName} ${values.lastName}`.trim(),
+            `Email: ${values.email}`,
+            `Phone: ${phone}`,
+            '',
+            `Enquiry from: ${source}.`,
+          ],
+        },
+      )
       setStatus(result)
-    } catch {
+    } catch (error) {
+      setFailure(leadErrorText(error))
       setStatus('error')
     }
   }
@@ -208,9 +226,23 @@ export function InterestForm({ source }: { source: string }) {
             box, and each gets its own label. */}
         <div className="fm-row">
           <Field id="contact-dial" label="Code" error={undefined} filled>
-            <CountryPicker id="contact-dial" variant="dial" value={country} onChange={setCountry} label="Country code" />
+            <CountryPicker
+              id="contact-dial"
+              variant="dial"
+              value={country}
+              onChange={setCountry}
+              label="Country code"
+              invalid={Boolean(shown('phone'))}
+            />
           </Field>
-          <Field id="contact-phone" label="Phone number" error={undefined} filled={filled('phone')}>
+          <Field
+            id="contact-phone"
+            label="Phone number"
+            required
+            error={shown('phone')}
+            filled={filled('phone')}
+            valid={valid('phone')}
+          >
             <input
               id="contact-phone"
               name="phone"
@@ -220,15 +252,23 @@ export function InterestForm({ source }: { source: string }) {
               maxLength={32}
               value={values.phone}
               onChange={set('phone')}
+              onBlur={leave('phone')}
+              {...fieldA11y('contact-phone', shown('phone'))}
               className="fm-input"
             />
           </Field>
         </div>
       </div>
 
+      {lead.turnstile}
+
       {status === 'error' && (
         <p role="alert" className="fm-alert">
-          {contact.errorMessage} <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+          {failure ?? (
+            <>
+              {contact.errorMessage} <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+            </>
+          )}
         </p>
       )}
 

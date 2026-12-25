@@ -26,3 +26,9 @@ dist-ssr
 # Full-size source photos, kept locally. The site serves the converted
 # copies in public/properties; these are too large to commit or deploy.
 originals/
+
+# Cloudflare Pages local secrets
+.dev.vars
+
+# Sanity CLI working files
+.sanity

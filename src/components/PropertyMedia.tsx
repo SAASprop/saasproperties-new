@@ -73,6 +73,7 @@ export function PropertyMedia({ media, active, inView = true, className }: Prope
         src={media.src}
         alt={media.alt}
         className={className}
+        style={media.position ? { objectPosition: media.position } : undefined}
         loading={active ? 'eager' : 'lazy'}
         decoding="async"
       />

@@ -1,10 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Flip } from 'gsap/Flip'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { COMPANY, type PropertyItem } from '../../lib/company'
-import { PROJECTS_PAGE } from '../../lib/projects-page'
+import { useCompany, usePortfolio, type PropertyGroup, type PropertyItem } from '../../lib/company'
+import { useProjectsPage } from '../../lib/projects-page'
+import { stripMarkers } from '../../lib/stega'
 import { navigate } from '../../lib/router'
 import { ROUTES } from '../../lib/routes'
 import { setEnquiryInterest } from '../../lib/enquiry'
@@ -16,19 +17,20 @@ import './styles.css'
 
 gsap.registerPlugin(ScrollTrigger, Flip)
 
-const { groups } = COMPANY.properties
-const copy = PROJECTS_PAGE.index
-
-/** Every project, numbered once so an address keeps its number under a filter. */
-const ALL = groups.flatMap((group) => group.items.map((item) => ({ item, place: group.place })))
-
 const ALL_KEY = 'all'
-const FILTERS = [
-  { key: ALL_KEY, label: copy.all, count: ALL.length },
-  ...groups.map((group) => ({ key: group.place, label: group.place, count: group.items.length })),
-]
 
 const pad = (n: number) => String(n).padStart(2, '0')
+
+/**
+ * The filter to open on: ?emirate=abu-dhabi picks Abu Dhabi, as the live
+ * site's /properties/abu-dhabi page did (that address redirects here).
+ */
+function initialFilter(groups: PropertyGroup[]): string {
+  const wanted = new URLSearchParams(window.location.search).get('emirate')
+  if (!wanted) return ALL_KEY
+  const slug = (place: string) => stripMarkers(place).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  return groups.find((group) => slug(group.place) === wanted)?.id ?? ALL_KEY
+}
 
 /**
  * The Our Projects index: every address in one grid.
@@ -47,15 +49,29 @@ const pad = (n: number) => String(n).padStart(2, '0')
 export function ProjectsIndex() {
   const root = useRef<HTMLElement>(null)
   const group = useRef<HTMLDivElement>(null)
-  const [filter, setFilter] = useState<string>(ALL_KEY)
+  const { groups } = useCompany().properties
+  const copy = useProjectsPage().index
+  /** Every project, numbered once so an address keeps its number under a filter. */
+  const all = usePortfolio()
+  // Keyed by group id, never by the emirate's visible text, which carries
+  // markers in the Pages tab and changes as it is edited.
+  const filters = useMemo(
+    () => [
+      { key: ALL_KEY, label: copy.all, count: all.length },
+      ...groups.map((group) => ({ key: group.id, label: group.place, count: group.items.length })),
+    ],
+    [groups, copy.all, all.length],
+  )
+  const [filter, setFilter] = useState<string>(() => initialFilter(groups))
   /** The grid's layout just before a filter change, for Flip to animate from. */
   const flipState = useRef<Flip.FlipState | null>(null)
   /** The row-by-row reveal, until a filter change makes it moot. */
   const batches = useRef<ScrollTrigger[]>([])
   const reducedMotion = useMotionDisabled()
 
-  const visible = (place: string) => filter === ALL_KEY || filter === place
-  const shown = ALL.filter(({ place }) => visible(place)).length
+  const visible = (groupId: string) => filter === ALL_KEY || filter === groupId
+  const shown = all.filter(({ groupId }) => visible(groupId)).length
+  const filterName = stripMarkers(groups.find((group) => group.id === filter)?.place ?? '')
 
   // --- Entrance ------------------------------------------------------------
   useSectionReveal(root, (section) => {
@@ -171,7 +187,7 @@ export function ProjectsIndex() {
     void document.fonts?.ready.then(place)
     window.addEventListener('resize', place)
     return () => window.removeEventListener('resize', place)
-  }, [filter])
+  }, [filter, filters])
 
   // Reduced motion never builds the reveal, so there is nothing to finish; but
   // the flag can flip while the page is open, and a half-revealed grid must not
@@ -204,7 +220,7 @@ export function ProjectsIndex() {
             role="group"
             aria-label={copy.filterLabel}
           >
-            {FILTERS.map((f) => (
+            {filters.map((f) => (
               <button
                 key={f.key}
                 type="button"
@@ -223,12 +239,12 @@ export function ProjectsIndex() {
         {/* Said aloud when the filter changes, since the change is otherwise
             only visible. */}
         <p className="sr-only" aria-live="polite">
-          {filter === ALL_KEY ? `Showing all ${shown} projects` : `Showing ${shown} projects in ${filter}`}
+          {filter === ALL_KEY ? `Showing all ${shown} projects` : `Showing ${shown} projects in ${filterName}`}
         </p>
 
         <ul className="pj-grid">
-          {ALL.map(({ item, place }, index) => (
-            <Card key={item.name} item={item} place={place} index={index} hidden={!visible(place)} />
+          {all.map(({ item, place, groupId }, index) => (
+            <Card key={item.id} item={item} place={place} index={index} hidden={!visible(groupId)} />
           ))}
         </ul>
       </div>
@@ -247,6 +263,7 @@ function Card({
   index: number
   hidden: boolean
 }) {
+  const copy = useProjectsPage().index
   return (
     <li data-pj="card" className="pj-card" data-linked={item.href ? 'true' : 'false'} hidden={hidden}>
       <article className="pj-article">
@@ -293,10 +310,10 @@ function Card({
               className="pj-cta pj-cta--button"
               // To the Contact Us form, which opens with this building named.
               onClick={() => {
-                setEnquiryInterest(item.name)
+                setEnquiryInterest(stripMarkers(item.name))
                 navigate(ROUTES.contact, { hash: 'contact-form' })
               }}
-              aria-label={`${copy.enquire} about ${item.name}`}
+              aria-label={`${stripMarkers(copy.enquire)} about ${stripMarkers(item.name)}`}
             >
               {copy.enquire}
               <ArrowRight size={14} strokeWidth={1.25} aria-hidden="true" />

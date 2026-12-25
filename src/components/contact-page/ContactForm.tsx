@@ -1,14 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { CONTACT_PAGE } from '../../lib/contact-page'
-import { PROPERTY } from '../../lib/property'
-import { clearEnquiryInterest, peekEnquiryInterest, sendEnquiry } from '../../lib/enquiry'
+import { useContactDetails, useContactPage } from '../../lib/contact-page'
+import { clearEnquiryInterest, peekEnquiryInterest } from '../../lib/enquiry'
 import { CountryPicker } from '../forms/CountryPicker'
 import { DEFAULT_COUNTRY, type Country } from '../forms/countries'
 import { Field } from '../forms/Field'
 import { PanelHead, SentMark, SubmitButton } from '../forms/PanelParts'
 import { fieldA11y, isEmail } from '../forms/field-helpers'
+import { nationalityForCrm } from '../forms/salesforce-nationality'
+import { leadErrorText, phoneProblem, useLead } from '../forms/useLead'
 
-const copy = CONTACT_PAGE.form
 
 type Name = 'firstName' | 'lastName' | 'email' | 'phone' | 'message'
 type Values = Record<Name, string>
@@ -19,15 +19,13 @@ const EMPTY: Values = { firstName: '', lastName: '', email: '', phone: '', messa
 const REQUIRED: Name[] = ['firstName', 'lastName', 'email', 'phone', 'message']
 
 /** What each field needs to be sent. The order is the order errors are checked in. */
-function validate(values: Values): Errors {
+function validate(values: Values, phoneError: string | undefined): Errors {
   const errors: Errors = {}
   if (!values.firstName.trim()) errors.firstName = 'Please enter your first name.'
   if (!values.lastName.trim()) errors.lastName = 'Please enter your last name.'
   if (!values.email.trim()) errors.email = 'Please enter your email address.'
   else if (!isEmail(values.email)) errors.email = 'Please enter a valid email address, like name@example.com.'
-  const digits = values.phone.replace(/\D/g, '')
-  if (!digits) errors.phone = 'Please enter your phone number.'
-  else if (digits.length < 6) errors.phone = 'That number looks too short — please check it.'
+  if (phoneError) errors.phone = phoneError
   if (!values.message.trim()) errors.message = 'Please tell us how we can help.'
   return errors
 }
@@ -46,6 +44,8 @@ function validate(values: Values): Errors {
  * focus, so a keyboard or screen-reader user lands on it rather than hunting.
  */
 export function ContactForm() {
+  const copy = useContactPage().form
+  const { email: inbox } = useContactDetails()
   const form = useRef<HTMLFormElement>(null)
   const uid = useId()
   // An "Enquire" on the Our Projects page arrives here with the building named,
@@ -59,11 +59,13 @@ export function ContactForm() {
   const [touched, setTouched] = useState<Partial<Record<Name, boolean>>>({})
   const [submitted, setSubmitted] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
+  const [failure, setFailure] = useState<string | null>(null)
+  const lead = useLead('contact')
 
   // Used once: a later visit to this page starts with an empty message.
   useEffect(() => clearEnquiryInterest(), [])
 
-  const errors = validate(values)
+  const errors = validate(values, phoneProblem(lead.lib, country, values.phone))
   const shown = (name: Name) => (submitted || touched[name] ? errors[name] : undefined)
   const filled = (name: Name) => values[name].trim() !== ''
   const valid = (name: Name) => filled(name) && !errors[name]
@@ -84,26 +86,39 @@ export function ContactForm() {
     }
 
     setStatus('sending')
-    const phone = `${country.dial} ${values.phone.trim()}`
+    setFailure(null)
     try {
-      const result = await sendEnquiry({
-        endpoint: PROPERTY.contact.endpoint,
-        to: CONTACT_PAGE.contact.email,
-        subject: 'Contact Us — website enquiry',
-        lines: [
-          `Name: ${values.firstName.trim()} ${values.lastName.trim()}`,
-          `Email: ${values.email.trim()}`,
-          `Phone: ${phone}`,
-          nationality && `Nationality: ${nationality.name}`,
-          '',
-          values.message.trim(),
-          '',
-          'Sent from the Contact Us page.',
-        ],
-        payload: { ...values, phone, nationality: nationality?.name ?? '', source: 'Contact Us page' },
-      })
+      const result = await lead.send(
+        {
+          firstName: values.firstName,
+          lastName: values.lastName,
+          email: values.email,
+          country,
+          phoneTyped: values.phone,
+          nationality: nationalityForCrm(nationality),
+          message: values.message,
+          // The live site's Contact Us form names no project either; an
+          // "Enquire" from Our Projects is already in the message's first line.
+          projectName: '',
+        },
+        {
+          to: inbox.address,
+          subject: 'Contact Us — website enquiry',
+          lines: (phone) => [
+            `Name: ${values.firstName.trim()} ${values.lastName.trim()}`,
+            `Email: ${values.email.trim()}`,
+            `Phone: ${phone}`,
+            nationality && `Nationality: ${nationality.name}`,
+            '',
+            values.message.trim(),
+            '',
+            'Sent from the Contact Us page.',
+          ],
+        },
+      )
       setStatus(result)
-    } catch {
+    } catch (error) {
+      setFailure(leadErrorText(error))
       setStatus('error')
     }
   }
@@ -278,10 +293,16 @@ export function ContactForm() {
         </Field>
       </div>
 
+      {lead.turnstile}
+
       {status === 'error' && (
         <p role="alert" className="fm-alert">
-          {copy.errorMessage}{' '}
-          <a href={`mailto:${CONTACT_PAGE.contact.email}`}>{CONTACT_PAGE.contact.email}</a>.
+          {failure ?? (
+            <>
+              {copy.errorMessage}{' '}
+              <a href={`mailto:${inbox.address}`}>{inbox.display}</a>.
+            </>
+          )}
         </p>
       )}
 

@@ -47,7 +47,8 @@
   body {
     @apply bg-bg font-body text-text antialiased;
     margin: 0;
-    overflow-x: hidden;
+    /* clip, not hidden: see index.html. */
+    overflow-x: clip;
   }
 
   /* Keep anchor targets clear of the fixed navbar. */
@@ -177,7 +178,7 @@
    *
    * Valid because the shell is centred: 50% is the shell's midpoint and 50vw is
    * the viewport's, so the difference is exactly the left margin. body sets
-   * overflow-x: hidden, which absorbs the scrollbar gutter that 100vw includes.
+   * overflow-x: clip, which absorbs the scrollbar gutter that 100vw includes.
    */
   .full-bleed {
     width: 100vw;

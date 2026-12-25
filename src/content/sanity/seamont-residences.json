@@ -1,0 +1,230 @@
+{
+  "_id": "a7039fe5-a74c-43da-b8ba-a8108c7a9ae7",
+  "_updatedAt": "2026-05-20T11:00:35Z",
+  "amenities": {
+    "eyebrow": "SEAMONT AMENITIES",
+    "items": [
+      {
+        "name": "Outdoor Infinity Pools"
+      },
+      {
+        "name": "Games Room"
+      },
+      {
+        "name": "Outdoor Seating with BBQ Area"
+      },
+      {
+        "name": "Padel Court"
+      },
+      {
+        "name": "Gymnasium and Outdoor Fitness Zone"
+      },
+      {
+        "name": "Steam and Sauna Rooms"
+      },
+      {
+        "name": "Indoor and Outdoor Yoga Spaces"
+      },
+      {
+        "name": "Concierge Service"
+      },
+      {
+        "name": "Indoor Kids Club and Outdoor Play Area"
+      },
+      {
+        "name": "À La Carte Services"
+      },
+      {
+        "name": "Private Cinema Room"
+      },
+      {
+        "name": "Marriott Bonvoy™ Gold Elite Membership"
+      },
+      {
+        "name": "Business Lounge / Boardroom"
+      },
+      {
+        "name": "Residents’ Lounge"
+      }
+    ],
+    "title": "Exciting Amenities Await You"
+  },
+  "city": "Abu Dhabi",
+  "excerpt": [
+    "Seamont Residences by SAAS Properties is a luxury waterfront development on Al Reem Island, Abu Dhabi, offering elegantly designed apartments, townhouses, and penthouses with panoramic sea and skyline views."
+  ],
+  "gallery": {
+    "eyebrow": "SEAMONT GALLERY",
+    "groups": [
+      {
+        "items": [
+          {
+            "alt": "Seamont",
+            "ref": "image-521cf445d9a1f1d7553ce53d66f471cdbc960489-3500x3500-jpg"
+          },
+          {
+            "alt": "Seamont Pool",
+            "ref": "image-eb8fbd168e14515487d781af42d4b165c6174ae5-3500x1878-jpg"
+          },
+          {
+            "alt": "Seamont",
+            "ref": "image-691e3ff66170031458b927dd57489103a249a24b-3063x3500-jpg"
+          },
+          {
+            "alt": "Seamont",
+            "ref": "image-1227a0c052ec7f11ddfc78b1b124a63950cad03f-3556x2000-jpg"
+          },
+          {
+            "alt": "Seamont",
+            "ref": "image-df1cb0c4e7e80207ef0e6d0dd46968df2f487f5b-3500x1969-jpg"
+          },
+          {
+            "alt": "Seamont",
+            "ref": "image-1d36f396d403392cfb132ac42b62fc9905adf957-3500x1969-jpg"
+          },
+          {
+            "alt": "Seamont",
+            "ref": "image-589d6d4475da342e5da1d5f9346776a56e88cf3a-2625x3500-jpg"
+          },
+          {
+            "alt": "Seamont",
+            "ref": "image-058c53902f4e7fa12b399852ee7cc380506d3e7d-3500x1970-jpg"
+          }
+        ],
+        "title": "Exterior"
+      },
+      {
+        "items": [
+          {
+            "alt": "Seamont Interior 1",
+            "ref": "image-3a8151f2c7a68ae13dca276a661193daf56d48b7-2400x1200-jpg"
+          },
+          {
+            "alt": "Seamont Interior 2",
+            "ref": "image-730af17d9287bbcbacd92bf0a440d151d7df4a3f-8192x6282-jpg"
+          },
+          {
+            "alt": "Seamont Interior 3",
+            "ref": "image-67597f00b2b5d76f3434344a67fc1921c1e936c8-4167x2779-jpg"
+          },
+          {
+            "alt": "Seamont Interior 4",
+            "ref": "image-e86bdd31ed5a06bcd336a397714aa39163372c6c-8192x5462-jpg"
+          },
+          {
+            "alt": "Seamont Interior 5",
+            "ref": "image-71662d89318c1c01ae99acdf23df85d8325f0e2f-8192x4096-jpg"
+          },
+          {
+            "alt": "Seamont Interior 6",
+            "ref": "image-0442632d9c377163c1aab9401a7a9b9640579f4a-4000x4000-jpg"
+          },
+          {
+            "alt": "Seamont Interior 7",
+            "ref": "image-735f20e07511064367b70e6f26746d97ddd922d2-2000x2000-jpg"
+          },
+          {
+            "alt": "Seamont Interior 8",
+            "ref": "image-c30a246d11a9e49a7e5d5910862280ce40ac23fd-4000x1816-jpg"
+          },
+          {
+            "alt": "Seamont Interior 9",
+            "ref": "image-6516072c3dacd28eb6d1d0141ed8b401f7f7e811-5556x2778-jpg"
+          },
+          {
+            "alt": "Seamont Interior 10",
+            "ref": "image-4e455953448efcab43e704f675551256eb47d263-5556x2524-jpg"
+          },
+          {
+            "alt": "Seamont Interior 11",
+            "ref": "image-84c783c0368e4fd461ee0918bca89a1d8db78419-3200x4000-jpg"
+          },
+          {
+            "alt": "Seamont Interior 12",
+            "ref": "image-dafe2be621f6306c1327eaa669d70c3bf4bd9dc2-8192x5462-jpg"
+          },
+          {
+            "alt": "Seamont Interior 13",
+            "ref": "image-b41c32b1d2db19d8a28092a8207d6be1afc16ec1-8192x5462-jpg"
+          }
+        ],
+        "title": "Interior"
+      }
+    ],
+    "title": "Seamont autograph collection residences"
+  },
+  "hero": {
+    "background": {
+      "alt": "Seamont Hero",
+      "ref": "image-aa44989b9f6397bc0abb0cb010edcc43ca5629ef-8192x4608-webp"
+    },
+    "enableVideo": true,
+    "logo": {
+      "alt": "Seamont logo",
+      "ref": "image-2a6571e6b9a2ae9ed7102929b2dd13191b4466ac-624x183-png"
+    },
+    "title": "Let reflection enlighten your life.",
+    "video": "file-486612e34e956ef8db7760c8e6f6dacd9c6f4d94-mp4",
+    "videoSourceType": "upload"
+  },
+  "interestForm": {
+    "background": {
+      "alt": "Interest form Seamont",
+      "ref": "image-e7ed92875b469bef9e2a9e65a12ac9ea18c36542-1600x800-webp"
+    }
+  },
+  "location": {
+    "body": "Set on the edge of Shams Abu Dhabi, Reem Island, Seamont Autograph Collection occupies a rare position where serenity meets connectivity. With the Arabian Gulf at your doorstep and Abu Dhabi’s most vibrant destinations just minutes away, every day begins in calm and ends in possibility.",
+    "eyebrow": "SEAMONT LOCATION",
+    "landmarks": [
+      {
+        "minutes": 5,
+        "name": "Downtown Al Reem Island"
+      },
+      {
+        "minutes": 7,
+        "name": "Maryah Island"
+      },
+      {
+        "minutes": 15,
+        "name": "Louvre Abu Dhabi"
+      },
+      {
+        "minutes": 22,
+        "name": "Saadiyat Beach Club"
+      },
+      {
+        "minutes": 25,
+        "name": "Zayed International Airport"
+      },
+      {
+        "minutes": 30,
+        "name": "Yas Island"
+      }
+    ],
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3630.2750451992574!2d54.40784417606299!3d24.51056337815928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e6759c7cb691d%3A0x91eaf406c5e0ee46!2sSeamont%20Autograph%20Collection%20Residences%20by%20Royal%20Development%20Holding%20and%20SAAS!5e0!3m2!1sen!2sae!4v1756288001618!5m2!1sen!2sae",
+    "title": "Prime Waterfront Plot in Reem Island"
+  },
+  "overview": {
+    "bedrooms": "1, 2, 3, 4",
+    "body": [
+      "Welcome to the Seamont Autograph Collection Residences, a haven of harmony, beauty and refined strength. At the rare meeting point between sea and sky, nestled along the calm shoreline of Shams Abu Dhabi, Reem Island, this refined development is an exceptional residential offering, a return to rhythm, presence and peace.",
+      "Branded by Marriott’s Autograph Collection, this address is a coastal retreat shaped by thoughtful design, trust, innovation and the calm of nature. It is brought to life through a visionary collaboration between Royal Development Holding and SAAS Properties, two entities known for excellence, setting a new standard for elevated living in the UAE.",
+      "As leading developers in the region’s luxury real estate market, SAAS Properties and Royal Development Holding brings a commitment to innovation and sustainability. Seamont is built on foundations of trust, design empathy and enduring value. Hotel-style living, reimagined for home, the development combines refined aesthetics with exceptional services and experiences, including Bonvoy™ Membership, which ensures global privileges for each resident."
+    ],
+    "documents": null,
+    "eyebrow": "SEAMONT OVERVIEW",
+    "finishDate": "Q4 2028",
+    "image": {
+      "alt": "Seamont Overview",
+      "ref": "image-56670983423385b15aa96a008d9d26eb16432084-3500x2686-jpg"
+    },
+    "propertyType": "Apartments, Penthouses, Townhouses",
+    "title": "Seamont Autograph Collection Residences",
+    "units": 497
+  },
+  "pathname": "/properties/abu-dhabi/seamont-residences",
+  "seoDescription": "Luxury waterfront living at Seamont, Reem Island, Abu Dhabi. Branded by Marriott, with 1–4BR units, sea views, Bonvoy™ perks & elegant hotel-style amenities.",
+  "seoTitle": "Seamont Autograph Residences, Reem Island, Abu Dhabi",
+  "title": "Seamont"
+}

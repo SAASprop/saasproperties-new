@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { scrollPageTo } from './smooth-scroll'
+import { coverThen } from './page-transition'
 
 /**
  * A router for two pages.
@@ -39,7 +40,8 @@ export function currentPath(): string {
 }
 
 /** Fired after a `navigate()`, since pushState raises no event of its own. */
-const NAVIGATED = 'app:navigated'
+/** Fired on every in-app navigation (popstate covers Back and Forward). */
+export const NAVIGATED = 'app:navigated'
 
 /**
  * Go to a path, optionally scrolling to an element once it is there.
@@ -49,19 +51,31 @@ const NAVIGATED = 'app:navigated'
  * on this site most of it arrives in a lazily-loaded chunk, so the element can
  * be a few frames behind the route change.
  */
-export function navigate(path: string, options: { hash?: string; replace?: boolean } = {}) {
-  const url = href(path) + (options.hash ? `#${options.hash}` : '')
-  const changing = currentPath() !== normalise(path)
+export function navigate(
+  path: string,
+  options: { hash?: string; replace?: boolean; keepScroll?: boolean } = {},
+) {
+  const changing = currentPath() !== normalise(path.split(/[?#]/)[0])
 
-  if (options.replace) window.history.replaceState({}, '', url)
-  else window.history.pushState({}, '', url)
+  const go = () => {
+    const url = href(path) + (options.hash ? `#${options.hash}` : '')
+    if (options.replace) window.history.replaceState({}, '', url)
+    else window.history.pushState({}, '', url)
 
-  window.dispatchEvent(new CustomEvent(NAVIGATED))
+    window.dispatchEvent(new CustomEvent(NAVIGATED))
 
-  if (options.hash) scrollToId(options.hash)
-  // Immediate, and through Lenis when it is running: a native jump would leave
-  // Lenis easing back towards the old page's position.
-  else if (changing) scrollPageTo(0, { immediate: true })
+    if (options.hash) scrollToId(options.hash)
+    // Immediate, and through Lenis when it is running: a native jump would leave
+    // Lenis easing back towards the old page's position.
+    // keepScroll: a filter that is also an address (the Media tabs) changes the
+    // URL without moving the reader.
+    else if (changing && !options.keepScroll) scrollPageTo(0, { immediate: true })
+  }
+
+  // A move to another page fades through black (lib/page-transition); a hash on
+  // this page, or a tab that keeps the reader in place, changes at once.
+  if (changing && !options.keepScroll) coverThen(go)
+  else go()
 }
 
 function normalise(path: string): string {
@@ -133,8 +147,8 @@ export function scrollToId(id: string, timeoutMs = 4000) {
     // Re-aimed when the destination has moved — a lazy section mounting above
     // it, an image decoding — or when the page has stopped short of it, which
     // is what happens when the first scroll is swallowed: arriving from
-    // another page, it is issued while that page's loader still holds the
-    // scroll. Re-issuing a scroll that is still travelling would restart its
+    // another page, it is issued while that page is still mounting under the
+    // fade. Re-issuing a scroll that is still travelling would restart its
     // ease mid-flight and make it stutter, so a moving page is left alone.
     const destination = Math.round(el.getBoundingClientRect().top + window.scrollY - margin)
     const moved = Math.abs(window.scrollY - lastY) > 1

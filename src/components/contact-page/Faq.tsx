@@ -1,12 +1,70 @@
 import { useId, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ArrowUpRight } from 'lucide-react'
-import { CONTACT_PAGE } from '../../lib/contact-page'
+import { useContactPage, useFaqItems } from '../../lib/contact-page'
 import { scrollToId } from '../../lib/router'
+import { splitMarkers } from '../../lib/stega'
 import { useSectionReveal } from '../../lib/useSectionReveal'
 import './styles.css'
 
-const { faq } = CONTACT_PAGE
+
+/** Email addresses in an answer, made links. Ends on a letter, so a sentence's full stop is not taken into the address. */
+function withEmails(text: string) {
+  return text.split(/([\w.+-]+@[\w-]+\.[\w.]*\w)/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <a key={i} href={`mailto:${part}`} className="cp-link">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  )
+}
+
+/**
+ * An answer as written in Sanity: a blank line starts a new paragraph, and
+ * lines starting "> " are a list. Other line breaks are kept, so numbered
+ * steps written one per line stay one per line.
+ */
+function Answer({ text: value }: { text: string }) {
+  // Visual editing's markers ride at the end of the text; trimming and
+  // splitting would cut them, so they are set aside and added back after.
+  const { text, markers } = splitMarkers(value)
+  return (
+    <>
+      {text
+        .trim()
+        .split(/\n\s*\n/)
+        .map((block, b) => {
+          const lines = block.split('\n').map((line) => line.trim()).filter(Boolean)
+          const bullets = lines.filter((line) => line.startsWith('>'))
+          const prose = lines.filter((line) => !line.startsWith('>'))
+          return (
+            <div key={b} className="cp-faq-block">
+              {prose.length > 0 && (
+                <p className="cp-faq-a">
+                  {prose.map((line, l) => (
+                    <span key={l}>
+                      {l > 0 && <br />}
+                      {withEmails(line)}
+                    </span>
+                  ))}
+                </p>
+              )}
+              {bullets.length > 0 && (
+                <ul className="cp-faq-list-a">
+                  {bullets.map((line) => (
+                    <li key={line}>{withEmails(line.replace(/^>\s*/, ''))}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )
+        })}
+      {markers && <span data-stega>{markers}</span>}
+    </>
+  )
+}
 
 /**
  * Frequently Asked Questions.
@@ -24,6 +82,8 @@ const { faq } = CONTACT_PAGE
  * 1fr, which animates to the content's real height with nothing measured.
  */
 export function Faq() {
+  const { faq } = useContactPage()
+  const items = useFaqItems()
   const root = useRef<HTMLElement>(null)
   const uid = useId()
   const [open, setOpen] = useState<Set<number>>(() => new Set([0]))
@@ -93,7 +153,7 @@ export function Faq() {
           </div>
 
           <div className="cp-faq-list">
-            {faq.items.map((item, i) => {
+            {items.map((item, i) => {
               const isOpen = open.has(i)
               const qId = `${uid}-q${i}`
               const aId = `${uid}-a${i}`
@@ -115,19 +175,16 @@ export function Faq() {
                   </h3>
                   <div id={aId} role="region" aria-labelledby={qId} className="cp-faq-panel" inert={!isOpen}>
                     <div className="cp-faq-panel-inner">
-                      <p className="cp-faq-a">
-                        {item.a}
-                        {item.link && (
-                          <>
-                            {' '}
-                            <a href={item.link.href} target="_blank" rel="noopener noreferrer" className="cp-link">
-                              {item.link.label}
-                              <ArrowUpRight size={12} strokeWidth={1.25} aria-hidden="true" className="ml-1 inline" />
-                              <span className="sr-only"> (opens in a new tab)</span>
-                            </a>
-                          </>
-                        )}
-                      </p>
+                      <Answer text={item.a} />
+                      {item.link && (
+                        <p className="cp-faq-a">
+                          <a href={item.link.href} target="_blank" rel="noopener noreferrer" className="cp-link">
+                            {item.link.label}
+                            <ArrowUpRight size={12} strokeWidth={1.25} aria-hidden="true" className="ml-1 inline" />
+                            <span className="sr-only"> (opens in a new tab)</span>
+                          </a>
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>

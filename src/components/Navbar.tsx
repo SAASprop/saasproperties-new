@@ -39,6 +39,8 @@ export interface NavItem {
    * project page. Always lit, and announced as the current page.
    */
   current?: boolean;
+  /** A page rather than a section of one: arrive at its top, not at `#id`. */
+  page?: boolean;
 }
 
 /**
@@ -335,7 +337,7 @@ export function Navbar({
       closePanelNow();
       // Contact Us arrives at the top of its page, like any page visit; a
       // section item lands on its section.
-      navigate(link.to, link.id === ENQUIRE.targetId ? {} : { hash: link.id });
+      navigate(link.to, link.id === ENQUIRE.targetId || link.page ? {} : { hash: link.id });
       return;
     }
     scrollTo(link.id);

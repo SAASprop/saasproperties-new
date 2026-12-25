@@ -1,22 +1,12 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { COMPANY, type PropertyItem } from '../lib/company'
+import { useCompany, usePortfolio, type PropertyItem } from '../lib/company'
 import { currentPath, href, navigate, scrollToId } from '../lib/router'
 import { ROUTES } from '../lib/routes'
 import { Link } from './Link'
 import { ProjectImage } from './ProjectImage'
+import { stripMarkers } from '../lib/stega'
 import './properties-panel.css'
-
-const { properties } = COMPANY
-
-/** Every project in menu order, numbered once so the index runs across both groups. */
-const ALL = properties.groups.flatMap((group) =>
-  group.items.map((item) => ({ item, place: group.place })),
-)
-const numberOf = new Map(ALL.map(({ item }, i) => [item, String(i + 1).padStart(2, '0')]))
-
-/** What the preview shows before anything is hovered: the one project with a page. */
-const FEATURED = ALL.find(({ item }) => item.href) ?? ALL[0]
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -47,7 +37,13 @@ export function PropertiesPanel({
   onNavigate?: () => void
   variant: 'pop' | 'sheet'
 }) {
-  const [active, setActive] = useState(FEATURED)
+  const { properties } = useCompany()
+  /** Every project in menu order, numbered once so the index runs across both groups. */
+  const all = usePortfolio()
+  // By id, so a live edit in the Pages tab (new objects, same projects) keeps
+  // the one being previewed. Before anything is hovered: the first with a page.
+  const [activeId, setActiveId] = useState<string | null>(null)
+  const active = all.find(({ item }) => item.id === activeId) ?? all.find(({ item }) => item.href) ?? all[0]
   const withPreview = variant === 'pop'
 
   const preview = (
@@ -55,13 +51,11 @@ export function PropertiesPanel({
       {/* Every image is stacked and cross-faded rather than swapped, so a
           change of hover never shows a blank frame while the next decodes. */}
       <span className="pp-preview-frame">
-        {ALL.map((entry) => (
+        {all.map((entry) => (
           <span
-            key={entry.item.name}
+            key={entry.item.id}
             className="pp-preview-layer"
-            // Compared by item, not by entry: the row hands setActive a fresh
-            // { item, place } each hover, so the entry objects never match.
-            data-active={entry.item === active.item ? 'true' : 'false'}
+            data-active={entry.item.id === active.item.id ? 'true' : 'false'}
           >
             <ProjectImage item={entry.item} />
           </span>
@@ -99,7 +93,7 @@ export function PropertiesPanel({
 
         <div className="pp-groups">
           {properties.groups.map((group) => (
-            <section key={group.place} className="pp-group" aria-label={group.place}>
+            <section key={group.id} className="pp-group" aria-label={stripMarkers(group.place)}>
               <h3 className="pp-place">
                 {group.place}
                 <span className="pp-count">{pad(group.items.length)}</span>
@@ -107,11 +101,11 @@ export function PropertiesPanel({
               <ul className="pp-list">
                 {group.items.map((item) => (
                   <Row
-                    key={item.name}
+                    key={item.id}
                     item={item}
-                    index={numberOf.get(item) ?? ''}
+                    index={all.find((entry) => entry.item.id === item.id)?.number ?? ''}
                     onNavigate={onNavigate}
-                    onPreview={withPreview ? () => setActive({ item, place: group.place }) : undefined}
+                    onPreview={withPreview ? () => setActiveId(item.id) : undefined}
                   />
                 ))}
               </ul>
@@ -122,7 +116,7 @@ export function PropertiesPanel({
 
       <div className="pp-foot">
         <span className="pp-summary">
-          {ALL.length} projects · {properties.groups.length} emirates
+          {all.length} projects · {properties.groups.length} emirates
         </span>
         {/* The Our Projects page. A real href, so it opens in a new tab or
             copies like any link; a plain click stays in the app. On that page

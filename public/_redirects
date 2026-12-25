@@ -1,26 +1,45 @@
-# Cloudflare Pages / Netlify.
+# Cloudflare Pages / Netlify. GitHub Pages ignores this file; there the app
+# does the same mapping on load (legacyPathFor in src/lib/routes.ts, run from
+# App), from the 404.html the build writes.
 #
-# Two jobs:
-#
-# 1. The site moved. `/` used to be the Reem Eleven page and is now the company
-#    home page, so an indexed link to the old page needs sending on. Only the
-#    anchored ones can be told apart — a bare `/` is a legitimate request for the
-#    new home page — so the redirects below cover the section anchors that were
-#    published, and lib/router does the same for hashes, which never reach the
-#    server.
-#
-# 2. Client-side routing. This is a single-page app: a request for
-#    /properties/abu-dhabi/reem-eleven/ has no file behind it, so the host has to
-#    serve index.html and let the router resolve the path. That is the last rule.
-#
-# GitHub Pages ignores this file — it has no redirect support — and is covered
-# instead by the 404.html that vite.config.ts emits as a copy of index.html.
+# First match wins, so the specific rules come before the catch-alls.
 
+# --- Sanity Studio ---------------------------------------------------------
+# Its own single-page app (studio/index.html), which routes in
+# the browser, so every path under /studio is that page.
+/studio/*                                  /studio/index.html                200
+
+# --- The live site's addresses ---------------------------------------------
+# Every URL on the site this replaces carried an /en prefix. Indexed links,
+# bookmarks and backlinks to them land on the same page here.
+
+# An older property address the live site already redirected (its vercel.json).
+/en/properties/city/:city/property/:slug   /properties/:city/:slug/          301
+
+# The per-emirate listings are the Projects grid, opened on that emirate.
+/en/properties/abu-dhabi                   /properties/?emirate=abu-dhabi    301
+/en/properties/abu-dhabi/                  /properties/?emirate=abu-dhabi    301
+/en/properties/dubai                       /properties/?emirate=dubai        301
+/en/properties/dubai/                      /properties/?emirate=dubai        301
+
+/en/about                                  /about-us/                        301
+/en/about/                                 /about-us/                        301
+
+# Everything else: the same address without /en.
+/en                                        /                                 301
+/en/                                       /                                 301
+/en/*                                      /:splat                           301
+
+# --- This site's own earlier addresses -------------------------------------
+# `/` used to be the Reem Eleven page. Only its anchored links can be told
+# apart from a request for the new home page; lib/router handles the hashes,
+# which never reach the server.
 /overview      /properties/abu-dhabi/reem-eleven/#overview    301
 /features      /properties/abu-dhabi/reem-eleven/#features    301
 /gallery       /properties/abu-dhabi/reem-eleven/#gallery     301
 /floor-plan    /properties/abu-dhabi/reem-eleven/#floor-plan  301
 /location      /properties/abu-dhabi/reem-eleven/#location    301
 
-# SPA fallback. Must be last: it matches everything.
-/*  /index.html  200
+# No catch-all to index.html: the build writes a real page for every route
+# (vite.config.ts), and the host serves 404.html, with a 404 status, for
+# anything else — which is what a crawler should see for a dead link.

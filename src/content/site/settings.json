@@ -1,0 +1,137 @@
+{
+  "siteName": "SAAS Properties",
+  "twitterHandle": "SaasProperties",
+  "salesGalleryAbuDhabi": "https://maps.app.goo.gl/HyEirSXFWmKepZETA",
+  "salesGalleryDubai": "https://maps.app.goo.gl/hqQofdh3DcJkiyMQ8",
+  "communityWebsite": "https://www.fedary.ae/en",
+  "logoDownload": "https://media.saasproperties.com/files/w2rp7oel/production/6f7462ec84f79d9dfb1a733c185e5bf3b9a95501.zip?dl=SAAS-Logos.zip",
+  "handedOver": [
+    "one-reem-island",
+    "reem-five",
+    "reem-nine",
+    "saas-tower"
+  ],
+  "siteContact": null,
+  "footer": {
+    "columns": [
+      [
+        {
+          "title": "Sales Enquiry",
+          "links": [
+            {
+              "name": "Call 800 27",
+              "url": "tel:+97180027",
+              "newTab": true
+            },
+            {
+              "name": "Visit SAAS Sales Gallery Abu dhabi",
+              "url": "https://maps.app.goo.gl/HyEirSXFWmKepZETA",
+              "newTab": true
+            },
+            {
+              "name": "Visit SAAS Sales Gallery Dubai",
+              "url": "https://maps.app.goo.gl/hqQofdh3DcJkiyMQ8",
+              "newTab": true
+            }
+          ]
+        },
+        {
+          "title": "FOR COMMUNITY MANAGEMENT (Fedary)",
+          "links": [
+            {
+              "name": "Call 800 27",
+              "url": "tel:+97180027",
+              "newTab": true
+            },
+            {
+              "name": "Visit Community Management Website",
+              "url": "https://www.fedary.ae/en",
+              "newTab": true
+            }
+          ]
+        },
+        {
+          "title": "Broker Registration",
+          "links": [
+            {
+              "name": "Dubai Branch - dxb.agents@saasproperties.com",
+              "url": "mailto:dxb.agents@saasproperties.com",
+              "newTab": true
+            },
+            {
+              "name": "Abu Dhabi Branch - agents@saasproperties.com",
+              "url": "mailto:agents@saasproperties.com",
+              "newTab": true
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "title": null,
+          "links": [
+            {
+              "name": "About Us",
+              "url": "/en/about-us",
+              "newTab": false
+            },
+            {
+              "name": "Contact Us",
+              "url": "/en/contact-us",
+              "newTab": false
+            },
+            {
+              "name": "Properties",
+              "url": "/en/properties",
+              "newTab": false
+            },
+            {
+              "name": "Leasing",
+              "url": "https://www.fedary.com/en",
+              "newTab": true
+            },
+            {
+              "name": "Media",
+              "url": "/en/media",
+              "newTab": false
+            },
+            {
+              "name": "Download SAAS Logo",
+              "url": "https://media.saasproperties.com/files/w2rp7oel/production/6f7462ec84f79d9dfb1a733c185e5bf3b9a95501.zip?dl=SAAS-Logos.zip",
+              "newTab": true
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "title": "Handed Over Projects",
+          "links": [
+            {
+              "name": "One Reem",
+              "url": "/en/properties/abu-dhabi/one-reem-island",
+              "newTab": false
+            },
+            {
+              "name": "Reem Five",
+              "url": "/en/properties/abu-dhabi/reem-five",
+              "newTab": false
+            },
+            {
+              "name": "Reem Nine",
+              "url": "/en/properties/abu-dhabi/reem-nine",
+              "newTab": false
+            },
+            {
+              "name": "SAAS Tower",
+              "url": "/en/properties/dubai/saas-tower",
+              "newTab": false
+            }
+          ]
+        }
+      ]
+    ],
+    "privacyPolicy": "/en/privacy-policy",
+    "termsAndConditions": "/en/terms-and-conditions"
+  }
+}

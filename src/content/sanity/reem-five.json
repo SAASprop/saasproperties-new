@@ -1,0 +1,152 @@
+{
+  "_id": "82dda238-f858-4745-9a97-37735e37abcb",
+  "_updatedAt": "2025-11-17T08:30:07Z",
+  "amenities": {
+    "eyebrow": "REEM FIVE AMENITIES",
+    "items": [
+      {
+        "name": "24/7 Concierge"
+      },
+      {
+        "name": "Common Leisure Spaces"
+      },
+      {
+        "name": "Rooftop pool with relaxation area"
+      },
+      {
+        "name": "Parking With Personal Storage Spaces"
+      },
+      {
+        "name": "Gym With a Panoramic View"
+      },
+      {
+        "name": "EV Charging"
+      }
+    ],
+    "title": "Just some of the highlights which await residents..."
+  },
+  "city": "Abu Dhabi",
+  "excerpt": [
+    "Modern design meets mangrove vistas. Positioned to enjoy views of the Arabian waves, Reem Five delivers a sleek exterior and access to luxury urban living, blending the best of two worlds."
+  ],
+  "gallery": {
+    "eyebrow": "REEM FIVE GALLERY",
+    "groups": [
+      {
+        "items": [
+          {
+            "alt": "Reem Five Exterior 1",
+            "ref": "image-11afa75a21628021dc1ada888740ba8a57afeeb0-4480x6720-jpg"
+          },
+          {
+            "alt": "Reem Five Exterior 2",
+            "ref": "image-4daedb0f7068e4bd8f3253d631526825f36c87dd-1200x800-jpg"
+          },
+          {
+            "alt": "Reem Five Exterior 3",
+            "ref": "image-3ed92ccdc6563968e7981cff9278abf0de600c48-4480x6720-jpg"
+          }
+        ],
+        "title": "Exterior"
+      },
+      {
+        "items": [
+          {
+            "alt": "Reem Five Interior 1",
+            "ref": "image-45adbeb8dc364486ec1de43c2081dcbe4d469dae-800x1200-jpg"
+          },
+          {
+            "alt": "Reem Five Interior 2",
+            "ref": "image-230d3f634708db92bcd6194fb62df66e346d5d6c-6720x4480-jpg"
+          }
+        ],
+        "title": "Interior"
+      }
+    ],
+    "title": "Timeless interiors and beautiful vistas"
+  },
+  "hero": {
+    "background": {
+      "alt": "Reem Five Hero",
+      "ref": "image-ecbd262f6fc9dbeac68e115f6bab27681d1b7cc5-7546x5457-jpg"
+    },
+    "enableVideo": true,
+    "logo": {
+      "alt": "Reem Five Logo",
+      "ref": "image-c2707c4742d5c9df4910dca4ebd5a9a5104f5e62-624x115-png"
+    },
+    "title": "Modern design meets mangrove vistas",
+    "video": "file-f2c1269156916649f5b47d13e7e7444569d1f409-mp4",
+    "videoSourceType": "upload"
+  },
+  "interestForm": {
+    "background": {
+      "alt": "Reem Five form",
+      "ref": "image-e7ed92875b469bef9e2a9e65a12ac9ea18c36542-1600x800-webp"
+    }
+  },
+  "location": {
+    "body": "Reem Five offers beachfront living, where the glittering urban city skyline is complemented by the surrounding natural beauty of the mangroves and Arabian waves.",
+    "eyebrow": "REEM FIVE LOCATION",
+    "landmarks": [
+      {
+        "minutes": 5,
+        "name": "Health & Wellness Centers"
+      },
+      {
+        "minutes": 20,
+        "name": "Zayed International Airport"
+      },
+      {
+        "minutes": 5,
+        "name": "Educational Institutes"
+      },
+      {
+        "minutes": 7,
+        "name": "Entertainment Zones"
+      },
+      {
+        "minutes": 4,
+        "name": "Shopping Destinations"
+      },
+      {
+        "minutes": 6,
+        "name": "Leisure Activities"
+      }
+    ],
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3630.384315225421!2d54.404961!3d24.5067807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e671fc44be6d3%3A0x1953e0d2d2300188!2sReem%20Five%20by%20SAAS!5e0!3m2!1sen!2sae!4v1756213131200!5m2!1sen!2sae",
+    "title": "Located on beautiful Al Reem Island in Abu Dhabi."
+  },
+  "overview": {
+    "bedrooms": "Studio, 1, 2, 3",
+    "body": [
+      "The sleek exterior of Reem Five solidifies its presence in an incredible location on Abu Dhabi's Reem Island, where the glittering urban city skyline is complemented by the surrounding natural beauty of the mangroves and Arabian waves.",
+      "Beachfront living provides a sense of calm and gentility which carries through to the interiors of the property, where nature's presence in the fixtures and finishes is abundant.",
+      "With just 59 exclusive residences from studio through to three-bedroom, the homes within Reem Five are spread generously across eight storeys.",
+      "From the infinity room and gym with panoramic views, to the expertly considered living spaces where natural light floods through floor-to-ceiling windows into flowing living spaces, the attention to detail can be felt throughout. Those looking for the perfect balance of urban living with nature’s tranquility will discover an exceptional living experience at Reem Five"
+    ],
+    "documents": [
+      {
+        "ref": "file-fade4410e07d31aed4bb35002d13cae31e8a7118-pdf",
+        "title": "Download brochure"
+      },
+      {
+        "ref": "file-7bd1b67b769134cbaae78c4072ac11069580ee8b-pdf",
+        "title": "Download factsheet"
+      }
+    ],
+    "eyebrow": "REEM FIVE OVERVIEW",
+    "finishDate": null,
+    "image": {
+      "alt": "Reem Five Overview",
+      "ref": "image-d1ff3ce9858f27b341572bdd2931852be0f73772-1280x853-jpg"
+    },
+    "propertyType": "Apartments",
+    "title": "Reem Five",
+    "units": 59
+  },
+  "pathname": "/properties/abu-dhabi/reem-five",
+  "seoDescription": "Experience luxury apartments in Al Reem Island, UAE, and explore SAAS Properties’ exclusive listings for apartments in prime Abu Dhabi locations.",
+  "seoTitle": "Reem Five - Luxury Apartments for Sale in Abu Dhabi",
+  "title": "Reem Five"
+}

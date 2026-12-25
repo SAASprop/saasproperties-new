@@ -234,7 +234,7 @@ export const COUNTRIES: readonly Country[] = [
   { iso: "sj", name: "Svalbard and Jan Mayen", dial: "+4779" },
   { iso: "se", name: "Sweden", dial: "+46" },
   { iso: "ch", name: "Switzerland", dial: "+41", terms: "swiss" },
-  { iso: "sy", name: "Syria", dial: "+963", terms: "syrian" },
+  { iso: "sy", name: "Syrian Arab Republic", dial: "+963", terms: "syria syrian" },
   { iso: "tw", name: "Taiwan", dial: "+886" },
   { iso: "tj", name: "Tajikistan", dial: "+992" },
   { iso: "tz", name: "Tanzania", dial: "+255" },

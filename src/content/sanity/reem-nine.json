@@ -1,0 +1,164 @@
+{
+  "_id": "3a081121-92d1-4799-b67e-614a22a68156",
+  "_updatedAt": "2026-04-27T09:09:42Z",
+  "amenities": {
+    "eyebrow": "REEM NINE AMENITIES",
+    "items": [
+      {
+        "name": "Private Cinema"
+      },
+      {
+        "name": "Childrens’ Play Area"
+      },
+      {
+        "name": "Pool and Jacuzzi"
+      },
+      {
+        "name": "24/7 Concierge"
+      },
+      {
+        "name": "Gym With a Panoramic View"
+      },
+      {
+        "name": "Concierge"
+      },
+      {
+        "name": "Sauna"
+      },
+      {
+        "name": "World-class Health Club"
+      },
+      {
+        "name": "EV Charging"
+      }
+    ],
+    "title": "Just some of the highlights which await residents..."
+  },
+  "city": "Abu Dhabi",
+  "excerpt": [
+    "With an unexpected array of facilities and amenities and views of Reem Island's park, canal and mangroves, residents may find themselves wanting for nothing at Reem Nine."
+  ],
+  "gallery": {
+    "eyebrow": "REEM NINE GALLERY",
+    "groups": [
+      {
+        "items": [
+          {
+            "alt": "Reem Nine Exterior 1",
+            "ref": "image-5f172dcb7dc89d1cd680a7da2093ab0e0108ed6f-4480x6720-jpg"
+          }
+        ],
+        "title": "Exterior"
+      },
+      {
+        "items": [
+          {
+            "alt": "Reem Nine Interior 1",
+            "ref": "image-046a512c8fa46c1b843d119f2f21aaaa1339c1d6-4480x6720-jpg"
+          },
+          {
+            "alt": "Reem Nine Interior 2",
+            "ref": "image-5c61890c0667b00d027a54dc537004d550c4ed91-6720x4480-jpg"
+          },
+          {
+            "alt": "Reem Nine Interior 3",
+            "ref": "image-a017233b1aa58472997c500eeae25fc716ed448f-4111x6167-jpg"
+          },
+          {
+            "alt": "Reem Nine Interior 4",
+            "ref": "image-3649407070654a61e98a6f0ac3dfe682722e452e-952x1428-jpg"
+          },
+          {
+            "alt": "Reem Nine Interior 5",
+            "ref": "image-32bb834df4c1d6022df4baea9cf9617f112e4739-6720x4480-jpg"
+          }
+        ],
+        "title": "Interior"
+      }
+    ],
+    "title": "Bountiful amenities and skyline views."
+  },
+  "hero": {
+    "background": {
+      "alt": "Reem Nine Hero",
+      "ref": "image-9f705d88a01a7add7809b5aa13d2ecf1fdefc9e8-8192x4604-jpg"
+    },
+    "enableVideo": true,
+    "logo": {
+      "alt": "Reem Nine Logo",
+      "ref": "image-563a757040faae8fa6dd23fadc1732d86bb9fb67-624x116-png"
+    },
+    "title": "Comfort and Convenience",
+    "video": "file-0fadb07ba6e7a2c156d68a2f5921ff0b9eb56e17-mp4",
+    "videoSourceType": "upload"
+  },
+  "interestForm": {
+    "background": {
+      "alt": "Reem Nine Form",
+      "ref": "image-e7ed92875b469bef9e2a9e65a12ac9ea18c36542-1600x800-webp"
+    }
+  },
+  "location": {
+    "body": "Reem Nine overlooks Reem Island's central park and canal and provides views of Abu Dhabi's renowned mangroves whilst enjoying a well-connected location for all that urban living has to offer.",
+    "eyebrow": "REEM NINE LOCATION",
+    "landmarks": [
+      {
+        "minutes": 5,
+        "name": "Health & Wellness Centers"
+      },
+      {
+        "minutes": 7,
+        "name": "Entertainment Zones"
+      },
+      {
+        "minutes": 4,
+        "name": "Shopping Destinations"
+      },
+      {
+        "minutes": 5,
+        "name": "Educational Institutes"
+      },
+      {
+        "minutes": 20,
+        "name": "Zayed International Airport"
+      },
+      {
+        "minutes": 6,
+        "name": "Leisure Activities"
+      }
+    ],
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3630.6882013042655!2d54.408057276062735!3d24.496257978168813!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e67722511e459%3A0xd4cdc31fbabd6fa5!2sReem%20Nine%20by%20SAAS!5e0!3m2!1sen!2sae!4v1756214226982!5m2!1sen!2sae",
+    "title": "Located on beautiful Al Reem Island in Abu Dhabi."
+  },
+  "overview": {
+    "bedrooms": "1, 2, 3",
+    "body": [
+      "From a walking distance to Reem Island's central park and canal, Reem Nine offers an incredible array of unexpected amenities for all residents, from state-of-the-art gym equipment to an on-site cinema, there has been no detail overlooked in creating a community which provides a haven from the buzz of the city.",
+      "With one to three-bedroom homes, each apartment has been designed to convey the sense of space and light, whilst the development offers views of the mangroves and waterfront for tranquillity and comfort.",
+      "Coupling the idyllic location with the extensive onsite facilities – residents may find they have no need to ever leave!"
+    ],
+    "documents": [
+      {
+        "ref": "file-d29e48b33d4015682d0a1df91098f2db71e822a0-pdf",
+        "title": "Download brochure"
+      },
+      {
+        "ref": "file-71ba21a00acb76b32c8326083b2d795a043335c0-pdf",
+        "title": "Download factsheet"
+      }
+    ],
+    "eyebrow": "REEM NINE OVERVIEW",
+    "finishDate": null,
+    "image": {
+      "alt": "Reem Nine Overview",
+      "ref": "image-85dcfb141e01a01f7b9b4843ac8d5071fd1f96be-1920x1920-jpg"
+    },
+    "propertyType": "Apartments",
+    "title": "Reem Nine",
+    "units": 206
+  },
+  "pathname": "/properties/abu-dhabi/reem-nine",
+  "seoDescription": "Discover Reem Nine by SAAS Properties, Spearheading Al Reem’s Real Estate Evolution. Explore New Commercial Developments and Exceptional Properties for Sale",
+  "seoTitle": "Reem Nine - Luxury Apartments for Sale in Abu Dhabi",
+  "title": "Reem Nine"
+}

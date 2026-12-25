@@ -395,7 +395,8 @@
 
 .fm[data-skin='panel'] {
   --fm-gap: 0.75rem;
-  --fm-pad: 1.45rem 1rem 0.5rem;
+  /* Room above the value for the raised label, so the two never touch. */
+  --fm-pad: 1.85rem 1rem 0.6rem;
   --fm-box: hsl(var(--text) / 0.035);
   --fm-box-line: hsl(var(--text) / 0.1);
 }
@@ -484,7 +485,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   pointer-events: none;
-  transform: translateY(0.62rem) scale(1.18);
+  transform: translateY(0.78rem) scale(1.18);
   transform-origin: left center;
   transition:
     transform 450ms var(--fm-ease),
@@ -730,9 +731,10 @@
   width: 2.5rem;
   height: 2.5rem;
   overflow: hidden;
-  border-radius: 999px;
-  background-color: hsl(var(--bg));
-  color: hsl(var(--champagne));
+  /* The arrow alone, in the button's own text colour: black on the white
+     bar and on the champagne hover. */
+  background: none;
+  color: currentColor;
 }
 
 /* Both arrows sit in the same cell, dead centre; the second waits off the
@@ -752,8 +754,8 @@
   display: block;
   width: 14px;
   height: 14px;
-  border: 1.5px solid hsl(var(--champagne) / 0.3);
-  border-top-color: hsl(var(--champagne));
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
   border-radius: 999px;
   animation: fm-spin 800ms linear infinite;
 }
@@ -926,3 +928,4 @@
 .fm[data-skin='panel'] .fm-textarea {
   min-height: 8.5rem;
 }
+.fm-turnstile { display: flex; justify-content: center; }

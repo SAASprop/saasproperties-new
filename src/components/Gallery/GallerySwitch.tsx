@@ -24,7 +24,8 @@ export function GallerySwitch({
   onSelect,
   className = '',
 }: {
-  sets: GallerySet[]
+  /** Only the id and label are read, so any list of choices fits. */
+  sets: Pick<GallerySet, 'id' | 'label'>[]
   activeId: string
   onSelect: (id: string) => void
   className?: string

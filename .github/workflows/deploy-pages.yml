@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Sent by a Sanity webhook when content is published, so an edit in the
+  # Studio reaches this site without a commit. The build fetches the content
+  # itself (npm run build runs scripts/fetch-sanity.mjs first). Setup is in the
+  # README, under "Content from Sanity".
+  repository_dispatch:
+    types: [sanity-publish]
 
 permissions:
   contents: read
@@ -44,9 +50,17 @@ jobs:
       # saasprop.github.io/ once the repository is renamed saasprop.github.io —
       # it was hardcoded to /saasproperties-new/ before, which would have
       # shipped a blank page the moment the site moved.
+      # The lead endpoint and Turnstile key come from repository variables
+      # (Settings → Secrets and variables → Actions → Variables). Unset, the
+      # forms open an email draft instead. See "Form submissions" in the README.
       - run: npm run build
         env:
           VITE_BASE: ${{ steps.pages.outputs.base_path }}/
+          VITE_LEAD_ENDPOINT: ${{ vars.LEAD_ENDPOINT }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          # The production address. Unset, the build is a preview: noindex,
+          # no sitemap, no analytics. See "Going live" in the README.
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

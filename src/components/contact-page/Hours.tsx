@@ -13,9 +13,15 @@ export function Hours({ hours }: { hours: readonly OpeningHours[] }) {
           <span className="cp-hours-days">{row.days}</span>
           <span className="cp-hours-time">
             {row.opens}
-            <span aria-hidden="true"> – </span>
-            <span className="sr-only"> to </span>
-            {row.closes}
+            {/* Hours written in Sanity as one span of text ("By appointment")
+                have no closing time to set after a dash. */}
+            {row.closes && (
+              <>
+                <span aria-hidden="true"> – </span>
+                <span className="sr-only"> to </span>
+                {row.closes}
+              </>
+            )}
           </span>
         </li>
       ))}

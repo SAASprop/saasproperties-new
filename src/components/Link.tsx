@@ -2,11 +2,13 @@ import { useCallback, type MouseEvent, type ReactNode } from 'react'
 import { href, navigate } from '../lib/router'
 
 /**
- * An internal link.
+ * A link: internal, or to another website.
  *
  * A real anchor, so it keeps the middle-click, the context menu, "open in new
  * tab" and the status-bar preview that a click handler on a div throws away.
- * The handler only takes over the plain left click.
+ * For an internal path the handler only takes over the plain left click. A full
+ * URL (a property with its own website) opens in a new tab, so the visitor
+ * keeps this site open behind it.
  */
 export function Link({
   to,
@@ -36,6 +38,21 @@ export function Link({
     },
     [to, hash, onNavigate],
   )
+
+  if (/^https?:\/\//.test(to)) {
+    return (
+      <a
+        href={to}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+        onClick={() => onNavigate?.()}
+        {...rest}
+      >
+        {children}
+      </a>
+    )
+  }
 
   return (
     <a href={href(to) + (hash ? `#${hash}` : '')} className={className} onClick={onClick} {...rest}>

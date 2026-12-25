@@ -2,11 +2,13 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { PROPERTY, type Media } from "../../lib/property";
+import type { Media } from "../../lib/property";
 import { PropertyMedia } from "../PropertyMedia";
 import { Link } from "../Link";
 import { useRevealed } from "../../lib/reveal";
 import { useMotionDisabled } from "../../lib/motion";
+import { splitMarkers } from "../../lib/stega";
+import { Marked } from "../Marked";
 import "./hero-v3.css";
 
 // Both plugins ship free in gsap 3.13+, so no Club install step is involved.
@@ -14,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 /**
  * Everything the hero needs to render. Every page supplies this shape: the
- * property page from PROPERTY, the home page from COMPANY, the inner pages from
+ * property page from its property, the home page from lib/company, the inner pages from
  * their own content.
  */
 export interface HeroContent {
@@ -51,27 +53,21 @@ export interface HeroContent {
   media: Media;
 }
 
-/** The property's own content, and the default. */
-const PROPERTY_HERO: HeroContent = {
-  eyebrow: PROPERTY.eyebrow,
-  place: PROPERTY.place,
-  displayLines: PROPERTY.displayLines,
-  name: PROPERTY.name,
-  summary: PROPERTY.summary,
-  scrollHint: PROPERTY.scrollHint,
-  media: PROPERTY.primaryMedia,
-};
-
-export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroContent } = {}) {
+export function ScrollStoryV3({ content }: { content: HeroContent }) {
   const root = useRef<HTMLElement>(null);
   const revealed = useRevealed();
   const reducedMotion = useMotionDisabled();
+  // The name's lines, with any visual-editing markers held apart from the
+  // letters the intro splits (see lib/live). There are none outside the
+  // Studio's Pages tab.
+  const titleLines = content.displayLines.map(splitMarkers);
+  const titleMarkers = titleLines.some((line) => line.markers);
 
   useLayoutEffect(() => {
     // Reduced motion gets the settled frame; the stylesheet pins the final state
     // so there is nothing to animate and no ScrollTrigger to install.
     if (reducedMotion) return;
-    // Held until the loader clears, or the whole intro plays behind it.
+    // Held until the page starts fading in, or the intro plays behind the sheet.
     if (!revealed) return;
 
     const ctx = gsap.context(() => {
@@ -79,6 +75,8 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
         type: "chars",
         charsClass: "v3-char",
         mask: "chars",
+        // Visual editing's markers (see lib/live): kept whole, not split.
+        ignore: "[data-stega]",
       });
 
       // The home page renders no standfirst (see `standfirst` in HeroContent),
@@ -87,7 +85,7 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
       // "GSAP target not found" on every load.
       const standfirstEl = root.current?.querySelector('[data-hero="standfirst"]');
       const standfirstWords = standfirstEl
-        ? new SplitText(standfirstEl, { type: "words", wordsClass: "v3-word" })
+        ? new SplitText(standfirstEl, { type: "words", wordsClass: "v3-word", ignore: "[data-stega]" })
         : null;
 
       gsap.set(titleSplit.chars, { yPercent: 100 });
@@ -241,10 +239,20 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
               <h1> at all — an SEO and accessibility fault, and the reason the
               display name did not render. The home page needs it outright: its
               whole job is to say SAAS Properties. */}
-          <h1 data-hero="title" className="hero-v3__title">
-            {content.displayLines.map((line, index) => (
-              <span key={line} className="hero-v3__title-line">
-                {line}
+          <h1
+            // Keyed by the name: the intro splits it into letters, so a new
+            // name (typed in the Studio's live preview) gets a fresh element
+            // rather than React patching one GSAP has rebuilt.
+            key={titleLines.map((line) => line.text + line.markers).join("|")}
+            data-hero="title"
+            className="hero-v3__title"
+            // In the Studio's Pages tab, outline the whole name for editing.
+            data-sanity-edit-target={titleMarkers ? "" : undefined}
+          >
+            {titleLines.map((line, index) => (
+              <span key={line.text} className="hero-v3__title-line">
+                {line.text}
+                {line.markers && <span data-stega>{line.markers}</span>}
                 {/* Invisible — the lines are blocks — but it keeps the
                     accessible name and the indexed text reading as words rather
                     than as "SAASProperties". */}
@@ -256,8 +264,8 @@ export function ScrollStoryV3({ content = PROPERTY_HERO }: { content?: HeroConte
           <div data-hero="content" className="hero-v3__right">
             <div>
               {content.standfirst !== false && (
-                <p data-hero="standfirst" className="hero-v3__standfirst">
-                  {content.name}
+                <p key={content.name} data-hero="standfirst" className="hero-v3__standfirst">
+                  <Marked value={content.name} />
                 </p>
               )}
               <p data-hero="body" className="hero-v3__body">

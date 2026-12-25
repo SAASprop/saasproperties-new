@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BRAND } from '../lib/content'
+import { BRAND, usePhoneLine } from '../lib/content'
 import { useRevealed } from '../lib/reveal'
 import { SocialGlyph } from './Contact/SocialGlyph'
 import './whatsapp-button.css'
@@ -31,6 +31,7 @@ const GREETING = 'Hello SAAS Properties, I would like to know more about your pr
  * talk is welcome rather than in the way.
  */
 export function WhatsAppButton() {
+  const phone = usePhoneLine()
   const revealed = useRevealed()
   const [past, setPast] = useState(false)
 
@@ -52,7 +53,7 @@ export function WhatsAppButton() {
       window.removeEventListener('resize', onScroll)
     }
   }, [])
-  const href = `https://wa.me/${BRAND.phone.e164}?text=${encodeURIComponent(GREETING)}`
+  const href = `https://wa.me/${phone.whatsapp}?text=${encodeURIComponent(GREETING)}`
 
   return (
     <a

@@ -1,0 +1,215 @@
+{
+  "_id": "766f9c56-1b83-447f-9ee6-4c4400570a0d",
+  "_updatedAt": "2026-05-20T11:27:27Z",
+  "amenities": {
+    "eyebrow": "REEM ELEVEN AMENITIES",
+    "items": [
+      {
+        "name": "Private Cinema"
+      },
+      {
+        "name": "Gym With a Panoramic View"
+      },
+      {
+        "name": "Infinity Pool"
+      },
+      {
+        "name": "24/7 Concierge"
+      },
+      {
+        "name": "Parking With Personal Storage Spaces"
+      },
+      {
+        "name": "Common Leisure Spaces"
+      },
+      {
+        "name": "Smart Systems"
+      },
+      {
+        "name": "EV Charging"
+      },
+      {
+        "name": "Sauna and Steam Room"
+      },
+      {
+        "name": "BBQ Area"
+      },
+      {
+        "name": "24/7 CCTV and Building Security"
+      },
+      {
+        "name": "Childrens’ Play Area"
+      }
+    ],
+    "title": "Just some of the highlights which await residents..."
+  },
+  "city": "Abu Dhabi",
+  "excerpt": [
+    "Reem Eleven is a stunning luxury residential tower featuring furnished studios-1 bedroom apartments, and 2-3 bedroom apartments at the heart of Reem Island. This exceptional tower offers an unmatched living experience, with resort-style amenities and lavish living spaces."
+  ],
+  "gallery": {
+    "eyebrow": "REEM ELEVEN GALLERY",
+    "groups": [
+      {
+        "items": [
+          {
+            "alt": "Reem Eleven Exterior 1",
+            "ref": "image-1f80f9fec057cde401f56fa70f3f18dce54b6209-1366x768-png"
+          },
+          {
+            "alt": "Reem Eleven Exterior 2",
+            "ref": "image-e594db6d643ee670442f8e357b0562472f185a52-1920x1200-jpg"
+          },
+          {
+            "alt": "Reem Eleven Exterior 3",
+            "ref": "image-c5f16774511accd971356a37df14b488a567e0aa-1920x1080-jpg"
+          },
+          {
+            "alt": "Reem Eleven Exterior 4",
+            "ref": "image-1662ad5c13a28db92ae7f6dadef65cf6254fbee5-1920x1080-jpg"
+          },
+          {
+            "alt": "Reem Eleven Exterior 5",
+            "ref": "image-7fcb22e01400ed8eb2e35afb3496d6fc1d78f3be-1920x1200-jpg"
+          },
+          {
+            "alt": "Reem Eleven Exterior 6",
+            "ref": "image-a6740784db5f6be34a2feb9a72399556aa05c2d3-1920x1200-jpg"
+          },
+          {
+            "alt": "Reem Eleven Exterior 7",
+            "ref": "image-ce6d879cc4082880c40a91dba9ad7594d2a8c88a-1920x1080-jpg"
+          },
+          {
+            "alt": "Reem Eleven Exterior 8",
+            "ref": "image-5e70b0c3d2ebc07e9555f6bed1193f13db1ddd9e-1920x1080-jpg"
+          },
+          {
+            "alt": "Reem Eleven Exterior 9",
+            "ref": "image-b3636322c708024e1f32df89bf51367e4113aaf3-1920x1200-jpg"
+          }
+        ],
+        "title": "Exterior"
+      },
+      {
+        "items": [
+          {
+            "alt": "Reem Eleven Interior 1",
+            "ref": "image-9f0cd303873608ac5d7addb3c881ea034a4b13f8-1920x960-jpg"
+          },
+          {
+            "alt": "Reem Eleven Interior 2",
+            "ref": "image-83da97f89de07c227884d00c09e1782e8f408fbc-1920x1200-jpg"
+          },
+          {
+            "alt": "Reem Eleven Interior 3",
+            "ref": "image-eab8564adcb2259141f80fb961c1503f939b6929-1920x1200-jpg"
+          },
+          {
+            "alt": "Reem Eleven Interior 4",
+            "ref": "image-4080bc222033c67148e23c78584f797a59683c60-1920x1371-jpg"
+          },
+          {
+            "alt": "Reem Eleven Interior 5",
+            "ref": "image-f693d941ac43ed2aa49ac11e546cf30ce27a339e-1920x1200-jpg"
+          },
+          {
+            "alt": "Reem Eleven Interior 6",
+            "ref": "image-79a8416b5fdcf1c801bfed2d689a866d147905cd-1920x1200-jpg"
+          },
+          {
+            "alt": "Reem Eleven Interior 7",
+            "ref": "image-33663287eaa5d47574c3c8b397e7bef431d6c2aa-1920x1200-jpg"
+          },
+          {
+            "alt": "Reem Eleven Interior 8",
+            "ref": "image-018f5fbbd19792815772d624512aa8a5d5932b08-1920x1200-jpg"
+          }
+        ],
+        "title": "Interior"
+      }
+    ],
+    "title": "Timeless interiors and beautiful vistas"
+  },
+  "hero": {
+    "background": {
+      "alt": "Reem Eleven Hero",
+      "ref": "image-1f80f9fec057cde401f56fa70f3f18dce54b6209-1366x768-png"
+    },
+    "enableVideo": true,
+    "logo": {
+      "alt": "Reem Eleven Logo",
+      "ref": "image-beecfb319518ddc1f66840a5dd9016d03cf807c7-624x114-png"
+    },
+    "title": "Lifestyle Beyond Compromise",
+    "video": "file-cdf10e9f390063acd396951e11866064774ee913-mp4",
+    "videoSourceType": "upload"
+  },
+  "interestForm": {
+    "background": {
+      "alt": "Interest Form Image",
+      "ref": "image-e7ed92875b469bef9e2a9e65a12ac9ea18c36542-1600x800-webp"
+    }
+  },
+  "location": {
+    "body": "Reem Eleven - set off the coast of Abu Dhabi, is one of the UAE’s most coveted areas. The perfect blend of contemporary high-rise apartments and lush green spaces, all set against the backdrop of pristine beaches and the azure waters of the Arabian Gulf. Residents enjoy access to premium schools, renowned shopping destinations, and diverse dining and entertainment options, making it a sought-after place for families and professionals.",
+    "eyebrow": "REEM ELEVEN LOCATION",
+    "landmarks": [
+      {
+        "minutes": 5,
+        "name": "Health & Wellness Centers"
+      },
+      {
+        "minutes": 20,
+        "name": "Zayed International Airport"
+      },
+      {
+        "minutes": 5,
+        "name": "Educational Institutes"
+      },
+      {
+        "minutes": 7,
+        "name": "Entertainment Zones"
+      },
+      {
+        "minutes": 4,
+        "name": "Shopping Destinations"
+      },
+      {
+        "minutes": 6,
+        "name": "Leisure Activities"
+      }
+    ],
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3630.4835865746804!2d54.40884007606291!3d24.503343678164107!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e67003214be69%3A0xed5674879ad80be2!2sReem%20Eleven!5e0!3m2!1sen!2sae!4v1756272761966!5m2!1sen!2sae",
+    "title": "Living Beyond Limits"
+  },
+  "overview": {
+    "bedrooms": "Studio, 1, 2, 3",
+    "body": [
+      "Reem Eleven is a stunning luxury residential tower featuring furnished studios-1 bedroom apartments, and 2-3 bedroom apartments at the heart of Reem Island. This exceptional tower offers an unmatched living experience, with resort-style amenities and lavish living spaces. Located close to everything that matters, Reem Eleven is rapidly taking shape with 19 floors already complete and handover anticipated in Q4 2025."
+    ],
+    "documents": [
+      {
+        "ref": "file-dba76dea5e8bf825303fcf03f10ae15809cf2ec1-pdf",
+        "title": "Download brochure"
+      },
+      {
+        "ref": "file-026d1e1f0c7a0cc6b9f3a735457c42d92c22ff53-pdf",
+        "title": "Download floorplan"
+      }
+    ],
+    "eyebrow": "REEM ELEVEN OVERVIEW",
+    "finishDate": null,
+    "image": {
+      "alt": "Reem Eleven Overview",
+      "ref": "image-6f62da2ae822966d27ceec0b8cf2542124fabc33-1600x1920-jpg"
+    },
+    "propertyType": "Apartments",
+    "title": "Reem Eleven",
+    "units": 150
+  },
+  "pathname": "/properties/abu-dhabi/reem-eleven",
+  "seoDescription": "Experience luxury apartments in Al Reem Island, UAE, and explore SAAS Properties’ exclusive listings for apartments in prime Abu Dhabi locations.",
+  "seoTitle": "Reem Eleven - Luxury Apartments for Sale in Abu Dhabi",
+  "title": "Reem Eleven"
+}

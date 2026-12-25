@@ -3,7 +3,7 @@ import { PageShell } from '../components/PageShell'
 import { ScrollStory } from '../components/scroll-story'
 import { ProjectsIndex } from '../components/projects/ProjectsIndex'
 import { PROJECTS_NAV } from '../lib/content'
-import { PROJECTS_PAGE } from '../lib/projects-page'
+import { useProjectsPage } from '../lib/projects-page'
 import { ROUTES } from '../lib/routes'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -21,14 +21,15 @@ const ProjectsBelowFold = lazy(() => import('../components/ProjectsBelowFold'))
  * and an idle-mounted grid would pop in under the visitor's eye.
  */
 export default function Projects() {
-  useDocumentTitle(PROJECTS_PAGE.title)
+  const page = useProjectsPage()
+  useDocumentTitle(page.title)
 
   return (
     <PageShell
       navLinks={PROJECTS_NAV}
       hero={
         <>
-          <ScrollStory content={PROJECTS_PAGE.hero} />
+          <ScrollStory content={page.hero} />
           <ProjectsIndex />
         </>
       }

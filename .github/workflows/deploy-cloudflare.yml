@@ -1,0 +1,64 @@
+name: Deploy to Cloudflare Pages
+
+# The public test copy at https://saasproperties-new.pages.dev: the Pages
+# project "saasproperties-new" in Saleem's Cloudflare account. Rebuilt on
+# every push to main, by hand from the Actions tab, and whenever content is
+# published in Sanity: the Sanity webhook sends a `sanity-publish` event, the
+# same one the GitHub Pages workflow listens for, so one publish redeploys both.
+# Setup is in the README, under "Rebuild on publish".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sanity-publish]
+
+permissions:
+  contents: read
+
+# Publishes often come in bursts (publish, fix a typo, publish again). Only the
+# newest content matters, so a newer run replaces one still waiting or building.
+# A Pages deployment is atomic: a cancelled upload never leaves a half-updated
+# site.
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Skipped, rather than failed, until the repository is set up for it.
+    if: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Fetches the published content from Sanity first (prebuild), so the
+      # copy always shows what was just published.
+      #
+      # Deliberately a test copy:
+      # - no VITE_SITE_URL: every page says noindex, robots.txt shuts crawlers
+      #   out and no analytics load, so it cannot compete with
+      #   saasproperties.com in search or skew its numbers;
+      # - no VITE_LEAD_ENDPOINT: the forms open an email draft instead of
+      #   sending leads to Salesforce.
+      - run: npm run build
+        env:
+          VITE_BASE: /
+
+      # Unused by the site, and over Cloudflare Pages' 25 MiB limit for one
+      # file.
+      - run: rm -f dist/ReemEleven.mp4
+
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=saasproperties-new --branch=main --commit-dirty=true

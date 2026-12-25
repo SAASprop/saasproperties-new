@@ -1,0 +1,213 @@
+{
+  "_id": "74f58d67-221d-4287-a1ad-9ea73490a144",
+  "_updatedAt": "2026-04-27T08:21:38Z",
+  "amenities": {
+    "eyebrow": "SAAS HILLS AMENITIES",
+    "items": [
+      {
+        "name": "Indoor Pool"
+      },
+      {
+        "name": "Premier Valet Services"
+      },
+      {
+        "name": "Private Cinema"
+      },
+      {
+        "name": "Luxury Elevator System"
+      },
+      {
+        "name": "Business Hub"
+      },
+      {
+        "name": "Ultimate Gaming Lounge"
+      },
+      {
+        "name": "Retail on the Ground Floor"
+      },
+      {
+        "name": "Childrens’ Play Area"
+      },
+      {
+        "name": "Luxury Spa Retreat"
+      },
+      {
+        "name": "Sandy Pool"
+      },
+      {
+        "name": "Community Kitchen"
+      },
+      {
+        "name": "Indoor/Outdoor Padel Court"
+      },
+      {
+        "name": "Multi use Court - Basketball/Tennis"
+      },
+      {
+        "name": "EV Charging"
+      }
+    ],
+    "title": "Exciting Amenities Await You"
+  },
+  "city": "Dubai",
+  "excerpt": [
+    "SAAS Hills redefines luxury with a flowing, nature-inspired architectural design that invites freedom and openness. Each residence, from sky villas to townhouses, is a statement of elegance and functionality, crafted with meticulous attention to detail and timeless aesthetics."
+  ],
+  "gallery": {
+    "eyebrow": "SAAS HILLS GALLERY",
+    "groups": [
+      {
+        "items": [
+          {
+            "alt": "Aerial Clear - SAAS PROPERTIES",
+            "ref": "image-338653413b02c2f55daae86bcdcedbc8e7a9bc96-5000x2813-jpg"
+          },
+          {
+            "alt": "Balcony - SAAS HILLS",
+            "ref": "image-b275de6bfcbc6aada42c9c72d27083adb16bfa03-5600x7000-jpg"
+          },
+          {
+            "alt": "Bluehour Back - SAAS HILLS",
+            "ref": "image-917da71280646bf806f7252549a9f113522167db-6000x3688-jpg"
+          },
+          {
+            "alt": "Bluehour Front - SAAS Hills",
+            "ref": "image-6eba19cd2b1d3fe83ad99cd70de053a40e58b00a-6000x3688-jpg"
+          },
+          {
+            "alt": "Night back - SAAS HILLS",
+            "ref": "image-e5b0c99f0e10f6960b39dac20a02ed23ba60bd77-6000x3688-jpg"
+          },
+          {
+            "alt": "Night front - SAAS Hills",
+            "ref": "image-2561e39cceaca6377fdafac3f3d41d68f18da690-6000x3688-jpg"
+          },
+          {
+            "alt": "Podium - SAAS HILLS",
+            "ref": "image-740f19efde5214a78acbcf4a81337ccbd25cb230-3500x3500-jpg"
+          }
+        ],
+        "title": "Exterior"
+      },
+      {
+        "items": [
+          {
+            "alt": "Saas hills Interior 1",
+            "ref": "image-7db9aec1aa2afdccbda526abe11509dc80dd0d70-3600x4000-jpg"
+          },
+          {
+            "alt": "Saas hills Interior 2",
+            "ref": "image-4b5c9a54da9570fe346cb5632cab7f95936b4f6e-7001x3938-jpg"
+          },
+          {
+            "alt": "Saas hills Interior 3",
+            "ref": "image-dda4f944dfa4917785952a58497835d0aa74e563-7001x3938-jpg"
+          },
+          {
+            "alt": "Saas hills Interior 4",
+            "ref": "image-41bb222740dddee0e34d578ac35a528927133734-7000x3938-jpg"
+          },
+          {
+            "alt": "Saas hills Interior 5",
+            "ref": "image-fa2b0cedb352cba63c1b8ae7a467de21338ede54-7001x3938-jpg"
+          },
+          {
+            "alt": "Saas hills Interior 6",
+            "ref": "image-53454a4082a5c91feff0a975369c5146f5ad970b-7500x4219-jpg"
+          }
+        ],
+        "title": "Interior"
+      }
+    ],
+    "title": "Timeless interiors and beautiful vistas"
+  },
+  "hero": {
+    "background": {
+      "alt": "saas hills hero",
+      "ref": "image-338653413b02c2f55daae86bcdcedbc8e7a9bc96-5000x2813-jpg"
+    },
+    "enableVideo": true,
+    "logo": {
+      "alt": "saas hills logo",
+      "ref": "image-2ffd4358d02225bd117cb0aa4100acc3e2376123-624x131-png"
+    },
+    "title": "Curved By The Rhythm Of Life",
+    "video": "file-8cfb65dfb200cb0549993ba1395f1bea6c8a53d0-mp4",
+    "videoSourceType": "upload"
+  },
+  "interestForm": {
+    "background": {
+      "alt": "SAAS hills form image",
+      "ref": "image-e7ed92875b469bef9e2a9e65a12ac9ea18c36542-1600x800-webp"
+    }
+  },
+  "location": {
+    "body": "Perfectly positioned between Dubai’s major highways, SAAS HILLS connects you effortlessly to the city’s prime destinations. Whether you’re heading out for business, play, or relaxation, the best of Dubai is always within reach.",
+    "eyebrow": "SAAS HILLS LOCATION",
+    "landmarks": [
+      {
+        "minutes": 8,
+        "name": "Sheikh Zayed Road"
+      },
+      {
+        "minutes": 3,
+        "name": "Repton School"
+      },
+      {
+        "minutes": 5,
+        "name": "Al Khail Road"
+      },
+      {
+        "minutes": 12,
+        "name": "Burj Al Arab"
+      },
+      {
+        "minutes": 25,
+        "name": "Al Maktoum Airport"
+      },
+      {
+        "minutes": 3,
+        "name": "Dubai Hills Mall"
+      },
+      {
+        "minutes": 5,
+        "name": "Kings College Hospital"
+      },
+      {
+        "minutes": 9,
+        "name": "Burj Khalifa"
+      },
+      {
+        "minutes": 10,
+        "name": "Mall of the Emirates"
+      }
+    ],
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3613.6519066927513!2d55.24480057607813!3d25.07978467778681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6f004dc52df3%3A0x1c38f2e512be44c5!2sSAAS%20Hills!5e0!3m2!1sen!2sae!4v1755777216285!5m2!1sen!2sae",
+    "title": "In the Heart of Dubai, With the World at Your Doorstep"
+  },
+  "overview": {
+    "bedrooms": "Studio, 1, 2, 3, 4, 5",
+    "body": [
+      "An exquisite luxury residence nestled in Dubai Science Park, SAAS HILLS features an elegantly curved design that harmonizes with natural airflow to create a sense of openness and freedom. These two masterfully designed towers offer an exclusive collection of apartments, townhouses, and duplex sky villas, each meticulously crafted with sophistication and timeless style."
+    ],
+    "documents": [
+      {
+        "ref": "file-966afc103719542e7c7a426a05e2bbed007b7dfe-pdf",
+        "title": "Download brochure"
+      }
+    ],
+    "eyebrow": "SAAS HILLS OVERVIEW",
+    "finishDate": "2027",
+    "image": {
+      "alt": "SAAS Hills Overview",
+      "ref": "image-f6a145090cb6d00eab081894093fb514a83ce88b-800x450-jpg"
+    },
+    "propertyType": "Sky Villas & Apartments",
+    "title": "SAAS Hills",
+    "units": 857
+  },
+  "pathname": "/properties/dubai/saas-hills",
+  "seoDescription": "Explore SAAS Hills by SAAS Properties, a luxury residential haven in Dubai Science Park, Dubai. Offering exquisite apartments, townhouses, and sky villas with world-class amenities. Redefine your lifestyle today!",
+  "seoTitle": "Discover SAAS Hills: Dubai’s Premier Luxury Living Destination in Dubai",
+  "title": "SAAS Hills"
+}

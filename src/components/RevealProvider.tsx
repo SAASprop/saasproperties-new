@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { RevealContext } from '../lib/reveal'
 
-/** Publishes the loader's completion state to any entrance animation below it. */
+/** Publishes whether the page has started fading in, for any entrance animation below it. */
 export function RevealProvider({
   revealed,
   children,

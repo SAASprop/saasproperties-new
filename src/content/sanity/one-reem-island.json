@@ -1,0 +1,153 @@
+{
+  "_id": "744384d4-d0c0-4002-8599-e1a2229a2db2",
+  "_updatedAt": "2026-04-27T08:31:12Z",
+  "amenities": {
+    "eyebrow": "One Reem Island Amenities",
+    "items": [
+      {
+        "name": "24/7 Concierge"
+      },
+      {
+        "name": "Parking With Personal Storage Spaces"
+      },
+      {
+        "name": "Common Leisure Spaces"
+      },
+      {
+        "name": "Gym With a Panoramic View"
+      },
+      {
+        "name": "Infinity Pool"
+      },
+      {
+        "name": "Direct Access to The Beach"
+      },
+      {
+        "name": "EV Charging"
+      }
+    ],
+    "title": "Just some of the highlights which await residents..."
+  },
+  "city": "Abu Dhabi",
+  "excerpt": [
+    "Be at One, One Reem Island. The serenity of natural beauty, which surrounds the exclusive location, has inspired spaces where peace and tranquility diffuses throughout."
+  ],
+  "gallery": {
+    "eyebrow": "One Reem Island Gallery",
+    "groups": [
+      {
+        "items": [
+          {
+            "alt": "One Reem Balcony",
+            "ref": "image-5ba8f9c2de055e6459c502a12c0d1b50f267b45e-1920x1280-jpg"
+          },
+          {
+            "alt": "One Reem Views",
+            "ref": "image-6e3b3962972af1310c51773772264aa66f243ce0-1920x1280-jpg"
+          }
+        ],
+        "title": "Exterior"
+      },
+      {
+        "items": [
+          {
+            "alt": "One Reem Gym",
+            "ref": "image-ca296446de7c7fb619aa3c7de89a206827728b68-1920x1280-jpg"
+          },
+          {
+            "alt": "One Reem Entrance",
+            "ref": "image-a9b42c1d65860cf84703e53da2d77811d6714987-1280x853-jpg"
+          },
+          {
+            "alt": "One Reem Flat Kitchen",
+            "ref": "image-5c6a05e7ebd992a98c29ee4d3e0b0f62464b74bf-1920x1920-jpg"
+          }
+        ],
+        "title": "Interior"
+      }
+    ],
+    "title": "Luxurious Homes and Scenic Views in Every Direction"
+  },
+  "hero": {
+    "background": {
+      "alt": "one-reem-island-hero",
+      "ref": "image-69af205618ec974df5172366b21c26cab0486ecf-2856x2143-jpg"
+    },
+    "enableVideo": false,
+    "logo": {
+      "alt": "one-reem-logo",
+      "ref": "image-4e55ed3f9a323fdcbc1dfff9655b0b953bda3d14-625x117-png"
+    },
+    "title": "Be at One…",
+    "video": "file-d9db3ff54e018856f1c74bce4e30125fa7e87fa5-mp4",
+    "videoSourceType": "upload"
+  },
+  "interestForm": {
+    "background": {
+      "alt": "footer-bg",
+      "ref": "image-e7ed92875b469bef9e2a9e65a12ac9ea18c36542-1600x800-webp"
+    }
+  },
+  "location": {
+    "body": "One Reem Island has an unrivalled position at the centre of Reem Island in Abu Dhabi with a beachfront setting and mangrove views.",
+    "eyebrow": "One Reem Island Location",
+    "landmarks": [
+      {
+        "minutes": 3,
+        "name": "Sorbonne University"
+      },
+      {
+        "minutes": 5,
+        "name": "Cleveland Clinic"
+      },
+      {
+        "minutes": 20,
+        "name": "Zayed International Airport"
+      },
+      {
+        "minutes": 1,
+        "name": "Galleria Mall"
+      },
+      {
+        "minutes": 20,
+        "name": "Louvre Abu Dhabi"
+      },
+      {
+        "minutes": 35,
+        "name": "Yas Marina Circuit"
+      }
+    ],
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3630.669579473446!2d54.40282628620565!3d24.49690292187724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e67e86bc698b3%3A0x932c83bb9bf41cd4!2sOne%20Reem%20Island%20by%20SAAS!5e0!3m2!1sen!2sae!4v1755775425073!5m2!1sen!2sae",
+    "title": "Located on Al Reem Island a beautiful island in Abu Dhabi."
+  },
+  "overview": {
+    "bedrooms": "2, 3, 4",
+    "body": [
+      "One Reem Island provides an exceptional living experience, located at the centre of Reem Island, Abu Dhabi with a beachfront setting.",
+      "Nestled into the capital’s skyline and with views of Abu Dhabi’s renowned mangroves, the striking façade of One Reem Island provides beautiful symmetry with touches of coastal tradition whilst the serene design of the spacious lobby welcomes you home."
+    ],
+    "documents": [
+      {
+        "ref": "file-11066c33f211b75c491cf85978a27b28a95edd89-pdf",
+        "title": "Download brochure"
+      },
+      {
+        "ref": "file-d6425f57fcf289696a2b21e976a6f639e02c84da-pdf",
+        "title": "Download factsheet"
+      }
+    ],
+    "eyebrow": "One Reem Island Overview",
+    "finishDate": null,
+    "image": {
+      "alt": "overview-one-reem",
+      "ref": "image-a9b42c1d65860cf84703e53da2d77811d6714987-1280x853-jpg"
+    },
+    "propertyType": "Apartments",
+    "title": "One Reem Island",
+    "units": 62
+  },
+  "pathname": "/properties/abu-dhabi/one-reem-island",
+  "seoDescription": "Explore Luxury Apartments for Sale in One Reem Island, Abu Dhabi, With SAAS Properties. Discover the Pinnacle of Luxury Living in Abu Dhabi’s Sought-After Properties.",
+  "seoTitle": "One Reem Island - Apartments for Sale in Abu Dhabi",
+  "title": "One Reem Island"
+}

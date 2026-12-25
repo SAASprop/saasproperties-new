@@ -1,43 +1,13 @@
 /**
- * Sending an enquiry — shared by every form on the site.
+ * Opens the visitor's mail app with an enquiry drafted to the sales inbox.
  *
- * There is no form backend yet (see PROPERTY.contact.endpoint). Until one is
- * configured, an enquiry is handed to the visitor's mail app as a pre-filled
- * draft, so a submit button is never a dead end. With an endpoint, it is posted
- * as JSON.
- *
- * Resolves `"done"` when the endpoint accepted it and `"handoff"` when a mail
- * draft was opened instead; rejects when the endpoint refused it.
+ * The fallback for a build with no lead endpoint (see lib/lead.ts), so a
+ * submit button is never a dead end. Blank lines are kept; `false`, null and
+ * undefined entries are dropped.
  */
-export async function sendEnquiry({
-  endpoint,
-  to,
-  subject,
-  lines,
-  payload,
-}: {
-  endpoint: string | null
-  /** The inbox the mail-draft fallback addresses. */
-  to: string
-  subject: string
-  /** The mail draft's body, one line each; blank entries are dropped. */
-  lines: (string | false | null | undefined)[]
-  /** What the endpoint receives. */
-  payload: Record<string, string>
-}): Promise<'done' | 'handoff'> {
-  if (!endpoint) {
-    const body = lines.filter((line) => line !== false && line != null).join('\n')
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    return 'handoff'
-  }
-
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(payload),
-  })
-  if (!response.ok) throw new Error(String(response.status))
-  return 'done'
+export function openMailDraft(to: string, subject: string, lines: (string | false | null | undefined)[]) {
+  const body = lines.filter((line) => line !== false && line != null).join('\n')
+  window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
 /**

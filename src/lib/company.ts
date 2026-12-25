@@ -1,17 +1,20 @@
-import { PROPERTY } from './property'
-import { ROUTES } from './routes'
+import type { HeroContent } from '../components/scroll-story/ScrollStoryV3'
+import { fileUrl, imageUrl } from './cms/sanity'
+import { HOME_COPY } from './home-copy'
+import { propertyLinkFor } from './routes'
+import { perSite, useSiteData, type FramedImage, type HomeDoc } from './site-data'
+import { stripMarkers } from './stega'
 
 /**
  * The home page's copy and its portfolio.
  *
  * Separate from `property.ts` because the two answer different questions: that
- * file describes one building, this one describes the house that builds them. A
- * further property is an entry in `properties.groups` below plus a page
- * component — nothing here is Reem Eleven-specific.
+ * file describes one building, this one describes the house that builds them.
  *
- * TODO(copy): every string in this file is drafted, not supplied. The voice
- * follows the existing page but the claims — the fifteen years, the residence
- * count, the tower descriptions — need signing off before launch.
+ * Edited in Sanity, in the Home Page document (schemaTypes/documents/
+ * homePage.ts), and live in the Studio's Pages tab. Until that document is
+ * published, and for any field left empty in it, the page shows the copy in
+ * lib/home-copy.ts, with the photographs and film kept in public/.
  */
 
 const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`
@@ -19,251 +22,256 @@ const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`
 /** A project's cover, from its own folder — see docs/property-photos.md. */
 const cover = (emirate: string, slug: string) => asset(`properties/${emirate}/${slug}/cover/cover.webp`)
 
+/**
+ * The built-in covers, by portfolio item key (the key survives a rename in
+ * Sanity). Used until a photograph is uploaded for the item.
+ *
+ * Covers live in public/properties/<emirate>/<slug>/cover/, converted to WebP
+ * at 1400px on the long edge; the full-size originals are kept in originals/,
+ * which git ignores. Seamont's is still the home hero's plate.
+ *
+ * TODO(asset): St. Regis Residences' cover is 936×554 — enough for the menu,
+ * a little soft on the portfolio plate on a retina screen.
+ */
+const COVERS: Record<string, { src: string; position?: string }> = {
+  // From Sanity: the cover the live site uses for this property.
+  'ritz-carlton-residences': {
+    src: imageUrl('image-534dcf9a79659a1d4614b37e3a171931c54d4243-1000x1000-png', { width: 1000 }),
+  },
+  seamont: { src: asset('Seamont.webp') },
+  'st-regis-residences': { src: cover('abu-dhabi', 'st-regis-residences') },
+  // The building fills the right-hand half; a centred crop would be mostly
+  // sky and water.
+  'saas-heights': { src: cover('abu-dhabi', 'saas-heights'), position: '85% 50%' },
+  'reem-eleven': { src: cover('abu-dhabi', 'reem-eleven') },
+  'reem-eight': { src: cover('abu-dhabi', 'reem-eight') },
+  'reem-nine': { src: cover('abu-dhabi', 'reem-nine') },
+  'reem-five': { src: cover('abu-dhabi', 'reem-five') },
+  'one-reem-island': { src: cover('abu-dhabi', 'one-reem-island') },
+  'saas-hills': { src: cover('dubai', 'saas-hills') },
+  'saas-tower': { src: cover('dubai', 'saas-tower') },
+}
+
+const DEFAULT_ALT = new Map(
+  HOME_COPY.portfolio.groups.flatMap((group) => group.items.map((item) => [item.key, item.alt] as const)),
+)
+
 export interface PropertyItem {
+  /** Stable: the item's key in Sanity. For React keys and the built-in cover. */
+  id: string
   name: string
   /**
-   * `null` where no photography of this building exists yet. It renders as a
+   * `null` where no photography of this building exists. It renders as a
    * branded plate (see components/ProjectImage) rather than borrowing another
-   * building's photograph — a buyer who recognises the picture as Reem Eleven
-   * under the name Reem Nine stops trusting the rest of the page.
+   * building's photograph.
    */
   image: {
     src: string
     alt: string
     /**
      * Where the crop centres, as a CSS object-position. Every use of a cover
-     * is a tall portrait frame, so a landscape photograph loses its sides —
-     * set this when the building is not in the middle of the picture.
+     * is a tall portrait frame, so a landscape photograph loses its sides.
      */
     position?: string
   } | null
-  /** `null` for a property with no page yet — the card renders unlinked. */
+  /** Its page here, or its own website. `null` renders the card unlinked. */
   href: string | null
-  /**
-   * One sentence for the Our Projects page. Written from what the photographs
-   * and the house's own material show — no unit counts, dates or prices that
-   * have not been supplied.
-   *
-   * TODO(copy): every summary needs signing off by marketing.
-   */
+  /** One sentence for the Our Projects page. */
   summary: string
 }
 
 /** One emirate's worth of properties. */
 export interface PropertyGroup {
+  /** Stable, marker-free: for filters and React keys. */
+  id: string
   place: string
   items: PropertyItem[]
 }
 
-export const COMPANY = {
-  /**
-   * The hero, in the shape the Reem Eleven hero component takes.
-   *
-   * Same component, same layout, same scrim, same animation — see `HeroContent`
-   * in scroll-story/ScrollStoryV3. Only the content differs: the house's name in
-   * place of the building's, and Seamont as the plate.
-   */
-  hero: {
-    eyebrow: 'Luxury Developer',
-    /* Both emirates, now that the portfolio runs to Dubai. Naming only Reem
-       Island read as the company's single address. */
-    place: { name: 'Abu Dhabi', detail: 'Dubai, UAE' },
-    /** Stacked, exactly as REEM / ELEVEN is on the property page. */
-    displayLines: ['SAAS', 'Properties'],
-    name: 'SAAS Properties',
-    /* No standfirst here: the property page sets its name under a two-line
-       title, where it reads as a subtitle. Under SAAS / PROPERTIES the same
-       line is the title printed twice. */
-    standfirst: false,
-    summary:
-      'A developer of one standard — fifteen years of residences across Abu Dhabi and Dubai, every one delivered finished.',
-    scrollHint: 'Scroll to explore',
-    /*
-     * The Seamont film, cut for a background loop. From the 90s master
-     * (kept in originals/home/hero/, which git ignores):
-     *
-     * - trimmed to 3.5s–75.5s, dropping the opening and closing "Seamont"
-     *   title cards and the Royal Development Holding end card — a second
-     *   wordmark under the page's own "SAAS Properties" title reads as a
-     *   mistake;
-     * - cropped out of its 2.35:1 letterbox: the black bars are baked into the
-     *   1920×1080 frame, and would show as bands across a full-bleed hero;
-     * - audio removed, since the hero is always muted.
-     *
-     * 1600×680 for desktop (9.3 MB), a centre-cropped 960×720 for phones
-     * (4.5 MB). The poster is the first frame of the cut, so nothing jumps when
-     * playback starts.
-     */
-    media: {
-      kind: 'video',
-      mp4: asset('home/hero/hero-1600.mp4'),
-      mp4Mobile: asset('home/hero/hero-960.mp4'),
-      poster: asset('home/hero/hero-poster.webp'),
-      alt: 'Aerial footage of the Abu Dhabi coast, yachts on open water, and the Seamont residences on Reem Island.',
-    },
-  },
+export interface Figure {
+  value: string
+  label: string
+  detail: string
+  /** What the value counts up to, or null for a value that is not a number. */
+  count: number | null
+  from: number
+  suffix: string
+}
 
-  introduction: {
-    caption: 'The house',
-    // Typed so every clause carries the flag: without it TypeScript narrows the
-    // array to a union and `part.italic` is absent on the first member.
-    heading: [
-      { text: 'We build in two emirates,', italic: false },
-      { text: 'and we build to keep', italic: true },
-    ] as { text: string; italic: boolean }[],
-    body: [
-      'SAAS Properties has developed on Reem Island since 2011, and everything we hold in Abu Dhabi is within a few minutes of everything else we hold there. That was a deliberate constraint: it means we answer for a neighbourhood rather than for a series of unrelated sites.',
-      'Dubai is the same standard on a second address. Every residence is delivered furnished and complete, because one that needs finishing is not finished.',
-    ],
+/** Text, or the fallback when it is unset or empty (markers alone are empty). */
+const text = (value: string | null | undefined, fallback: string) =>
+  value && stripMarkers(value).trim() ? value : fallback
+
+/** A list's entries that have text, or the fallback when none do. */
+function lines(value: (string | null | undefined)[] | null | undefined, fallback: string[]): string[] {
+  const kept = (value ?? []).filter((line): line is string => Boolean(line && stripMarkers(line).trim()))
+  return kept.length ? kept : fallback
+}
+
+/** A Sanity hotspot as a CSS object-position. */
+const positionOf = (hotspot: NonNullable<FramedImage>['hotspot']) =>
+  hotspot ? `${Math.round(hotspot.x * 100)}% ${Math.round(hotspot.y * 100)}%` : undefined
+
+/**
+ * A figure, with its count-up read from the value: "900+" counts to 900 and
+ * keeps the "+"; a year ("2011") counts from fifteen years before rather than
+ * from zero. Read from the text without visual editing's markers.
+ */
+function figureOf(value: string, label: string, detail: string): Figure {
+  const match = /^(\d+)(.*)$/.exec(stripMarkers(value).trim())
+  const count = match ? Number(match[1]) : null
+  return {
+    value,
+    label,
+    detail,
+    count,
+    from: count !== null && count >= 1000 ? count - 15 : 0,
+    suffix: match ? match[2] : '',
+  }
+}
+
+/** A property's link: its page here (with the site's trailing slash), or its own website. */
+function linkOf(property: { path?: string | null; externalUrl?: string | null } | null | undefined, name: string) {
+  if (property?.path) return `${property.path.replace(/\/$/, '')}/`
+  if (property?.externalUrl) return property.externalUrl
+  return propertyLinkFor(stripMarkers(name))
+}
+
+type DocItem = NonNullable<NonNullable<NonNullable<NonNullable<HomeDoc['portfolio']>['groups']>[number]['items']>[number]>
+
+function itemOf(item: DocItem): PropertyItem {
+  const name = text(item.name, item.property?.title ?? '')
+  const fallback = COVERS[item._key]
+  const alt = text(item.alt, DEFAULT_ALT.get(item._key) ?? stripMarkers(name))
+  const image = item.image?.ref
+    ? { src: imageUrl(item.image.ref, { width: 1400 }), alt, position: positionOf(item.image.hotspot) }
+    : fallback
+      ? { src: fallback.src, alt, position: fallback.position }
+      : null
+  return { id: item._key, name, image, href: linkOf(item.property, name), summary: text(item.summary, '') }
+}
+
+/** The portfolio as written in lib/home-copy, for before the document is published. */
+const DEFAULT_GROUPS: PropertyGroup[] = HOME_COPY.portfolio.groups.map((group) => ({
+  id: group.key,
+  place: group.place,
+  items: group.items.map((item) => ({
+    id: item.key,
+    name: item.name,
+    summary: item.summary,
+    image: COVERS[item.key] ? { ...COVERS[item.key], alt: item.alt } : null,
+    href: propertyLinkFor(item.name),
+  })),
+}))
+
+function groupsOf(doc: HomeDoc | null): PropertyGroup[] {
+  const groups = (doc?.portfolio?.groups ?? [])
+    .map((group) => ({
+      // A filter and React key: never the visible text, which carries markers
+      // in the Pages tab and changes as it is edited.
+      id: group._key,
+      place: text(group.place, ''),
+      items: (group.items ?? []).filter((item) => item?._key && (item.name || item.property?.title)).map(itemOf),
+    }))
+    .filter((group) => group.items.length)
+  return groups.length ? groups : DEFAULT_GROUPS
+}
+
+function companyFrom(doc: HomeDoc | null) {
+  const copy = HOME_COPY
+  const hero = doc?.hero
+  const intro = doc?.introduction
+  const portfolio = doc?.portfolio
+  const displayLines = lines(hero?.displayLines, copy.hero.displayLines)
+
+  const heading = (intro?.heading ?? [])
+    .filter((part) => part.text && stripMarkers(part.text).trim())
+    .map((part) => ({ text: part.text as string, italic: Boolean(part.italic) }))
+  const figures = (intro?.figures ?? []).filter((figure) => figure.value && figure.label)
+
+  return {
     /**
-     * Read as a row beneath the copy. `count` and `from` drive the count-up —
-     * a year counts from a nearby year rather than from zero — and `suffix` is
-     * set after the number. `value` is what is read when nothing animates.
+     * The hero, in the shape the property hero component takes: same layout,
+     * same scrim, same animation, only the content differs.
+     *
+     * The built-in film is the Seamont reel cut for a background loop (from the
+     * 90s master kept in originals/home/hero/, which git ignores): trimmed to
+     * 3.5s–75.5s to drop the title and end cards, cropped out of its letterbox,
+     * audio removed. 1600×680 for desktop, a centre-cropped 960×720 for phones;
+     * the poster is the cut's first frame.
      */
-    figures: [
-      { value: '2011', count: 2011, from: 1996, suffix: '', label: 'Founded', detail: 'Building on Reem Island' },
-      { value: '10', count: 10, from: 0, suffix: '', label: 'Projects', detail: 'Across Abu Dhabi and Dubai' },
-      { value: '900+', count: 900, from: 0, suffix: '+', label: 'Residences', detail: 'Delivered furnished' },
-      { value: '2', count: 2, from: 0, suffix: '', label: 'Emirates', detail: 'One standard in both' },
-    ],
-  },
+    hero: {
+      eyebrow: text(hero?.eyebrow, copy.hero.eyebrow),
+      place: { name: text(hero?.placeName, copy.hero.placeName), detail: text(hero?.placeDetail, copy.hero.placeDetail) },
+      displayLines,
+      name: displayLines.map((line) => stripMarkers(line).trim()).join(' '),
+      /* No standfirst: under SAAS / PROPERTIES the name would be the title
+         printed twice. */
+      standfirst: false,
+      summary: text(hero?.summary, copy.hero.summary),
+      scrollHint: text(hero?.scrollHint, copy.hero.scrollHint),
+      media: {
+        kind: 'video',
+        mp4: hero?.video ? fileUrl(hero.video) : asset('home/hero/hero-1600.mp4'),
+        // An uploaded film without a phone cut plays the same file everywhere.
+        mp4Mobile: hero?.videoMobile
+          ? fileUrl(hero.videoMobile)
+          : hero?.video
+            ? undefined
+            : asset('home/hero/hero-960.mp4'),
+        poster: hero?.poster ? imageUrl(hero.poster, { width: 1600 }) : asset('home/hero/hero-poster.webp'),
+        alt: text(hero?.alt, copy.hero.alt),
+      },
+    } satisfies HeroContent,
 
-  /**
-   * The portfolio, grouped by emirate.
-   *
-   * A property is a name and a photograph. There is deliberately no status and
-   * no blurb: the section says what the house has built, and labelling three of
-   * five "handed over" reads as a disclaimer rather than as a portfolio.
-   *
-   * The groups drive both the popover and the section, so adding an emirate is
-   * an entry here and nothing else.
-   */
-  properties: {
-    /* "Our Projects" to match the nav item that opens this section. */
-    caption: 'Our Projects',
-    heading: 'The portfolio',
-    intro: 'Ten addresses across two emirates.',
-    /*
-     * Order within each emirate is as supplied. Only Reem Eleven has a page, so
-     * it is the only entry with an href; the rest render unlinked by design.
+    introduction: {
+      caption: text(intro?.caption, copy.introduction.caption),
+      heading: heading.length ? heading : copy.introduction.heading,
+      body: lines(intro?.body, copy.introduction.body),
+      /** Read as a row beneath the copy; each counts up into place. */
+      figures: figures.length
+        ? figures.map((f) => figureOf(f.value as string, f.label as string, text(f.detail, '')))
+        : copy.introduction.figures.map((f) => figureOf(f.value, f.label, f.detail)),
+    },
+
+    /**
+     * The portfolio, grouped by emirate. It drives the home page's section,
+     * the menu's Projects panel and the Our Projects page, so the three never
+     * list different buildings.
      *
-     * TODO(copy): "St. Regis Residences" and "SAAS Heights" were given as "st
-     * regis residence" and "SAAS Height" — spelled here as the names are usually
-     * written. Confirm both against the marketing names.
-     *
-     * Covers live in public/properties/<emirate>/<slug>/cover/, converted to
-     * WebP at 1400px on the long edge; the full-size originals are kept in
-     * originals/, which git ignores. Seamont's is still the home hero's plate.
-     *
-     * TODO(asset): St. Regis Residences' cover is 936×554 — enough for the menu,
-     * a little soft on the portfolio plate on a retina screen. Replace with a
-     * larger file when one is available.
+     * Deliberately no status: labelling three of five "handed over" reads as
+     * a disclaimer rather than as a portfolio.
      */
-    groups: [
-      {
-        place: 'Abu Dhabi',
-        items: [
-          {
-            name: 'Seamont',
-            summary: 'Autograph Collection residences on Reem Island — curved, planted terraces stepping down to the water.',
-            image: {
-              src: asset('Seamont.webp'),
-              alt: 'Seamont, its curved balconies stepping up above a still pool.',
-            },
-            href: null,
-          },
-          {
-            name: 'St. Regis Residences',
-            summary: 'Branded residences in a slender tower of planted balconies, rising over the Abu Dhabi skyline.',
-            image: {
-              src: cover('abu-dhabi', 'st-regis-residences'),
-              alt: 'A slender tower of curved, planted balconies rising above the Abu Dhabi skyline, the channel and the sea beyond.',
-            },
-            href: null,
-          },
-          {
-            name: 'SAAS Heights',
-            summary: 'Sweeping, glass-edged balconies with open views across the mangroves to the sea.',
-            image: {
-              src: cover('abu-dhabi', 'saas-heights'),
-              alt: 'Curved glass balconies and a furnished terrace, looking out over mangroves, a winding channel and the sea.',
-              // The building fills the right-hand half; a centred crop would be
-              // mostly sky and water.
-              position: '85% 50%',
-            },
-            href: null,
-          },
-          {
-            name: PROPERTY.name,
-            summary: 'Furnished studios to three-bedroom homes at the heart of Reem Island, with resort-style amenities.',
-            image: {
-              src: cover('abu-dhabi', 'reem-eleven'),
-              alt: 'Reem Eleven, a slim tower of patterned balconies above a landscaped podium lined with palms.',
-            },
-            href: ROUTES.reemEleven,
-          },
-          {
-            name: 'Reem Eight',
-            summary: 'A white tower of deep, shaded balconies, set behind a palm-lined beach.',
-            image: {
-              src: cover('abu-dhabi', 'reem-eight'),
-              alt: 'Reem Eight, a white tower of deep balconies rising behind a palm-lined beach at sunset.',
-            },
-            href: null,
-          },
-          {
-            name: 'Reem Nine',
-            summary: "Twin glass towers joined around a landscaped podium above the island's promenade.",
-            image: {
-              src: cover('abu-dhabi', 'reem-nine'),
-              alt: "Reem Nine's twin glass towers joined by a central block, above a landscaped promenade.",
-            },
-            href: null,
-          },
-          {
-            name: 'Reem Five',
-            summary: 'Stepped balconies in stone and glass facing the beach, at their best when the tower lights up at dusk.',
-            image: {
-              src: cover('abu-dhabi', 'reem-five'),
-              alt: 'Reem Five at dusk, its stepped balconies lit and the SAAS name glowing at the crown, seen from the beach.',
-            },
-            href: null,
-          },
-          {
-            name: 'One Reem Island',
-            summary: 'Two residential buildings framing a landscaped entrance court, home to the SAAS sales gallery.',
-            image: {
-              src: cover('abu-dhabi', 'one-reem-island'),
-              alt: 'One Reem Island, two white residential buildings either side of a central entrance, seen from the street.',
-            },
-            href: null,
-          },
-        ],
-      },
-      {
-        place: 'Dubai',
-        items: [
-          {
-            name: 'SAAS Hills',
-            summary: 'Two sculpted towers wrapped in flowing ribbon balconies, rising above a landscaped park.',
-            image: {
-              src: cover('dubai', 'saas-hills'),
-              alt: 'SAAS Hills, two curving white towers wrapped in ribbon balconies, rising above a park.',
-            },
-            href: null,
-          },
-          {
-            name: 'SAAS Tower',
-            summary: 'A tower on the Dubai skyline, its name lit at the crown after dark.',
-            image: {
-              src: cover('dubai', 'saas-tower'),
-              alt: 'SAAS Tower lit at dusk, its name glowing at the crown against the Dubai skyline.',
-            },
-            href: null,
-          },
-        ],
-      },
-    ] satisfies PropertyGroup[],
-  },
+    properties: {
+      caption: text(portfolio?.caption, copy.portfolio.caption),
+      heading: text(portfolio?.heading, copy.portfolio.heading),
+      intro: text(portfolio?.intro, copy.portfolio.intro),
+      groups: groupsOf(doc),
+    },
+  }
+}
 
-} as const
+export type Company = ReturnType<typeof companyFrom>
+
+export const companyOf = perSite(({ pages }) => companyFrom(pages.home))
+
+/** The home page's content, live in the Studio's Pages tab. */
+export const useCompany = () => companyOf(useSiteData())
+
+export interface PortfolioEntry {
+  item: PropertyItem
+  place: string
+  /** The group's id, for filtering by emirate. */
+  groupId: string
+  /** "01", "02"…: numbered once, so a project keeps its number across groups and filters. */
+  number: string
+}
+
+/** Every project in menu order, with its emirate and number. */
+export const portfolioOf = perSite((site): PortfolioEntry[] =>
+  companyOf(site).properties.groups
+    .flatMap((group) => group.items.map((item) => ({ item, place: group.place, groupId: group.id })))
+    .map((entry, i) => ({ ...entry, number: String(i + 1).padStart(2, '0') })),
+)
+
+export const usePortfolio = () => portfolioOf(useSiteData())

@@ -1,18 +1,18 @@
 import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { LoadingScreen } from './LoadingScreen'
 import { Navbar, type NavItem } from './Navbar'
 import type { ProjectNavConfig } from './ProjectNav'
 import { RevealProvider } from './RevealProvider'
 import { MotionProvider } from './MotionProvider'
 import { startSmoothScroll } from '../lib/lenis-setup'
+import { uncover } from '../lib/page-transition'
 
 /**
- * The frame both pages sit in.
+ * The frame every page sits in.
  *
  * Everything here was written for the property page and is entirely
- * project-agnostic: the loader, the bar, the reveal gate, the idle mount of the
- * below-fold chunk, and the trigger refresh once the curtain lifts. It was
+ * project-agnostic: the fade in, the bar, the reveal gate, the idle mount of the
+ * below-fold chunk, and the trigger refresh once the page is revealed. It was
  * lifted out rather than copied so the home page cannot drift from it — and so
  * a third page is a hero, a body and a nav list.
  *
@@ -34,7 +34,7 @@ export function PageShell({
   belowFold: ReactNode
   /**
    * Anything pinned over the page rather than in it — the WhatsApp button.
-   * Rendered inside its own reveal gate, so it can wait for the loader.
+   * Rendered inside its own reveal gate, so it can wait for the page to appear.
    */
   floating?: ReactNode
   /** Where Contact Us in the bar goes, when this page has no #contact. */
@@ -49,8 +49,8 @@ export function PageShell({
    * the visitor moves towards it — whichever comes first.
    *
    * Those sections each build a GSAP context, split text and register
-   * ScrollTriggers on mount, and doing all of it in the same tick as the loader
-   * lifting produced a single three-second task: the hero could not paint, and
+   * ScrollTriggers on mount, and doing all of it in the same tick as the page
+   * appearing produced a single three-second task: the hero could not paint, and
    * nothing on the page could respond, until it finished. Waiting for idle
    * breaks that into work the browser schedules around the first paint instead.
    *
@@ -81,11 +81,9 @@ export function PageShell({
     }
   }, [belowFoldMounted])
 
-  // Every ScrollTrigger position is a measurement, and they were all taken while
-  // the loader was up with the body's scroll locked. Dismissing it returns the
-  // scrollbar and changes the width everything was measured against, so they are
-  // all stale by a few pixels until this runs. Deferred a frame so it measures
-  // after the dismissal lands.
+  // Every ScrollTrigger position is a measurement, and the first ones are taken
+  // while the page is still settling (fonts, the scrollbar arriving). One more
+  // pass once it is revealed, a frame late so it measures the settled layout.
   useEffect(() => {
     if (!revealed) return
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh())
@@ -94,6 +92,17 @@ export function PageShell({
 
   // Lenis, for the life of the page. See lib/lenis-setup.
   useEffect(() => startSmoothScroll(), [])
+
+  /**
+   * The page is on screen: lift the sheet, and let the hero's entrance play as
+   * it fades in. A frame late, so the first paint has the hero in its starting
+   * pose rather than mid-entrance.
+   */
+  useEffect(() => {
+    uncover()
+    const frame = requestAnimationFrame(() => setRevealed(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   // And again when the webfonts actually arrive.
   //
@@ -123,26 +132,20 @@ export function PageShell({
 
   return (
     <MotionProvider>
-      <LoadingScreen onComplete={() => setRevealed(true)} />
-
       {/* The bar sits outside the reveal gate so it is in place the moment the
-          loader clears. */}
+          page fades in. */}
       <Navbar links={navLinks} projectNav={projectNav} contactTo={contactTo} />
 
       {/*
-        Not opacity-gated on the loader.
-
-        The loader is a fixed, fully opaque overlay at z-9999 — it already hides
-        everything behind it — so holding the page at opacity 0 underneath it
-        changed nothing visually and cost twice over: the browser could not
-        report any content as painted until the fade finished, which is what put
-        Largest Contentful Paint near four seconds, and animating opacity across
-        a subtree this large promotes and repaints the entire page at the moment
-        the loader leaves. The curtain lifting is the whole transition.
+        Not opacity-gated: the fade is the sheet in index.html lifting off the
+        page (lib/page-transition), never an opacity on this subtree. Fading a
+        subtree this large repaints all of it every frame, and the browser
+        cannot report the page as painted until it ends, which is what once put
+        Largest Contentful Paint near four seconds.
       */}
       <main className="mx-auto max-w-[1600px]">
-        {/* Entrance animations need to know when the loader has actually
-            cleared, or they play out behind it. */}
+        {/* Entrance animations wait for the page to start fading in, or they
+            play out behind the sheet. */}
         <RevealProvider revealed={revealed}>{hero}</RevealProvider>
 
         {/* No fallback: the alternative to an empty space below the hero is a

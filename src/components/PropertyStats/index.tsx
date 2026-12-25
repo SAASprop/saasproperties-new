@@ -2,15 +2,17 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { PROPERTY } from "../../lib/property";
+import { useProperty } from "../../lib/property-context";
 import { useMotionDisabled } from "../../lib/motion";
+import { Marked } from "../Marked";
 import './styles.css';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const { stats } = PROPERTY.overview;
 
 export function PropertyStats() {
+  const property = useProperty();
+  const { stats } = property.overview;
   const root = useRef<HTMLElement>(null);
   const reducedMotion = useMotionDisabled();
 
@@ -121,6 +123,8 @@ export function PropertyStats() {
                   type: "words",
                   wordsClass: "ps-word",
                   mask: "words",
+                  // Visual editing's markers (components/Marked): kept whole.
+                  ignore: "[data-stega]",
                 });
                 splits.push(split);
                 tl.from(
@@ -152,7 +156,7 @@ export function PropertyStats() {
     <section
       ref={root}
       className="bg-bg pt-2 pb-16 lg:pb-20"
-      aria-label={`${PROPERTY.name} — key figures`}
+      aria-label={`${property.name} — key figures`}
     >
       {/* Same container as the navbar, hero and Overview. */}
       <div className="mx-auto max-w-[1600px] px-5 md:px-[3.75rem]">
@@ -184,7 +188,11 @@ export function PropertyStats() {
                   rather than as four unrelated blocks. */}
               {stat.kind === "count" ? (
                 <dd className="m-0 mt-4 flex items-end gap-2 font-display text-[clamp(2rem,3vw,3rem)] not-italic leading-[1.05] tracking-[-0.01em] text-text">
-                  <span data-count={stat.value}>{stat.value}</span>
+                  {/* Keyed by value, here and below: the intro rewrites
+                      these nodes (a count-up, a word split), so new text, as
+                      in the Studio's live preview, gets a fresh node rather
+                      than React patching one GSAP has rebuilt. */}
+                  <span key={String(stat.value)} data-count={stat.value}>{stat.value}</span>
                   {stat.unit && (
                     <span className="pb-1 font-body text-base italic tracking-normal text-muted">
                       {stat.unit}
@@ -193,10 +201,11 @@ export function PropertyStats() {
                 </dd>
               ) : (
                 <dd
+                  key={stat.kind === "list" ? stat.values.join(", ") : stat.value}
                   data-anim="split-value"
                   className="m-0 mt-4 font-display text-[clamp(2rem,3vw,3rem)] not-italic leading-[1.05] tracking-[-0.01em] text-text"
                 >
-                  {stat.kind === "list" ? stat.values.join(", ") : stat.value}
+                  <Marked value={stat.kind === "list" ? stat.values.join(", ") : String(stat.value)} />
                 </dd>
               )}
             </div>

@@ -3,7 +3,7 @@ import { PageShell } from '../components/PageShell'
 import { ScrollStory } from '../components/scroll-story'
 import { ContactSection } from '../components/contact-page/ContactSection'
 import { CONTACT_NAV } from '../lib/content'
-import { CONTACT_PAGE } from '../lib/contact-page'
+import { useContactPage } from '../lib/contact-page'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 /** Split at the page, because each page has its own chunk to fetch. */
@@ -18,14 +18,15 @@ const ContactBelowFold = lazy(() => import('../components/ContactBelowFold'))
  * arrival, and it should not pop in under the visitor's eye.
  */
 export default function Contact() {
-  useDocumentTitle(CONTACT_PAGE.title)
+  const page = useContactPage()
+  useDocumentTitle(page.title)
 
   return (
     <PageShell
       navLinks={CONTACT_NAV}
       hero={
         <>
-          <ScrollStory content={CONTACT_PAGE.hero} />
+          <ScrollStory content={page.hero} />
           <ContactSection />
         </>
       }

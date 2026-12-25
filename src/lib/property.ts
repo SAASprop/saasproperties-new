@@ -1,9 +1,19 @@
 /**
- * Per-property page data. One property renders one page, so this is the shape a
- * CMS record must eventually satisfy.
+ * Per-property page data. One property renders one page, and every property
+ * with a page on saasproperties.com has one here.
+ *
+ * Media, body copy, facts, amenities, landmarks and documents come from the live
+ * site's Sanity dataset, through src/lib/cms (see scripts/fetch-sanity.mjs).
+ * What is written here is what Sanity has no field for yet: section labels,
+ * and Reem Eleven's own copy, headline figures and floor-plan areas. The
+ * registry of built properties is src/lib/properties.ts.
  *
  * PLACEHOLDER assets are marked with `TODO(asset)`.
  */
+import SITE from "../content/site/settings.json";
+import { fromSanity, type SanityProperty } from "./cms/property";
+import { amenityArt, type AmenityArt } from "./amenity-art";
+import { splitMarkers } from "./stega";
 
 /**
  * Every property is expected to ship a video, but some will only ever have
@@ -35,9 +45,17 @@ export type Media =
       kind: "image";
       src: string;
       alt: string;
+      /** Where the crop centres, as a CSS object-position (a Sanity hotspot). */
+      position?: string;
     };
 
 export interface Property {
+  /** The Sanity document's id, which the Studio's Pages tab queries it by. */
+  sanityId: string;
+  /** The last part of the address, e.g. "reem-eleven". */
+  slug: string;
+  /** The page's route, with leading and trailing slashes. */
+  path: string;
   eyebrow: string;
   name: string;
   /**
@@ -64,7 +82,6 @@ export interface Property {
   overview: Overview;
   features: Features;
   gallery: Gallery;
-  timeline: Timeline;
   location: Location;
   floorPlans: FloorPlans;
   contact: Contact;
@@ -132,8 +149,35 @@ export interface Features {
   intro: string[];
   /** Full-bleed image behind the cards. */
   image: { src: string; alt: string };
-  /** Amenities. The grid sizes itself off however many there are. */
-  items: { name: string; icon: FeatureIcon }[];
+  /**
+   * Amenities. The grid sizes itself off however many there are. `title`,
+   * `tagline` and `image` come from lib/amenity-art; `name` is the Studio's.
+   */
+  items: ({ name: string; icon: FeatureIcon } & AmenityArt)[];
+}
+
+/** One layout, read from the developer's own floor-plan sheet. */
+export interface FloorPlan {
+  /** The unit type, e.g. "Studio", "2 Bedroom". Plans are grouped by it. */
+  label: string;
+  /** The unit number printed on the sheet, where there is one. */
+  unit: string | null;
+  baths: number;
+  /** Internal area, balcony, and the two together, as printed on the sheet. */
+  unitSqm: number | null;
+  unitSqft: number | null;
+  balconySqm: number | null;
+  balconySqft: number | null;
+  totalSqm: number;
+  totalSqft: number;
+  /** The whole sheet, as the developer drew it. */
+  image: string;
+  /** The drawing alone, cropped clear of the sheet's captions, for the page. */
+  drawing: string | null;
+  /** Its pixel size, so the frame holds its shape before the image arrives. */
+  drawingSize: [number, number] | null;
+  /** The sheet's paper colour, so the drawing sits on its own ground. */
+  paper: string;
 }
 
 export interface FloorPlans {
@@ -141,24 +185,38 @@ export interface FloorPlans {
   heading: string;
   intro: string;
   /**
-   * One entry per unit type. Areas are transcribed from the drawings, so the
-   * figures on the page and the figures on the sheet cannot drift apart.
+   * Every layout, smallest first. Empty for a property that publishes no
+   * floor-plan PDF: the section then holds only the documents.
    */
-  plans: {
-    label: string;
-    baths: number;
-    /** Unit plus balcony, as printed on the sheet. */
-    totalSqm: number;
-    totalSqft: number;
-    image: string | null;
-  }[];
+  plans: FloorPlan[];
   /**
    * Documents. A null url renders the button as a request that points at the
    * contact form, so a visitor is never handed a download that 404s.
    */
   downloads: { label: string; requestLabel: string; url: string | null }[];
-  /** Shown under the plan frame — plans are indicative until drawings land. */
+  /** Shown under the plans — they are indicative until handover. */
   disclaimer: string;
+}
+
+/** One row of a unit-mix table: a unit type, how many there are, and its size range. */
+export interface UnitMixRow {
+  type: string;
+  units: number;
+  fromSqft: number;
+  toSqft: number;
+}
+
+/**
+ * src/content/unit-mix/<slug>.json, copied from the property's fact sheet. Not
+ * shown on the site at the moment; see that folder's README.
+ */
+export interface UnitMix {
+  source: string;
+  residential: UnitMixRow[];
+  commercial?: UnitMixRow[];
+  parking?: number;
+  /** The fact sheet's payment plan, in order; the percentages add up to 100. */
+  paymentPlan?: { label: string; when: string; percent: number }[];
 }
 
 export interface Contact {
@@ -176,14 +234,8 @@ export interface Contact {
   /** Shown when there is no endpoint and the fields were handed to a mail app. */
   handoffMessage: string;
   errorMessage: string;
-  /** Full-bleed image behind the section. */
+  /** Full-bleed image behind the section. Where the form posts is set in lib/lead.ts. */
   image: { src: string; alt: string };
-  /**
-   * Where the form posts. `null` falls back to composing a mail draft to
-   * BRAND.email, so the form is never a dead end — but a real endpoint should
-   * replace it before launch. See the note in the Contact component.
-   */
-  endpoint: string | null;
 }
 
 export interface Location {
@@ -282,387 +334,407 @@ const asset = (file: string) =>
   // floorplans/studio.jpg into floorplans%2Fstudio.jpg, which 404s.
   `${import.meta.env.BASE_URL}${file.split("/").map(encodeURIComponent).join("/")}`;
 
-// TODO(asset): interim local file until the HLS ladder exists — a 29 MB, 23s
-// 1080p MP4 that loops.
-const REEM_VIDEO = asset("ReemEleven.mp4");
-// TODO(asset): frame zero of the reel above, so the poster matches the first
-// frame and there is no jump when playback starts. Replace with a graded still.
-const REEM_POSTER = asset("reem-eleven-poster.webp");
-
-export const PROPERTY: Property = {
-  eyebrow: "Residential Tower",
-  name: "Reem Eleven",
-  displayLines: ["Reem", "Eleven"],
-  logo: asset("reem-eleven-logo.webp"),
-  summary:
-    "A luxury residential tower at the heart of Reem Island — furnished studios through three-bedroom homes, with resort-style amenities and lavish living spaces.",
-  status: "Now selling",
-  place: { name: "Reem Island", detail: "Abu Dhabi, UAE" },
-  scrollHint: "Scroll to explore",
-  specs: [
-    { label: "Homes", value: "Studio – 3 bed" },
-    { label: "Furnishing", value: "Fully furnished" },
-    { label: "Amenities", value: "Resort-style" },
-    // No price invented here — a wrong figure on a property page is worse than
-    // no figure.
-    { label: "Guide price", value: "On request" },
-  ],
-  // TODO(copy): unverified placeholders — confirm against the real drive times
-  // before this is shown to a client.
-  travelTimes: [
-    { label: "Corniche", value: "12 min" },
-    { label: "Airport", value: "25 min" },
-    { label: "Yas Island", value: "20 min" },
-  ],
-  primaryMedia: {
-    kind: "video",
-    mp4: REEM_VIDEO,
-    poster: REEM_POSTER,
-    // No startTime: this 23s cut opens straight on the tower. The longer reel it
-    // replaced began with a "Reem Eleven by SAAS" title card that had to be
-    // skipped — if a future edit reinstates one, set startTime past it.
-    alt: "Reem Eleven, the residential tower seen from Reem Island.",
-  },
-  cta: { label: "Book a viewing", targetId: "contact" },
-
-  overview: {
-    caption: "Overview",
-    heading: [
-      { text: "furnished living" },
-      { text: "at the heart of", italic: true },
-      { text: "reem island" },
-    ],
-    body: [
-      "Reem Eleven brings together furnished studios, one-bedroom apartments and two- and three-bedroom homes in a single tower, each finished and ready to move into.",
-      "Resort-style amenities and generous, lavish living spaces make the everyday feel considered — a tower designed around how residents actually live.",
-    ],
-    image: {
-      // TODO(asset): frame from the reel, standing in until photography lands.
-      src: asset("reem-eleven-overview.webp"),
-      alt: "Reem Eleven seen from street level, its full height against the sky.",
-    },
-    stats: [
-      // TODO(copy): confirm the unit count before this goes to a client.
-      { kind: "count", label: "Units", value: 150 },
-      { kind: "text", label: "Property Type", value: "Apartments" },
-      { kind: "list", label: "Bedrooms", values: ["Studio", "1", "2", "3"] },
-      // Fourth stat reuses `status` rather than inventing another figure — a
-      // buyer scanning this block wants to know whether they can still buy.
-      { kind: "text", label: "Availability", value: "Now selling" },
-    ],
-  },
-
-  features: {
-    caption: "Features",
-    heading: "Everything on site",
-    intro: [
-      "Reem Eleven is built around the parts of a day that happen outside the apartment — the pool before work, the gym at dusk, the parcel waiting at the desk.",
-      "Every amenity below is inside the building, so none of it depends on leaving.",
-    ],
-    image: {
-      // TODO(asset): frame from the reel, standing in until photography lands.
-      src: asset("reem-features-bg.webp"),
-      alt: "The tower's facade above the pool terrace, the sea beyond.",
-    },
-    items: [
-      { name: "Private Cinema", icon: "cinema" },
-      { name: "Gym With a Panoramic View", icon: "gym" },
-      { name: "Infinity Pool", icon: "pool" },
-      { name: "24/7 Concierge", icon: "concierge" },
-      { name: "Parking With Personal Storage Spaces", icon: "parking" },
-      { name: "Common Leisure Spaces", icon: "lounge" },
-      { name: "Smart Systems", icon: "smart" },
-      { name: "EV Charging", icon: "ev" },
-      { name: "Sauna and Steam Room", icon: "sauna" },
-      { name: "BBQ Area", icon: "bbq" },
-      { name: "24/7 CCTV and Building Security", icon: "security" },
-      { name: "Children's Play Area", icon: "play" },
-    ],
-  },
-
-  location: {
-    caption: "Location",
-    kicker: "Reem Eleven Location",
-    heading: "Living Beyond Limits",
-    // Cut to three lines so the section holds to one screen. The full paragraph
-    // reads well but ran to nine lines, which pushed the travel times off the
-    // fold on a laptop.
-    body: "Set off the coast of Abu Dhabi, Reem Island pairs high-rise living with lush green space and the pristine beaches of the Arabian Gulf — premium schools, shopping and dining all minutes from the door.",
-    mapEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3630.483585944037!2d54.411415!3d24.5033437!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e67001f493969%3A0x6cae596a541e83d!2sReem%20Eleven!5e0!3m2!1sen!2sae!4v1787739994583!5m2!1sen!2sae",
-    mapLinkUrl: "https://maps.app.goo.gl/dFatwnmyHQSMvTvv7",
-    coordinates: "24.5033° N, 54.4088° E",
-    highlights: [
-      { label: "Health & Wellness Centers", minutes: 5, icon: "wellness" },
-      { label: "Zayed International Airport", minutes: 20, icon: "airport" },
-      { label: "Educational Institutes", minutes: 5, icon: "education" },
-      { label: "Entertainment Zones", minutes: 7, icon: "entertainment" },
-      { label: "Shopping Destinations", minutes: 4, icon: "shopping" },
-      { label: "Leisure Activities", minutes: 6, icon: "leisure" },
-    ],
-  },
-
-  floorPlans: {
-    caption: "Floor Plans",
-    heading: "Layouts",
-    intro:
-      "Every home is delivered furnished. Choose a layout to see its plan, or take the full set away with you.",
-    // The client's own sheets, resized for the web from the 4500x8000 originals
-    // (6.3 MB -> 0.9 MB); the originals stay in /public/floorplans. Areas are
-    // transcribed from each sheet so the page and the drawing cannot disagree.
-    plans: [
-      {
-        label: "Studio",
-        baths: 1,
-        totalSqm: 41.31,
-        totalSqft: 444.66,
-        image: asset("floorplans/studio-web.webp"),
-      },
-      {
-        label: "1 Bedroom",
-        baths: 2,
-        totalSqm: 79.52,
-        totalSqft: 855.95,
-        image: asset("floorplans/1bed-web.webp"),
-      },
-      {
-        label: "2 Bedroom",
-        baths: 3,
-        totalSqm: 109.05,
-        totalSqft: 1173.8,
-        image: asset("floorplans/2bed-web.webp"),
-      },
-      {
-        label: "3 Bedroom",
-        baths: 4,
-        totalSqm: 202.57,
-        totalSqft: 2180.41,
-        image: asset("floorplans/3bed-web.webp"),
-      },
-    ],
-    // TODO(asset): add the PDFs to /public and set the urls, e.g.
-    // asset('reem-eleven-floor-plans.pdf'). While null, each button asks for the
-    // document instead of offering a download that would 404.
-    downloads: [
-      {
-        label: "Download floor plan",
-        requestLabel: "Request floor plan",
-        url: null,
-      },
-      {
-        label: "Download brochure",
-        requestLabel: "Request brochure",
-        url: null,
-      },
-    ],
-    disclaimer:
-      "Plans are illustrative and may not be to scale. Areas and layouts are approximate and subject to change.",
-  },
-
-  contact: {
-    caption: "Enquire",
-    headingLines: ["Register", "Your", "Interest"],
-    body: "Get in touch with SAAS Properties to explore our luxury projects and tailored opportunities.",
-    formEyebrow: "Let’s Connect",
-    formTitle: "Begin Your Conversation",
-    formNote:
-      "Share your details and a member of our team will be in touch to assist you with your enquiry.",
-    submitLabel: "Submit",
-    privacyNote:
-      "By sending this request, you agree to our privacy policy. Your details will only be used to respond to your enquiry.",
-    successMessage:
-      "Thank you — your request has been received. We will be in touch shortly.",
-    handoffMessage:
-      "We have opened an email with your details. Send it and we will be in touch shortly.",
-    errorMessage:
-      "Something went wrong sending that. Please try again, or email us directly.",
-    image: {
-      // TODO(asset): frame from the reel, standing in until photography lands.
-      src: asset("reem-contact-bg.webp"),
-      alt: "The pool terrace at Reem Eleven, the city skyline beyond.",
-    },
-    // TODO(integration): no form backend exists yet. Until an endpoint is set
-    // here the form composes a mail draft to BRAND.email instead, so a visitor
-    // is never left with a button that silently does nothing.
-    endpoint: null,
-  },
-
-  timeline: {
-    caption: "Legacy",
-    heading: "Fifteen years on one island",
-    intro:
-      "Reem Eleven is not a first attempt. It is what a decade and a half of building on Reem Island has taught us, gathered into a single tower.",
-    /*
-     * The years and the three named towers are the real portfolio — the same
-     * projects the footer lists as handed over — so the section reads as this
-     * developer's own record rather than as a generic "our journey" panel.
-     *
-     * TODO(copy): the dates and the founding account come from the brief rather
-     * than from the company. Confirm both before launch.
-     */
-    milestones: [
-      {
-        year: "2011",
-        title: "The Vision",
-        body: "A single conviction: that an island this close to the capital deserved architecture equal to its ambition. The first parcel was bought before there was a road to it.",
-        image: {
-          src: asset("gallery/exterior/reem-eleven-3.webp"),
-          alt: "A tower facade at dusk, lit balconies stepping up against the Abu Dhabi skyline.",
-        },
-      },
-      {
-        year: "2015",
-        title: "Curated Ground",
-        body: "Acquisition became selection. From then on we took only the sites that could be made exceptional, and turned down considerably more than we bought.",
-        image: {
-          src: asset("gallery/exterior/reem-eleven-1.webp"),
-          alt: "An infinity pool on a podium deck, a mature olive at its centre and open sea beyond.",
-        },
-      },
-      {
-        year: "2019",
-        title: "Craft Without Borders",
-        body: "Ateliers in Milan, Copenhagen and Kyoto joined the drawings. The detailing changed first, then the expectations of everyone building beside us.",
-        image: {
-          src: asset("gallery/interior/reem-eleven-int-1.webp"),
-          alt: "An open living and dining room with herringbone floors and full-height glazing to the water.",
-        },
-      },
-      {
-        year: "2023",
-        title: "Three Landmarks",
-        body: "One Reem, Reem Five and Reem Nine handed over in sequence. Together they hold more than nine hundred residences, and no two of them look alike.",
-        image: {
-          src: asset("gallery/exterior/reem-eleven-2.webp"),
-          alt: "A pool terrace with loungers along one edge and the city skyline behind.",
-        },
-      },
-      {
-        year: "2026",
-        title: "Reem Eleven",
-        body: "The eleventh address, and the fullest expression of the ten before it. Delivered furnished, down to the last fitting.",
-        image: {
-          src: asset("gallery/exterior/reem-eleven-4.webp"),
-          alt: "A shaded terrace bar beside the pool, loungers along the water and the sea beyond.",
-        },
-      },
-    ],
-  },
-
-  gallery: {
-    caption: "Gallery",
-    heading: "Inside the tower",
-    /*
-     * Grouped by what is actually in the frame rather than by which folder the
-     * file arrived in: `public/gallery/exterior` holds three exteriors plus the
-     * gym, spa, lobby and cinema, which are interiors of the shared floors.
-     * Filing those four under "Exterior" would mean a visitor pressing Exterior
-     * and being shown a cinema, so they have their own set. Nothing was moved on
-     * disk — only the grouping here differs.
-     */
-    sets: [
-      {
-        id: "exterior",
-        label: "Exterior",
-        items: [
-          {
-            kind: "video",
-            mp4: REEM_VIDEO,
-            poster: REEM_POSTER,
-            title: "The film",
-            alt: "The Reem Eleven reel.",
-          },
-          {
-            kind: "image",
-            src: asset("gallery/exterior/reem-eleven-1.webp"),
-            title: "Pool deck",
-            alt: "The infinity pool on the podium, a mature olive at its centre and the open sea beyond.",
-          },
-          {
-            kind: "image",
-            src: asset("gallery/exterior/reem-eleven-2.webp"),
-            title: "Terrace",
-            alt: "The pool terrace with loungers along one edge and the Abu Dhabi skyline behind.",
-          },
-          {
-            kind: "image",
-            src: asset("gallery/exterior/reem-eleven-3.webp"),
-            title: "Elevation",
-            alt: "The tower's facade at dusk, lit balconies stepping up against the city.",
-          },
-          {
-            kind: "image",
-            src: asset("gallery/exterior/reem-eleven-4.webp"),
-            title: "Terrace bar",
-            alt: "The shaded terrace bar beside the pool, loungers along the water and the sea beyond.",
-          },
-        ],
-      },
-      {
-        id: "interior",
-        label: "Interior",
-        items: [
-          {
-            kind: "image",
-            src: asset("gallery/interior/reem-eleven-int-1.webp"),
-            title: "Living and dining",
-            alt: "An open living and dining room, herringbone floor and full-height glazing to the water.",
-          },
-          {
-            kind: "image",
-            src: asset("gallery/interior/reem-eleven-int-5.webp"),
-            title: "Sitting room",
-            alt: "A sitting room with a green sofa, joinery wall and the sea through the glass.",
-          },
-          {
-            kind: "image",
-            src: asset("gallery/interior/reem-eleven-int-2.webp"),
-            title: "Kitchen",
-            alt: "A dark timber kitchen with a stone island and four stools.",
-          },
-          {
-            kind: "image",
-            src: asset("gallery/interior/reem-eleven-int-6.webp"),
-            title: "Open kitchen",
-            alt: "A pale timber kitchen open to the living space, pendants over the counter.",
-          },
-          {
-            kind: "image",
-            src: asset("gallery/interior/reem-eleven-int-3.webp"),
-            title: "Principal bedroom",
-            alt: "The principal bedroom, upholstered headboard wall and the city lights beyond the glass.",
-          },
-          {
-            kind: "image",
-            src: asset("gallery/interior/reem-eleven-int-7.webp"),
-            title: "Second bedroom",
-            alt: "A second bedroom in pale tones, artwork above the bed and a terrace beyond.",
-          },
-          {
-            kind: "image",
-            src: asset("gallery/interior/reem-eleven-int-4.webp"),
-            title: "Bathroom",
-            alt: "A marble bathroom with a freestanding stone tub and twin lit mirrors.",
-          },
-        ],
-      },
-    ],
-  },
+/** The enquiry section's copy. The same on every property; only the image differs. */
+const CONTACT_COPY: Omit<Contact, "image"> = {
+  caption: "Enquire",
+  headingLines: ["Register", "Your", "Interest"],
+  body: "Get in touch with SAAS Properties to explore our luxury projects and tailored opportunities.",
+  formEyebrow: "Let’s Connect",
+  formTitle: "Begin Your Conversation",
+  formNote:
+    "Share your details and a member of our team will be in touch to assist you with your enquiry.",
+  submitLabel: "Submit",
+  privacyNote:
+    "By sending this request, you agree to our privacy policy. Your details will only be used to respond to your enquiry.",
+  successMessage:
+    "Thank you — your request has been received. We will be in touch shortly.",
+  handoffMessage:
+    "We have opened an email with your details. Send it and we will be in touch shortly.",
+  errorMessage:
+    "Something went wrong sending that. Please try again, or email us directly.",
 };
 
+const DISCLAIMER =
+  "Plans are illustrative and may not be to scale. Areas and layouts are approximate and subject to change.";
+
 /**
- * One gallery frame by title, for the sections that borrow a photograph rather
- * than show the whole set — the amenity cards on the other two designs.
- *
- * By title rather than by index: those cards used to read `gallery.items[3]`,
- * which quietly picked a different picture every time the gallery was reordered
- * and had them illustrating "the pool before work" with a balcony. A title is
- * stable, and a wrong one fails loudly here instead of silently on the page.
+ * A display name broken into at most two lines for the oversized hero title:
+ * "One Reem Island" becomes "One Reem" over "Island".
  */
-export function galleryFrame(title: string): Media & { title: string } {
-  for (const set of PROPERTY.gallery.sets) {
-    const found = set.items.find((item) => item.title === title);
-    if (found) return found;
-  }
-  throw new Error(`galleryFrame: no gallery item titled "${title}"`);
+function displayLinesOf(name: string): string[] {
+  // Visual editing's markers ride on the last line (lib/stega).
+  const { text, markers } = splitMarkers(name);
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines =
+    words.length <= 2
+      ? words
+      : [
+          words.slice(0, Math.ceil(words.length / 2)).join(" "),
+          words.slice(Math.ceil(words.length / 2)).join(" "),
+        ];
+  if (lines.length) lines[lines.length - 1] += markers;
+  return lines;
 }
+
+/**
+ * Any property, from its Sanity record alone.
+ *
+ * Every slot is filled from what the live site publishes. Where the design has a
+ * slot Sanity has no field for, it gets a plain section label rather than
+ * invented copy, and a section with nothing to show is left empty — the page
+ * then leaves it out (see `sectionsOf`).
+ */
+/** A property's plans as scripts/extract-floorplans.py saves them. */
+export interface FloorPlanRecord {
+  source: string;
+  plans: (Omit<
+    FloorPlan,
+    "unitSqm" | "unitSqft" | "balconySqm" | "balconySqft" | "drawing" | "drawingSize"
+  > & {
+    unitSqm?: number;
+    unitSqft?: number;
+    balconySqm?: number;
+    balconySqft?: number;
+    drawing?: string;
+    drawingSize?: number[];
+  })[];
+}
+
+function fromRecord(
+  doc: SanityProperty,
+  floorPlans?: FloorPlanRecord,
+): Property {
+  const cms = fromSanity(doc);
+  const slug = doc.pathname.split("/").filter(Boolean).at(-1) ?? doc._id;
+  const poster =
+    cms.primaryMedia.kind === "video"
+      ? { src: cms.primaryMedia.poster, alt: cms.primaryMedia.alt }
+      : { src: cms.primaryMedia.src, alt: cms.primaryMedia.alt };
+  const overviewImage = cms.overview.image ?? poster;
+
+  const plans: FloorPlan[] = (floorPlans?.plans ?? []).map((plan) => ({
+    label: plan.label,
+    unit: plan.unit,
+    baths: plan.baths,
+    unitSqm: plan.unitSqm ?? null,
+    unitSqft: plan.unitSqft ?? null,
+    balconySqm: plan.balconySqm ?? null,
+    balconySqft: plan.balconySqft ?? null,
+    totalSqm: plan.totalSqm,
+    totalSqft: plan.totalSqft,
+    image: asset(plan.image),
+    drawing: plan.drawing ? asset(plan.drawing) : null,
+    drawingSize:
+      plan.drawingSize?.length === 2 ? [plan.drawingSize[0], plan.drawingSize[1]] : null,
+    paper: plan.paper,
+  }));
+
+  const stats: OverviewStat[] = [];
+  if (cms.overview.units)
+    stats.push({ kind: "count", label: "Units", value: cms.overview.units });
+  if (cms.overview.propertyType)
+    stats.push({
+      kind: "text",
+      label: "Property Type",
+      value: cms.overview.propertyType,
+    });
+  if (cms.overview.bedrooms?.length)
+    stats.push({
+      kind: "list",
+      label: "Bedrooms",
+      values: cms.overview.bedrooms,
+    });
+  // The live site's footer lists the projects that are handed over; for those
+  // that is the fact a buyer wants, in place of a completion date.
+  if (SITE.handedOver.includes(slug))
+    stats.push({ kind: "text", label: "Status", value: "Handed over" });
+  else if (cms.overview.finishDate)
+    stats.push({
+      kind: "text",
+      label: "Completion",
+      value: cms.overview.finishDate,
+    });
+
+  return {
+    sanityId: doc._id,
+    slug,
+    path: `${doc.pathname.replace(/\/$/, "")}/`,
+    eyebrow: cms.overview.propertyType ?? "Residences",
+    name: cms.name,
+    displayLines: displayLinesOf(cms.name),
+    logo: cms.logo ?? "",
+    summary: cms.excerpt.join(" ") || cms.tagline || "",
+    status: "",
+    place: { name: cms.city ?? "UAE", detail: "UAE" },
+    scrollHint: "Scroll to explore",
+    specs: [],
+    travelTimes: [],
+    primaryMedia: cms.primaryMedia,
+    cta: { label: "Book a viewing", targetId: "contact" },
+    overview: {
+      caption: "Overview",
+      // The live hero's headline. The hero here already carries the name, so
+      // the line written to sell the building heads its overview instead.
+      heading: [{ text: cms.tagline ?? cms.name }],
+      body: cms.overview.body.length > 0 ? cms.overview.body : cms.excerpt,
+      image: overviewImage,
+      stats,
+    },
+    features: {
+      caption: "Features",
+      heading: "Amenities",
+      intro: cms.amenities.title ? [cms.amenities.title] : [],
+      image: cms.backdrop ?? overviewImage,
+      items: (() => {
+        const names = cms.amenities.items.map((item) => amenityName(item.name));
+        const art = amenityArt(slug, names, cms.backdrop ?? overviewImage);
+        return cms.amenities.items.map((item, i) => ({ ...item, name: names[i], ...art[i] }));
+      })(),
+    },
+    gallery: {
+      caption: "Gallery",
+      heading: cms.gallery.title ?? "Gallery",
+      sets: cms.gallery.sets,
+    },
+    // Only drawn plans make this section. A property without them has no
+    // floor-plan section (see sectionsOf), and its documents move to the
+    // overview.
+    floorPlans: {
+      caption: "Floor Plans",
+      heading: "Layouts",
+      intro:
+        "Choose a layout to see its plan and its areas, or take the full set away with you.",
+      plans,
+      downloads: cms.downloads,
+      disclaimer: DISCLAIMER,
+    },
+    location: {
+      caption: "Location",
+      kicker: cms.location.kicker ?? `${cms.name} Location`,
+      heading: cms.location.title ?? cms.name,
+      body: cms.location.body ?? "",
+      mapEmbedUrl: cms.location.mapEmbedUrl ?? "",
+      mapLinkUrl:
+        cms.location.map?.linkUrl ??
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cms.name)}`,
+      coordinates: cms.location.map?.coordinates ?? "",
+      highlights: cms.location.highlights,
+    },
+    contact: {
+      ...CONTACT_COPY,
+      image: cms.contactImage ?? cms.backdrop ?? overviewImage,
+    },
+  };
+}
+
+/**
+ * Reem Eleven's page was designed before the rest, and its copy was written for
+ * it. That copy stays on top of the Sanity record; everything Sanity publishes
+ * (media, body copy, facts, amenities, gallery, map, documents) still comes from
+ * there.
+ */
+function reemEleven(base: Property): Property {
+  return {
+    ...base,
+    eyebrow: "Residential Tower",
+    logo: base.logo || asset("reem-eleven-logo.webp"),
+    summary:
+      "A luxury residential tower at the heart of Reem Island — furnished studios through three-bedroom homes, with resort-style amenities and lavish living spaces.",
+    status: "Now selling",
+    place: { name: "Reem Island", detail: "Abu Dhabi, UAE" },
+    specs: [
+      { label: "Homes", value: "Studio – 3 bed" },
+      { label: "Furnishing", value: "Fully furnished" },
+      { label: "Amenities", value: "Resort-style" },
+      // No price invented here — a wrong figure on a property page is worse
+      // than no figure.
+      { label: "Guide price", value: "On request" },
+    ],
+    // TODO(copy): unverified placeholders — confirm against the real drive
+    // times before this is shown to a client.
+    travelTimes: [
+      { label: "Corniche", value: "12 min" },
+      { label: "Airport", value: "25 min" },
+      { label: "Yas Island", value: "20 min" },
+    ],
+    overview: {
+      ...base.overview,
+      heading: [
+        { text: "furnished living" },
+        { text: "at the heart of", italic: true },
+        { text: "reem island" },
+      ],
+      stats: [
+        ...base.overview.stats,
+        // Reuses `status` rather than inventing another figure — a buyer
+        // scanning this block wants to know whether they can still buy.
+        { kind: "text", label: "Availability", value: "Now selling" },
+      ],
+    },
+    features: {
+      ...base.features,
+      heading: "Everything on site",
+      intro: [
+        "Reem Eleven is built around the parts of a day that happen outside the apartment — the pool before work, the gym at dusk, the parcel waiting at the desk.",
+        "Every amenity below is inside the building, so none of it depends on leaving.",
+      ],
+      image: {
+        // TODO(asset): frame from the reel, standing in until photography lands.
+        src: asset("reem-features-bg.webp"),
+        alt: "The tower's facade above the pool terrace, the sea beyond.",
+      },
+    },
+    gallery: { ...base.gallery, heading: "Inside the tower" },
+    location: {
+      ...base.location,
+      kicker: "Reem Eleven Location",
+      mapLinkUrl: "https://maps.app.goo.gl/dFatwnmyHQSMvTvv7",
+    },
+    floorPlans: {
+      ...base.floorPlans,
+      intro:
+        "Every home is delivered furnished. Choose a layout to see its plan and its areas, or take the full set away with you.",
+    },
+  };
+}
+
+/** Per-property copy written for this site, keyed by slug. */
+const LOCAL: Record<string, (base: Property) => Property> = {
+  "reem-eleven": reemEleven,
+};
+
+/** Short words a title leaves in lower case, unless one starts it. */
+const MINOR_WORDS = new Set(["a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with"]);
+
+/**
+ * An amenity's name as typed in the Studio, in one consistent title case:
+ * "Rooftop pool with relaxation area" and "Parking With Personal Storage
+ * Spaces" become "Rooftop Pool with Relaxation Area" and "Parking with
+ * Personal Storage Spaces". Only a word's first letter is changed, so
+ * acronyms and names keep their own capitals (EV, CCTV, VLED, Bonvoy™).
+ */
+export function amenityName(name: string): string {
+  // Visual editing's markers go back on the end (lib/stega).
+  const { text, markers } = splitMarkers(name);
+  return text
+    .replace(/\bChildrens[’']/g, "Children’s")
+    .trim()
+    .split(/\s+/)
+    .map((word, i) => {
+      const lower = word.toLowerCase();
+      if (i > 0 && MINOR_WORDS.has(lower)) return lower;
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(" ") + markers;
+}
+
+/** A property's page data: its Sanity record, plus any copy written for it here. */
+export function buildProperty(
+  doc: SanityProperty,
+  floorPlans?: FloorPlanRecord,
+): Property {
+  const base = fromRecord(doc, floorPlans);
+  return LOCAL[base.slug]?.(base) ?? base;
+}
+
+/**
+ * The sections a property has something to show in. The page renders only
+ * these, and the project bar lists only these, so a property with no floor
+ * plans has neither an empty section nor a link to one.
+ */
+export function sectionsOf(property: Property) {
+  const { overview, features, gallery, floorPlans, location } = property;
+  return {
+    stats: overview.stats.length > 0,
+    features: features.items.length > 0,
+    gallery: gallery.sets.length > 0,
+    // Drawn plans only. Documents alone don't make the section: they are
+    // offered in the overview instead.
+    floorPlans: floorPlans.plans.length > 0,
+    location: location.mapEmbedUrl.length > 0,
+  };
+}
+
+/** The project bar's links, for the sections this property has. */
+export function propertyNav(
+  property: Property,
+): { label: string; id: string }[] {
+  const has = sectionsOf(property);
+  return [
+    { label: "Overview", id: "overview" },
+    ...(has.features ? [{ label: "Features", id: "features" }] : []),
+    ...(has.gallery ? [{ label: "Gallery", id: "gallery" }] : []),
+    ...(has.floorPlans
+      ? [
+          { label: "Floor Plans", id: "floor-plan" },
+        ]
+      : []),
+    ...(has.location ? [{ label: "Location", id: "location" }] : []),
+  ];
+}
+
+/**
+ * The company's history, shown on the home page. Written alongside Reem
+ * Eleven's page, so it lives here rather than in Sanity.
+ */
+export const TIMELINE: Timeline = {
+  caption: "Legacy",
+  heading: "Fifteen years on one island",
+  intro:
+    "Reem Eleven is not a first attempt. It is what a decade and a half of building on Reem Island has taught us, gathered into a single tower.",
+  /*
+   * The years and the three named towers are the real portfolio — the same
+   * projects the footer lists as handed over — so the section reads as this
+   * developer's own record rather than as a generic "our journey" panel.
+   *
+   * TODO(copy): the dates and the founding account come from the brief rather
+   * than from the company. Confirm both before launch.
+   */
+  milestones: [
+    {
+      year: "2011",
+      title: "The Vision",
+      body: "A single conviction: that an island this close to the capital deserved architecture equal to its ambition. The first parcel was bought before there was a road to it.",
+      image: {
+        src: asset("gallery/exterior/reem-eleven-3.webp"),
+        alt: "A tower facade at dusk, lit balconies stepping up against the Abu Dhabi skyline.",
+      },
+    },
+    {
+      year: "2015",
+      title: "Curated Ground",
+      body: "Acquisition became selection. From then on we took only the sites that could be made exceptional, and turned down considerably more than we bought.",
+      image: {
+        src: asset("gallery/exterior/reem-eleven-1.webp"),
+        alt: "An infinity pool on a podium deck, a mature olive at its centre and open sea beyond.",
+      },
+    },
+    {
+      year: "2019",
+      title: "Craft Without Borders",
+      body: "Ateliers in Milan, Copenhagen and Kyoto joined the drawings. The detailing changed first, then the expectations of everyone building beside us.",
+      image: {
+        src: asset("gallery/interior/reem-eleven-int-1.webp"),
+        alt: "An open living and dining room with herringbone floors and full-height glazing to the water.",
+      },
+    },
+    {
+      year: "2023",
+      title: "Three Landmarks",
+      body: "One Reem, Reem Five and Reem Nine handed over in sequence. Together they hold more than nine hundred residences, and no two of them look alike.",
+      image: {
+        src: asset("gallery/exterior/reem-eleven-2.webp"),
+        alt: "A pool terrace with loungers along one edge and the city skyline behind.",
+      },
+    },
+    {
+      year: "2026",
+      title: "Reem Eleven",
+      body: "The eleventh address, and the fullest expression of the ten before it. Delivered furnished, down to the last fitting.",
+      image: {
+        src: asset("gallery/exterior/reem-eleven-4.webp"),
+        alt: "A shaded terrace bar beside the pool, loungers along the water and the sea beyond.",
+      },
+    },
+  ],
+};

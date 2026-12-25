@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROPERTY } from "../../lib/property";
+import { useProperty } from "../../lib/property-context";
 import { FeatureGlyph } from "../FeatureGlyph";
 import { useMotionDisabled } from "../../lib/motion";
 import "./styles.css";
@@ -10,9 +10,9 @@ import "../map-frame.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const { location } = PROPERTY;
-
 export function Location() {
+  const property = useProperty();
+  const { location } = property;
   const root = useRef<HTMLElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useMotionDisabled();
@@ -145,7 +145,7 @@ export function Location() {
               {mapMounted && (
                 <iframe
                   src={location.mapEmbedUrl}
-                  title={`Map of ${PROPERTY.name}, ${PROPERTY.place.name}`}
+                  title={`Map of ${property.name}, ${property.place.name}`}
                   className="absolute inset-0 h-full w-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -169,7 +169,7 @@ export function Location() {
                 className="loc-map-open group absolute inset-0 z-10 block focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-[-2px] focus-visible:outline-champagne"
               >
                 <span className="sr-only">
-                  Open the location of {PROPERTY.name} in Google Maps, in a new
+                  Open the location of {property.name} in Google Maps, in a new
                   tab
                 </span>
 
@@ -232,7 +232,10 @@ export function Location() {
               className="loc-hide mt-5 text-base leading-relaxed tracking-[0.02em] text-muted"
             >
               <span className="text-[1.125rem] text-text">
-                {location.heading}.
+                {/* Sanity titles sometimes end in their own full stop. */}
+                {/[.!?…]$/.test(location.heading)
+                  ? location.heading
+                  : `${location.heading}.`}
               </span>{" "}
               {location.body}
             </p>

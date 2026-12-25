@@ -1,0 +1,161 @@
+{
+  "_id": "b5ce252a-4c06-4698-9700-9a361fb7fe89",
+  "_updatedAt": "2025-11-17T08:29:43Z",
+  "amenities": {
+    "eyebrow": "REEM EIGHT AMENITIES",
+    "items": [
+      {
+        "name": "Gym With a Panoramic View"
+      },
+      {
+        "name": "Infinity Pool"
+      },
+      {
+        "name": "Direct Access to The Beach"
+      },
+      {
+        "name": "24/7 Concierge"
+      },
+      {
+        "name": "Parking With Personal Storage Spaces"
+      },
+      {
+        "name": "Common Leisure Spaces"
+      },
+      {
+        "name": "Smart Systems"
+      },
+      {
+        "name": "EV Charging"
+      },
+      {
+        "name": "Sauna and Steam Room"
+      }
+    ],
+    "title": "Just some of the highlights which await residents..."
+  },
+  "city": "Abu Dhabi",
+  "excerpt": [
+    "A modern oasis, where excellent access to Abu Dhabi's urban lifestyle meets the calm and serenity found in a waterfront location. Reem Eight exceeds design expectations, offering a tasteful approach to serene luxury."
+  ],
+  "gallery": {
+    "eyebrow": "REEM EIGHT GALLERY",
+    "groups": [
+      {
+        "items": [
+          {
+            "alt": "Reem Eight Exterior 1",
+            "ref": "image-c4e00f89d957258fce99cbf432460251bc0ec7ee-1920x1152-jpg"
+          },
+          {
+            "alt": "Reem Eight Exterior 2",
+            "ref": "image-98df3194eeb2209486b3851c71fa021731ae4aec-1920x1080-jpg"
+          },
+          {
+            "alt": "Reem Eight Exterior 3",
+            "ref": "image-6b1ebd067e3987237bed41be7b2f13c2a6a4e45b-6000x3750-jpg"
+          },
+          {
+            "alt": "Reem Eight Exterior 4",
+            "ref": "image-51be929d5d3074534e3672bac15e662a5fbaac45-1920x1920-jpg"
+          },
+          {
+            "alt": "Reem Eight Exterior 5",
+            "ref": "image-2f458a90f6d8fe7e20b8eda083fe55de4a2b04b5-1920x1080-jpg"
+          }
+        ],
+        "title": "Exterior"
+      },
+      {
+        "items": [
+          {
+            "alt": "Reem Eight Interior 1",
+            "ref": "image-cd52eb0ef38c619942b75516f844e2970b9f63e5-1920x1159-jpg"
+          },
+          {
+            "alt": "Reem Eight Interior 2",
+            "ref": "image-c6a49179fd3514d5dee3cb9b18c08002ad98c307-1920x1280-jpg"
+          },
+          {
+            "alt": "Reem Eight Interior 3",
+            "ref": "image-776c64798318a490296f220700b992fe88202a99-1920x1440-jpg"
+          }
+        ],
+        "title": "Interior"
+      }
+    ],
+    "title": "Timeless interiors and beautiful vistas"
+  },
+  "hero": {
+    "background": {
+      "alt": "Reem Eight Hero",
+      "ref": "image-6b1ebd067e3987237bed41be7b2f13c2a6a4e45b-6000x3750-jpg"
+    },
+    "enableVideo": true,
+    "logo": {
+      "alt": "Reem Eight logo",
+      "ref": "image-09af1df0555799c721afeff5b8677c7bc84ebc69-624x117-png"
+    },
+    "title": "A Haven of Modern Living",
+    "video": "file-6d094e752bf0ce83435eddac29a3b8803bdb9088-mp4",
+    "videoSourceType": "upload"
+  },
+  "interestForm": {
+    "background": {
+      "alt": "Reem Eight form",
+      "ref": "image-e7ed92875b469bef9e2a9e65a12ac9ea18c36542-1600x800-webp"
+    }
+  },
+  "location": {
+    "body": "Reem Eight is located at the heart of Reem Island and is just fifteen minutes from Downtown Abu Dhabi. The position of the development ensures a peaceful waterfront setting but without compromising on all the amenities expected for today's modern living from retail and entertainment to education and well-being, all is just a short journey from your front door.",
+    "eyebrow": "REEM EIGHT LOCATION",
+    "landmarks": [
+      {
+        "minutes": 5,
+        "name": "Health & Wellness Centers"
+      },
+      {
+        "minutes": 7,
+        "name": "Entertainment Zones"
+      },
+      {
+        "minutes": 4,
+        "name": "Shopping Destinations"
+      },
+      {
+        "minutes": 5,
+        "name": "Educational Institutes"
+      },
+      {
+        "minutes": 20,
+        "name": "Zayed International Airport"
+      },
+      {
+        "minutes": 6,
+        "name": "Leisure Activities"
+      }
+    ],
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3630.6324883698994!2d54.40661257606279!3d24.498187478167488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e674d0f97732b%3A0x7dcbcb7fc1eed40a!2sReem%20Eight%20by%20SAAS!5e0!3m2!1sen!2sae!4v1756215286293!5m2!1sen!2sae",
+    "title": "Accessible Serenity"
+  },
+  "overview": {
+    "bedrooms": "Studio, 1, 2, 3, 4",
+    "body": [
+      "Reem Eight's waterfront position and modern façade offers a striking combination for those looking to find a haven of serenity and peace at the end of the working day without extensive travel. Whilst offering excellent connectivity to an abundance of amenities, Reem Eight's 54 homes have been designed to provide sanctuaries of tranquility to their residents.\n\nFrom studios to four-bedroom duplexes, each apartment is crafted to maximize natural light and embrace its waterfront setting. An elegant, neutral palette flows throughout, creating a luxurious ambiance from the kitchen and bathrooms to the bedrooms and living spaces."
+    ],
+    "documents": null,
+    "eyebrow": "REEM EIGHT OVERVIEW",
+    "finishDate": null,
+    "image": {
+      "alt": "Reem Eight Overview",
+      "ref": "image-07b995ed3fb16b5600c488cbfbb7f97ef3b1f395-4800x6000-jpg"
+    },
+    "propertyType": "Apartments",
+    "title": "Reem Eight",
+    "units": 54
+  },
+  "pathname": "/properties/abu-dhabi/reem-eight",
+  "seoDescription": "Discover serene waterfront living at Reem Eight. Studio to 4BR homes on Reem Island, just 15 mins from Downtown Abu Dhabi. Modern, light-filled residences.",
+  "seoTitle": "Waterfront Luxury Apartments for Sales at Reem Eight, Reem Island Abu Dhabi",
+  "title": "Reem Eight"
+}

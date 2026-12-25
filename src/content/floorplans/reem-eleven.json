@@ -1,0 +1,157 @@
+{
+  "source": "file-026d1e1f0c7a0cc6b9f3a735457c42d92c22ff53-pdf",
+  "plans": [
+    {
+      "label": "Studio",
+      "baths": 1,
+      "unit": "06",
+      "totalSqm": 41.31,
+      "totalSqft": 444.66,
+      "unitSqm": 35.19,
+      "unitSqft": 378.78,
+      "balconySqm": 6.12,
+      "balconySqft": 65.88,
+      "image": "floorplans/reem-eleven/reem-eleven-01.webp",
+      "paper": "#c6c5c1",
+      "drawing": "floorplans/reem-eleven/reem-eleven-01-plan.webp",
+      "drawingSize": [
+        776,
+        1847
+      ],
+      "page": 2
+    },
+    {
+      "label": "1 Bedroom",
+      "baths": 2,
+      "unit": "03",
+      "totalSqm": 79.52,
+      "totalSqft": 855.95,
+      "unitSqm": 64.0,
+      "unitSqft": 688.89,
+      "balconySqm": 15.52,
+      "balconySqft": 167.06,
+      "image": "floorplans/reem-eleven/reem-eleven-02.webp",
+      "paper": "#c6c5c1",
+      "drawing": "floorplans/reem-eleven/reem-eleven-02-plan.webp",
+      "drawingSize": [
+        1175,
+        1372
+      ],
+      "page": 3
+    },
+    {
+      "label": "2 Bedroom",
+      "baths": 3,
+      "unit": "04",
+      "totalSqm": 109.05,
+      "totalSqft": 1173.8,
+      "unitSqm": 91.28,
+      "unitSqft": 982.53,
+      "balconySqm": 17.77,
+      "balconySqft": 191.27,
+      "image": "floorplans/reem-eleven/reem-eleven-03.webp",
+      "paper": "#c6c5c1",
+      "drawing": "floorplans/reem-eleven/reem-eleven-03-plan.webp",
+      "drawingSize": [
+        1258,
+        1414
+      ],
+      "page": 4
+    },
+    {
+      "label": "2 Bedroom",
+      "baths": 3,
+      "unit": "07",
+      "totalSqm": 119.08,
+      "totalSqft": 1281.74,
+      "unitSqm": 96.65,
+      "unitSqft": 1040.31,
+      "balconySqm": 22.43,
+      "balconySqft": 241.43,
+      "image": "floorplans/reem-eleven/reem-eleven-05.webp",
+      "paper": "#c6c5c1",
+      "drawing": "floorplans/reem-eleven/reem-eleven-05-plan.webp",
+      "drawingSize": [
+        950,
+        1512
+      ],
+      "page": 6
+    },
+    {
+      "label": "2 Bedroom",
+      "baths": 3,
+      "unit": "05",
+      "totalSqm": 139.71,
+      "totalSqft": 1503.83,
+      "unitSqm": 112.05,
+      "unitSqft": 1206.1,
+      "balconySqm": 27.66,
+      "balconySqft": 297.73,
+      "image": "floorplans/reem-eleven/reem-eleven-04.webp",
+      "paper": "#c6c5c1",
+      "drawing": "floorplans/reem-eleven/reem-eleven-04-plan.webp",
+      "drawingSize": [
+        1211,
+        1093
+      ],
+      "page": 5
+    },
+    {
+      "label": "3 Bedroom",
+      "baths": 4,
+      "unit": "02",
+      "totalSqm": 179.33,
+      "totalSqft": 1930.28,
+      "unitSqm": 145.11,
+      "unitSqft": 1564.94,
+      "balconySqm": 34.22,
+      "balconySqft": 368.34,
+      "image": "floorplans/reem-eleven/reem-eleven-07.webp",
+      "paper": "#c6c5c1",
+      "drawing": "floorplans/reem-eleven/reem-eleven-07-plan.webp",
+      "drawingSize": [
+        1231,
+        1078
+      ],
+      "page": 8
+    },
+    {
+      "label": "3 Bedroom",
+      "baths": 4,
+      "unit": "01",
+      "totalSqm": 202.57,
+      "totalSqft": 2180.41,
+      "unitSqm": 165.76,
+      "unitSqft": 1784.19,
+      "balconySqm": 36.81,
+      "balconySqft": 396.22,
+      "image": "floorplans/reem-eleven/reem-eleven-06.webp",
+      "paper": "#c6c5c1",
+      "drawing": "floorplans/reem-eleven/reem-eleven-06-plan.webp",
+      "drawingSize": [
+        1230,
+        1016
+      ],
+      "page": 7
+    },
+    {
+      "label": "3 Bedroom",
+      "baths": 4,
+      "unit": "08",
+      "totalSqm": 254.96,
+      "totalSqft": 2744.33,
+      "unitSqm": 208.23,
+      "unitSqft": 2241.34,
+      "balconySqm": 46.73,
+      "balconySqft": 503.99,
+      "image": "floorplans/reem-eleven/reem-eleven-08.webp",
+      "paper": "#c6c5c1",
+      "drawing": "floorplans/reem-eleven/reem-eleven-08-plan.webp",
+      "drawingSize": [
+        1284,
+        802
+      ],
+      "page": 9
+    }
+  ]
+}

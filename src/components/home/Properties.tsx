@@ -2,20 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { ROUTES } from '../../lib/routes'
-import { COMPANY, type PropertyItem } from '../../lib/company'
+import { useCompany, usePortfolio, type PropertyItem } from '../../lib/company'
 import { useMotionDisabled } from '../../lib/motion'
 import { Link } from '../Link'
 import { ProjectImage } from '../ProjectImage'
 import { useSectionReveal } from '../../lib/useSectionReveal'
 import './styles.css'
 import './properties.css'
-
-const { properties } = COMPANY
-
-/** Flat, in group order — the plates are one row, the groups only label them. */
-const ALL: { item: PropertyItem; place: string }[] = properties.groups.flatMap((group) =>
-  group.items.map((item) => ({ item, place: group.place })),
-)
 
 /** How far the photograph drifts inside its frame across the rail, in percent. */
 const DRIFT = 5
@@ -79,6 +72,9 @@ function Plate({ item, place, index }: { item: PropertyItem; place: string; inde
 }
 
 export function Properties() {
+  const { properties } = useCompany()
+  /** Flat, in group order — the plates are one row, the groups only label them. */
+  const all = usePortfolio()
   const root = useRef<HTMLElement>(null)
   const rail = useRef<HTMLUListElement>(null)
   const fill = useRef<HTMLSpanElement>(null)
@@ -190,7 +186,7 @@ export function Properties() {
       el.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
     }
-  }, [reducedMotion])
+  }, [reducedMotion, all])
 
   // --- Rail: mouse drag --------------------------------------------------
   // Mouse only. Touch and trackpads already scroll the rail natively, and
@@ -330,10 +326,10 @@ export function Properties() {
         // Focusable so the arrow keys scroll it; labelled so a screen reader
         // announces what it has landed on.
         tabIndex={0}
-        aria-label={`${ALL.length} projects`}
+        aria-label={`${all.length} projects`}
       >
-        {ALL.map(({ item, place }, index) => (
-          <Plate key={item.name} item={item} place={place} index={index} />
+        {all.map(({ item, place }, index) => (
+          <Plate key={item.id} item={item} place={place} index={index} />
         ))}
       </ul>
 

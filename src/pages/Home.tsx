@@ -3,7 +3,7 @@ import { PageShell } from '../components/PageShell'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { ScrollStory } from '../components/scroll-story'
 import { HOME_NAV } from '../lib/content'
-import { COMPANY } from '../lib/company'
+import { useCompany } from '../lib/company'
 import { ROUTES } from '../lib/routes'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -22,11 +22,12 @@ const HomeBelowFold = lazy(() => import('../components/HomeBelowFold'))
  */
 export default function Home() {
   useDocumentTitle('SAAS Properties — Luxury Residences in Abu Dhabi & Dubai')
+  const { hero } = useCompany()
 
   return (
     <PageShell
       navLinks={HOME_NAV}
-      hero={<ScrollStory content={COMPANY.hero} />}
+      hero={<ScrollStory content={hero} />}
       belowFold={<HomeBelowFold />}
       floating={<WhatsAppButton />}
       // Contact Us now leads to its own page, as it does from Our Projects,

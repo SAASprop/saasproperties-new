@@ -1,13 +1,11 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
-import { CONTACT_PAGE } from '../../lib/contact-page'
+import { useContactDetails } from '../../lib/contact-page'
 import { useSectionReveal } from '../../lib/useSectionReveal'
 import { ContactForm } from './ContactForm'
 import { FormPanel } from '../forms/PanelParts'
 import { Hours } from './Hours'
 import './styles.css'
-
-const { contact } = CONTACT_PAGE
 
 /**
  * Reach out to us: the ways in, and the form.
@@ -22,6 +20,7 @@ const { contact } = CONTACT_PAGE
  * does on the other pages.
  */
 export function ContactSection() {
+  const contact = useContactDetails()
   const root = useRef<HTMLElement>(null)
 
   useSectionReveal(root, (section) => {
@@ -65,8 +64,8 @@ export function ContactSection() {
               <div className="cp-sheet-row">
                 <dt className="cp-sheet-label">Email</dt>
                 <dd className="cp-sheet-value">
-                  <a href={`mailto:${contact.email}`} className="cp-bigline font-display">
-                    {contact.email}
+                  <a href={`mailto:${contact.email.address}`} className="cp-bigline font-display">
+                    {contact.email.display}
                   </a>
                 </dd>
               </div>

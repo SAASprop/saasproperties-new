@@ -1,10 +1,12 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { PROPERTY } from "../../lib/property";
-import { BRAND } from "../../lib/content";
+import { useOptionalProperty } from "../../lib/property-context";
+import { DEFAULT_PROPERTY } from "../../lib/properties";
+import { projectNameFor } from "../../lib/lead";
+import { BRAND, phoneLineOf, usePhoneLine } from "../../lib/content";
 import { SocialGlyph } from "./SocialGlyph";
 import { useMotionDisabled } from "../../lib/motion";
 
@@ -14,23 +16,23 @@ import { FormPanel } from "../forms/PanelParts";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const { contact } = PROPERTY;
 
 /**
- * Everything in the "reach us" row.
+ * Everything in the "reach us" row. The number is in labels only (the buttons
+ * are icons), so it is the plain one, without visual editing's markers.
  */
-const CONTACT_CHANNELS = [
+const channelsFor = (phone: ReturnType<typeof phoneLineOf>) => [
   {
-    label: `Call ${BRAND.phone.display}`,
-    aria: `Call ${BRAND.name} on ${BRAND.phone.display}`,
-    href: `tel:+${BRAND.phone.e164}`,
+    label: `Call ${phone.spoken}`,
+    aria: `Call ${BRAND.name} on ${phone.spoken}`,
+    href: `tel:+${phone.e164}`,
     icon: "phone" as const,
     newTab: false,
   },
   {
     label: "WhatsApp",
     aria: `Message ${BRAND.name} on WhatsApp`,
-    href: `https://wa.me/${BRAND.phone.e164}`,
+    href: `https://wa.me/${phone.whatsapp}`,
     icon: "whatsapp" as const,
     newTab: true,
   },
@@ -49,10 +51,20 @@ export function Contact({
    * told apart. The property page leaves it at the default; the home page
    * passes its own.
    */
-  source = PROPERTY.name,
+  source,
 }: {
   source?: string
 } = {}) {
+  // Outside a property page (the home page) it shows Reem Eleven's, as it
+  // always has.
+  const onPropertyPage = useOptionalProperty();
+  const phone = usePhoneLine();
+  const channels = useMemo(() => channelsFor(phone), [phone]);
+  const property = onPropertyPage ?? DEFAULT_PROPERTY;
+  // Salesforce files a lead under its project. The home page's form is about
+  // no one property, so it sends none, as the live site's does.
+  const projectName = onPropertyPage ? projectNameFor(onPropertyPage.slug) : "";
+  const { contact } = property;
   const root = useRef<HTMLElement>(null);
 
   const reducedMotion = useMotionDisabled();
@@ -229,7 +241,7 @@ export function Contact({
               </a>
 
               <p className="mt-2 text-[11px] uppercase tracking-[0.25em] text-muted">
-                {PROPERTY.place.name} · {PROPERTY.place.detail}
+                {property.place.name} · {property.place.detail}
               </p>
             </div>
 
@@ -237,8 +249,8 @@ export function Contact({
               data-anim="element"
               className="ct-hide mt-9 flex list-none flex-wrap gap-3 p-0"
             >
-              {CONTACT_CHANNELS.map((channel) => (
-                <li key={channel.label}>
+              {channels.map((channel) => (
+                <li key={channel.icon}>
                   <a
                     href={channel.href}
                     {...(channel.newTab
@@ -270,7 +282,11 @@ export function Contact({
                 ground to be read on — the same panel the Contact Us form
                 sits in. */}
             <FormPanel>
-              <InterestForm source={source} />
+              <InterestForm
+                source={source ?? property.name}
+                property={property}
+                projectName={projectName}
+              />
             </FormPanel>
           </div>
         </div>

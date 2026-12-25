@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { BRAND, FOOTER } from "../lib/content";
+import { useFooter } from "../lib/content";
 import { useMotionDisabled } from "../lib/motion";
 import { SaasLogo } from "./SaasLogo";
 import { Link } from "./Link";
 
 /** Rise-and-fade, staggered by band so the footer arrives in reading order. */
-const BANDS = [0, 0.08, 0.16, 0.24];
+const BANDS = [0, 0.08, 0.16];
 
 /**
  * One footer row.
@@ -67,6 +67,7 @@ function FooterLink({ label, href }: { label: string; href: string | null }) {
 
 export function ContactFooter() {
   const motionOff = useMotionDisabled();
+  const FOOTER = useFooter();
 
   /**
    * Bands arrive in sequence so the page's last screen has some life in it.
@@ -91,47 +92,12 @@ export function ContactFooter() {
 
   return (
     <footer className="border-t border-stroke bg-bg">
-      <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-[3.75rem] md:py-28">
-        {/* Band 1 — the invitation, and the address to take it up on. */}
+      <div className="mx-auto max-w-[1600px] px-5 py-16 md:px-[3.75rem] md:py-24">
+        {/* Band 1 — the live footer's headed groups: the enquiry routes and
+            the handed-over projects. */}
         <motion.div
-          className="grid gap-10 lg:grid-cols-12 lg:gap-8"
+          className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4"
           {...band(0)}
-        >
-          <div className="lg:col-span-7">
-            <p className="eyebrow">{FOOTER.eyebrow}</p>
-            <h2 className="mt-4 font-display text-3xl italic leading-[1.1] text-text sm:text-5xl">
-              {FOOTER.heading}
-            </h2>
-            <a
-              href={`mailto:${BRAND.email}`}
-              className="mt-7 inline-block break-all font-display text-xl italic text-text underline-offset-[6px] transition-colors duration-300 hover:text-champagne hover:underline sm:text-3xl"
-            >
-              {BRAND.email}
-            </a>
-          </div>
-
-          {/* The number, given the weight of a figure rather than of a link —
-              it is the fastest route to a person on the whole page. */}
-          <div className="lg:col-span-4 lg:col-start-9 lg:text-right">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-muted">
-              Sales
-            </p>
-            <a
-              href={FOOTER.salesPhone.href}
-              className="mt-3 inline-block font-display text-4xl not-italic tracking-[-0.01em] text-text transition-colors duration-300 hover:text-champagne sm:text-5xl"
-            >
-              {FOOTER.salesPhone.display}
-            </a>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted lg:ml-auto">
-              {BRAND.tagline}
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Band 2 — the four columns of enquiry routes. */}
-        <motion.div
-          className="mt-16 grid gap-x-8 gap-y-12 border-t border-stroke pt-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4"
-          {...band(1)}
         >
           {FOOTER.columns.map((column) => (
             <div key={column.title}>
@@ -140,46 +106,39 @@ export function ContactFooter() {
               </h3>
               <ul className="mt-5 flex list-none flex-col gap-3 p-0">
                 {column.links.map((link) => (
-                  <FooterLink key={link.label} label={link.label} href={link.href} />
+                  <FooterLink key={link.label + link.href} label={link.label} href={link.href} />
                 ))}
               </ul>
             </div>
           ))}
         </motion.div>
 
-        {/* Band 3 — the site's own short run of links, on one line. */}
+        {/* Band 2 — the site's own short run of links, on one line. */}
         <motion.nav
           className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-t border-stroke pt-10"
           aria-label="Site"
-          {...band(2)}
+          {...band(1)}
         >
-          {FOOTER.primary.map((link) =>
-            link.href ? (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-[11px] uppercase tracking-[0.22em] text-text transition-colors duration-300 hover:text-champagne"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <span
-                key={link.label}
-                className="text-[11px] uppercase tracking-[0.22em] text-muted"
-              >
-                {link.label}
-              </span>
-            ),
-          )}
+          {/* Through Link: a route changes page in place, with the base path
+              added; a full URL (Leasing, the logo pack) opens a new tab. */}
+          {FOOTER.primary.map((link) => (
+            <Link
+              key={link.label}
+              to={link.href}
+              className="text-[11px] uppercase tracking-[0.22em] text-text transition-colors duration-300 hover:text-champagne"
+            >
+              {link.label}
+            </Link>
+          ))}
         </motion.nav>
 
-        {/* Band 4 — the mark, the small print, and the way back up. */}
+        {/* Band 3 — the mark, the small print, and the way back up. */}
         <motion.div
           className="mt-12 flex flex-col gap-6 border-t border-stroke pt-8 lg:flex-row lg:items-center lg:justify-between"
-          {...band(3)}
+          {...band(2)}
         >
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-            <SaasLogo className="h-7 w-auto shrink-0 text-text" aria-hidden="true" />
+            <SaasLogo className="h-7 w-auto shrink-0 self-start text-text sm:self-auto" aria-hidden="true" />
 
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tracking-[0.08em] text-muted">
               <span>{FOOTER.copyright}</span>
@@ -188,16 +147,9 @@ export function ContactFooter() {
                   <span aria-hidden="true" className="text-stroke">
                     |
                   </span>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      className="transition-colors duration-300 hover:text-text"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    item.label
-                  )}
+                  <Link to={item.href} className="transition-colors duration-300 hover:text-text">
+                    {item.label}
+                  </Link>
                 </span>
               ))}
             </p>

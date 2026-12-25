@@ -1,18 +1,29 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { Download } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
-import { PROPERTY } from '../../lib/property'
+import { useProperty } from '../../lib/property-context'
 import { useMotionDisabled } from '../../lib/motion'
+import { sectionsOf } from '../../lib/property'
+import { DocumentGate, type GatedDocument } from '../DocumentGate'
+import { Marked } from '../Marked'
 import './styles.css'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
-const { overview } = PROPERTY
 
 
 export function Overview() {
+  const property = useProperty()
+  const { overview } = property
   const root = useRef<HTMLElement>(null)
+  // A property with no floor plans or unit table has no section for its
+  // documents, so they are offered here, where the live site has them.
+  const documents = sectionsOf(property).floorPlans
+    ? []
+    : property.floorPlans.downloads.filter((doc): doc is typeof doc & { url: string } => Boolean(doc.url))
+  const [gated, setGated] = useState<GatedDocument | null>(null)
   const reducedMotion = useMotionDisabled()
 
   useLayoutEffect(() => {
@@ -94,6 +105,8 @@ export function Overview() {
           type: 'lines',
           linesClass: 'ov-line',
           mask: 'lines',
+          // Visual editing's markers (components/Marked): kept whole.
+          ignore: '[data-stega]',
         })
         gsap.from(split.lines, {
           yPercent: 100,
@@ -129,12 +142,16 @@ export function Overview() {
               {overview.caption}
             </p>
             <h2
+              // Keyed by its text: SplitText moves these spans into line
+              // wrappers, so new text (the Studio's live preview) gets a fresh
+              // heading rather than React removing spans that have moved.
+              key={overview.heading.map((part) => part.text).join('|')}
               data-anim="split"
               className="ov-hide mt-6 font-display text-3xl uppercase leading-[1.15] tracking-[-0.02em] text-text sm:text-4xl lg:mt-10 lg:text-[2.75rem]"
             >
               {overview.heading.map((part) => (
                 <span key={part.text} className={part.italic ? 'italic' : 'not-italic'}>
-                  {part.text}{' '}
+                  <Marked value={part.text} />{' '}
                 </span>
               ))}
             </h2>
@@ -152,6 +169,22 @@ export function Overview() {
                   {paragraph}
                 </p>
               ))}
+
+              {documents.length > 0 && (
+                <div data-anim="element" className="ov-hide mt-2 flex flex-col gap-3 sm:flex-row">
+                  {documents.map((doc) => (
+                    <button
+                      key={doc.label}
+                      type="button"
+                      onClick={() => setGated({ label: doc.label, url: doc.url })}
+                      className="flex items-center justify-center gap-2 whitespace-nowrap border border-champagne px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-champagne transition-colors duration-300 hover:bg-champagne hover:text-bg"
+                    >
+                      {doc.label}
+                      <Download size={14} strokeWidth={1.25} aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -180,6 +213,7 @@ export function Overview() {
           </div>
         </div>
       </div>
+      {documents.length > 0 && <DocumentGate document={gated} onClose={() => setGated(null)} />}
     </section>
   )
 }

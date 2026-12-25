@@ -6,31 +6,53 @@
  * one-file edit; no component changes are needed.
  */
 
-import { ROUTES } from './routes';
+import { ROUTES, legacyPathFor } from './routes';
+import { perSite, useSiteData } from './site-data';
+import { splitMarkers, stripMarkers } from './stega';
+import { SITE_CONTACT } from './home-copy';
 
 export const BRAND = {
   name: "SAAS",
   logoInitials: "SP",
   eyebrow: "Luxury Development",
   tagline: "Landmarks for a generation that expects more.",
-  email: "enquiries@saasproperties.com",
-  // TODO(copy): every href below is the bare platform domain, not a SAAS
-  // Properties profile. Swap in the real account URLs before launch.
+  // The address the live site publishes everywhere (Contact Us, the fact sheets).
+  email: "info@saasproperties.com",
+  // The live site's accounts, as linked from its enquiry section.
   socials: [
-    { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
-    { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
-    { label: "Facebook", href: "https://facebook.com", icon: "facebook" },
-    { label: "YouTube", href: "https://youtube.com", icon: "youtube" },
-    { label: "TikTok", href: "https://tiktok.com", icon: "tiktok" },
+    { label: "Instagram", href: "https://www.instagram.com/saasproperties/", icon: "instagram" },
+    { label: "LinkedIn", href: "https://ae.linkedin.com/company/saas-properties", icon: "linkedin" },
+    { label: "Facebook", href: "https://www.facebook.com/p/SAAS-Properties-100086726346973/", icon: "facebook" },
+    { label: "YouTube", href: "https://www.youtube.com/@saasproperties", icon: "youtube" },
+    { label: "TikTok", href: "https://www.tiktok.com/@saasproperties.com", icon: "tiktok" },
   ],
-  // TODO(copy): placeholder number — swap in the real sales line. Both entries
-  // read from this, so it only has to be changed once.
-  phone: {
-    display: "+971 2 123 4567",
-    // E.164, digits only after the +, which is what tel: and wa.me both want.
-    e164: "97121234567",
-  },
 } as const;
+
+/** Digits only: what tel: (after its +) and wa.me both want. */
+const digitsOf = (value: string | null | undefined) => stripMarkers(value ?? "").replace(/\D/g, "");
+
+/**
+ * The sales line, 800 27, for the property pages' Call and WhatsApp buttons and
+ * the floating WhatsApp button. Edited in Sanity in the new site's Site
+ * Settings document, live in the Pages tab; lib/home-copy until then. (The
+ * footer's "Call 800 27" is a footer link, from the live site's Settings.)
+ */
+export const phoneLineOf = perSite(({ settings }) => {
+  const doc = settings.siteContact;
+  const call = digitsOf(doc?.phoneNumber).length >= 5 ? digitsOf(doc?.phoneNumber) : digitsOf(SITE_CONTACT.phoneNumber);
+  const display = doc?.phoneDisplay && stripMarkers(doc.phoneDisplay).trim() ? doc.phoneDisplay : SITE_CONTACT.phoneDisplay;
+  return {
+    /** As shown; may carry visual editing's markers. */
+    display,
+    /** For labels read aloud. */
+    spoken: stripMarkers(display).trim(),
+    /** E.164 digits, without the +. */
+    e164: call,
+    whatsapp: digitsOf(doc?.whatsappNumber).length >= 5 ? digitsOf(doc?.whatsappNumber) : call,
+  };
+});
+
+export const usePhoneLine = () => phoneLineOf(useSiteData());
 
 /**
  * Scroll-scrubbed flagship video. Must be encoded for seeking:
@@ -47,14 +69,6 @@ export const SCRUB_VIDEO = {
     "https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4",
   poster:
     "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format,compress&w=1920&q=60",
-} as const;
-
-export const LOADER = {
-  label: "SAAS Properties",
-  words: ["Luxury", "Develop", "Inspire"],
-  durationMs: 1100,
-  completeDelayMs: 180,
-  wordIntervalMs: 380,
 } as const;
 
 /**
@@ -96,7 +110,7 @@ export const PROPERTY_NAV = [
 export const LEASING_URL = "https://www.fedary.com/en";
 
 export const HOME_NAV = [
-  { label: "About Us", id: "about" },
+  { label: "About Us", id: "about", to: ROUTES.about, page: true },
   { label: "Our Projects", id: "properties", panel: "properties" },
   { label: "Leasing", id: "leasing", href: LEASING_URL },
 ] as const;
@@ -112,13 +126,13 @@ export const HOME_NAV = [
  * own contact section.
  */
 export const CONTACT_NAV = [
-  { label: "About Us", id: "about", to: ROUTES.home },
+  { label: "About Us", id: "about", to: ROUTES.about, page: true },
   { label: "Our Projects", id: "projects", panel: "properties", to: ROUTES.projects },
   { label: "Leasing", id: "leasing", href: LEASING_URL },
 ] as const;
 
 export const PROJECTS_NAV = [
-  { label: "About Us", id: "about", to: ROUTES.home },
+  { label: "About Us", id: "about", to: ROUTES.about, page: true },
   { label: "Our Projects", id: "projects", panel: "properties" },
   { label: "Leasing", id: "leasing", href: LEASING_URL },
 ] as const;
@@ -130,8 +144,22 @@ export const PROJECTS_NAV = [
  * move to the project bar beneath; see components/ProjectNav.
  */
 export const PROPERTY_SITE_NAV = [
-  { label: "About Us", id: "about", to: ROUTES.home },
+  { label: "About Us", id: "about", to: ROUTES.about, page: true },
   { label: "Our Projects", id: "projects", panel: "properties", to: ROUTES.projects, current: true },
+  { label: "Leasing", id: "leasing", href: LEASING_URL },
+] as const;
+
+/** The About Us page's bar: About Us is this page. */
+export const ABOUT_NAV = [
+  { label: "About Us", id: "about", to: ROUTES.about, page: true, current: true },
+  { label: "Our Projects", id: "projects", panel: "properties", to: ROUTES.projects },
+  { label: "Leasing", id: "leasing", href: LEASING_URL },
+] as const;
+
+/** Media, a blog post, and the legal pages: the company bar, pointed from here. */
+export const SITE_NAV = [
+  { label: "About Us", id: "about", to: ROUTES.about, page: true },
+  { label: "Our Projects", id: "projects", panel: "properties", to: ROUTES.projects },
   { label: "Leasing", id: "leasing", href: LEASING_URL },
 ] as const;
 
@@ -155,81 +183,62 @@ export const SCROLL_STORY = {
 } as const;
 
 /**
- * The footer, as data.
- *
- * Written as columns of typed links rather than as markup so the component
- * stays a layout and the copy stays here — adding a branch or a project is an
- * edit to this object alone.
- *
- * TODO(copy): every href below is a placeholder except the two broker addresses
- * and the phone number. Swap in the real destinations before launch; the ones
- * that have nowhere to go yet are `null`, which renders them as plain text
- * instead of as a link that goes nowhere.
+ * A footer link from Sanity, made one of this site's: a live-site address
+ * (/en/about-us) becomes its address here (/about-us/); anything else (a full
+ * URL, tel:, mailto:) is kept as written.
  */
-export const FOOTER = {
-  eyebrow: "Enquiries",
-  heading: "Start a conversation",
-  backToTop: "Back to top",
+function footerHref(url: string): string {
+  return url.startsWith("/") ? (legacyPathFor(url) ?? url) : url;
+}
 
-  /** The number both enquiry columns publish. */
-  salesPhone: { display: "800 27", href: "tel:80027" },
+/**
+ * Small fixes to copy as typed in the Studio ("Abu dhabi"). Visual editing's
+ * markers (lib/stega) go back on the end, since a trim would cut them.
+ */
+const tidy = (value: string) => {
+  const { text, markers } = splitMarkers(value);
+  return text.replace(/\bAbu dhabi\b/g, "Abu Dhabi").trim() + markers;
+};
 
-  columns: [
-    {
-      title: "Sales Enquiry",
-      links: [
-        { label: "Call 800 27", href: "tel:80027" },
-        { label: "Visit SAAS Sales Gallery Abu Dhabi", href: null },
-        { label: "Visit SAAS Sales Gallery Dubai", href: null },
-      ],
-    },
-    {
-      title: "For Community Management (Fedary)",
-      links: [
-        { label: "Call 800 27", href: "tel:80027" },
-        { label: "Visit Community Management Website", href: null },
-      ],
-    },
-    {
-      title: "Broker Registration",
-      links: [
-        {
-          label: "Dubai Branch — dxb.agents@saasproperties.com",
-          href: "mailto:dxb.agents@saasproperties.com",
-        },
-        {
-          label: "Abu Dhabi Branch — agents@saasproperties.com",
-          href: "mailto:agents@saasproperties.com",
-        },
-      ],
-    },
-    {
-      title: "Handed Over Projects",
-      links: [
-        { label: "One Reem", href: null },
-        { label: "Reem Five", href: null },
-        { label: "Reem Nine", href: null },
-        { label: "SAAS Tower", href: null },
-      ],
-    },
-  ],
+type FooterGroup = { title: string | null; links: { label: string; href: string }[] };
+type FooterLink = { label: string; href: string };
 
-  /** The short run of site-wide links, set apart from the columns above. */
-  primary: [
-    { label: "About Us", href: null },
-    { label: "Contact Us", href: ROUTES.contact },
-    { label: "Our Projects", href: ROUTES.projects },
-    { label: "Leasing", href: LEASING_URL },
-    { label: "Media", href: null },
-  ],
+/**
+ * The footer: the live site's own, from the Studio's site settings, so an
+ * edit there changes both sites. The live footer has three columns: the
+ * enquiry routes, the site's links, and the handed-over projects. Here the
+ * headed groups (the first and third columns) sit side by side, and the
+ * untitled run of site links is set apart beneath them.
+ */
+export const footerOf = perSite(({ settings }) => {
+  const columns: FooterGroup[][] = settings.footer.columns.map((column) =>
+    column.map((group) => ({
+      title: group.title ? tidy(group.title) : null,
+      links: group.links.map((link) => ({ label: tidy(link.name), href: footerHref(link.url) })),
+    })),
+  );
+  return {
+    backToTop: "Back to top",
+    /** Every group with a heading: Sales Enquiry, Community Management, Broker Registration, Handed Over Projects. */
+    columns: columns.flat().filter((group) => group.title),
+    /** The groups without one: About Us, Contact Us, Properties and the rest. */
+    primary: columns
+      .flat()
+      .filter((group) => !group.title)
+      .flatMap((group) => group.links),
+    legal: [
+      settings.footer.privacyPolicy && { label: "Privacy Policy", href: footerHref(settings.footer.privacyPolicy) },
+      settings.footer.termsAndConditions && {
+        label: "Terms and Conditions",
+        href: footerHref(settings.footer.termsAndConditions),
+      },
+    ].filter((item): item is FooterLink => Boolean(item)),
+    copyright: `Copyright © ${new Date().getFullYear()} SAAS Properties LLC`,
+  };
+});
 
-  legal: [
-    { label: "Privacy Policy", href: null },
-    { label: "Terms and Conditions", href: null },
-  ],
-
-  copyright: `© ${new Date().getFullYear()} SAAS Properties LLC`,
-} as const;
+/** The footer, live in the Studio's Pages tab (lib/site-data). */
+export const useFooter = () => footerOf(useSiteData());
 
 export const ENQUIRE = {
   label: "Contact Us",

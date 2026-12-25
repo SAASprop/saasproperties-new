@@ -1,10 +1,8 @@
 import { Fragment, useRef } from 'react'
 import gsap from 'gsap'
-import { COMPANY } from '../../lib/company'
+import { useCompany } from '../../lib/company'
 import { useSectionReveal } from '../../lib/useSectionReveal'
 import './styles.css'
-
-const { introduction } = COMPANY
 
 /**
  * Who the house is, in two paragraphs and four figures.
@@ -20,6 +18,7 @@ const { introduction } = COMPANY
  * that follows the pointer.
  */
 export function Introduction() {
+  const { introduction } = useCompany()
   const root = useRef<HTMLElement>(null)
 
   useSectionReveal(root, (section) => {
@@ -172,8 +171,12 @@ export function Introduction() {
               </dt>
               <dd className="hm-figure-value m-0 mt-6 font-display not-italic text-text">
                 <span
+                  // Keyed by the value: the count-up writes this span's text
+                  // itself, so an edit in the Pages tab gets a fresh span
+                  // rather than React updating a text node no longer there.
+                  key={figure.value}
                   aria-hidden="true"
-                  data-count={figure.count}
+                  data-count={figure.count ?? undefined}
                   data-from={figure.from}
                   data-suffix={figure.suffix}
                 >

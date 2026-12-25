@@ -1,0 +1,60 @@
+{
+  "source": "One Reem Island fact sheet, Unit Details",
+  "residential": [
+    {
+      "type": "2 Bedroom",
+      "units": 31,
+      "fromSqft": 1526,
+      "toSqft": 3810
+    },
+    {
+      "type": "3 Bedroom",
+      "units": 28,
+      "fromSqft": 2291,
+      "toSqft": 4015
+    },
+    {
+      "type": "4 Bedroom",
+      "units": 3,
+      "fromSqft": 4076,
+      "toSqft": 4739
+    }
+  ],
+  "commercial": [
+    {
+      "type": "Retail, basement",
+      "units": 2,
+      "fromSqft": 3011,
+      "toSqft": 3727
+    },
+    {
+      "type": "Retail, ground floor",
+      "units": 3,
+      "fromSqft": 702,
+      "toSqft": 2368
+    }
+  ],
+  "parking": 141,
+  "paymentPlan": [
+    {
+      "label": "Down payment",
+      "when": "On booking",
+      "percent": 10
+    },
+    {
+      "label": "1st instalment",
+      "when": "Within 60 days",
+      "percent": 10
+    },
+    {
+      "label": "2nd instalment",
+      "when": "Within 150 days",
+      "percent": 5
+    },
+    {
+      "label": "Final payment",
+      "when": "On completion",
+      "percent": 75
+    }
+  ]
+}

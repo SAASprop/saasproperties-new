@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COUNTRIES, SUGGESTED_ISO, countryByIso, flagSrc, type Country } from './countries'
+import { NOT_A_NATIONALITY } from './salesforce-nationality'
 import './country-picker.css'
 
 type Variant = 'dial' | 'country'
@@ -114,14 +115,23 @@ export function CountryPicker({
   const [alignEnd, setAlignEnd] = useState(false)
 
   const sections: Section[] = useMemo(() => {
+    // A nationality list leaves out the places that only have a calling code.
+    const offered = (c: Country) => variant === 'dial' || !NOT_A_NATIONALITY.has(c.iso)
     if (query.trim()) {
-      return [{ label: null, options: search(query).map((c) => ({ key: `r-${c.iso}`, country: c })) }]
+      return [
+        {
+          label: null,
+          options: search(query)
+            .filter(offered)
+            .map((c) => ({ key: `r-${c.iso}`, country: c })),
+        },
+      ]
     }
     return [
       { label: 'Suggested', options: SUGGESTED.map((c) => ({ key: `s-${c.iso}`, country: c })) },
-      { label: 'All countries', options: COUNTRIES.map((c) => ({ key: `a-${c.iso}`, country: c })) },
+      { label: 'All countries', options: COUNTRIES.filter(offered).map((c) => ({ key: `a-${c.iso}`, country: c })) },
     ]
-  }, [query])
+  }, [query, variant])
   const flat = useMemo(() => sections.flatMap((s) => s.options), [sections])
   /** Where each section's rows start in `flat`, so a row knows its index without searching for it. */
   const starts = useMemo(() => {

@@ -1,0 +1,1345 @@
+{
+  "seo": {
+    "/contact-us": {
+      "title": "Contact Us",
+      "seo": {
+        "title": "Contact Us",
+        "description": "Contact SAAS Properties today. Our team is here to help you with expert guidance and personalized support.",
+        "image": {
+          "alt": "Contact us image page",
+          "ref": "image-344280d477d6ffddf4bfcbf40b9e4f14bdd8642a-4000x4000-png"
+        },
+        "noIndex": false
+      },
+      "hero": {
+        "alt": "hero contact us",
+        "ref": "image-344280d477d6ffddf4bfcbf40b9e4f14bdd8642a-4000x4000-png"
+      }
+    },
+    "/terms-and-conditions": {
+      "title": "Terms and Conditions",
+      "seo": {
+        "title": "Terms and Conditions",
+        "description": "Read the Terms and Conditions of SAAS Properties. Learn about our policies, user responsibilities, and important guidelines for using our real estate services and website.",
+        "image": {
+          "alt": "terms-and-conditions-seo-img",
+          "ref": "image-0ea2f5c2aed450ce6ee84d8804ec93c5f4736091-1920x1280-jpg"
+        },
+        "noIndex": false
+      },
+      "hero": {
+        "alt": "Terms and Conditions hero img",
+        "ref": "image-0ea2f5c2aed450ce6ee84d8804ec93c5f4736091-1920x1280-jpg"
+      }
+    },
+    "/media": {
+      "title": "Media",
+      "seo": {
+        "title": "SAAS Properties Media Center - Latest Real Estate News & Blogs",
+        "description": "Stay updated with the latest news and blogs at SAAS Properties Media Center. Discover insights into our real estate projects and partnerships.",
+        "image": {
+          "alt": "media-alt",
+          "ref": "image-e61440a16a9552ee02285565ff1f7f897516e41c-6720x4480-jpg"
+        },
+        "noIndex": false
+      },
+      "hero": {
+        "alt": "media-alt",
+        "ref": "image-e61440a16a9552ee02285565ff1f7f897516e41c-6720x4480-jpg"
+      }
+    },
+    "/properties": {
+      "title": "All Properties",
+      "seo": {
+        "title": "All Properties – Explore Luxury Homes with SAAS Properties",
+        "description": "Discover a wide range of luxury properties across the UAE with SAAS Properties. Explore apartments, villas, and investment opportunities tailored to your lifestyle.",
+        "image": {
+          "alt": "an alt for the SEO image Property",
+          "ref": "image-5ba8f9c2de055e6459c502a12c0d1b50f267b45e-1920x1280-jpg"
+        },
+        "noIndex": false
+      },
+      "hero": {
+        "alt": "properties-hero",
+        "ref": "image-5ba8f9c2de055e6459c502a12c0d1b50f267b45e-1920x1280-jpg"
+      }
+    },
+    "/properties/dubai": {
+      "title": "Dubai Properties",
+      "seo": {
+        "title": "Dubai Properties – Apartments & Villas for Sale | SAAS Properties",
+        "description": "Explore Dubai’s luxury real estate market with SAAS Properties. From high-rise apartments to exclusive villas, discover prime investment opportunities in Dubai.",
+        "image": {
+          "alt": "dubai properties",
+          "ref": "image-392cd926094514c2286df13c32a1e4ad0b0560bb-1920x1080-jpg"
+        },
+        "noIndex": false
+      },
+      "hero": {
+        "alt": "dubai properties",
+        "ref": "image-a9b42c1d65860cf84703e53da2d77811d6714987-1280x853-jpg"
+      }
+    },
+    "/": {
+      "title": "Home",
+      "seo": {
+        "title": "UAE's Luxury Real Estate Developer",
+        "description": "SAAS Properties - a boutique luxury real estate developer in UAE which offers all luxury segments of apartments & homes to buy and rent.",
+        "image": {
+          "alt": "an alt for the SEO image (home)",
+          "ref": "image-18ce96127e1d1159bd1f0f724229b041c3c4e6a0-3500x1750-jpg"
+        },
+        "noIndex": false
+      },
+      "hero": null
+    },
+    "/media/news": {
+      "title": "News",
+      "seo": {
+        "title": "SAAS Properties News – Latest Real Estate Updates & Announcements",
+        "description": "Stay informed with the latest real estate news from SAAS Properties. Discover updates on projects, company announcements, and market developments in Dubai, Abu Dhabi, and across the UAE.",
+        "image": {
+          "alt": "News alt seo",
+          "ref": "image-e61440a16a9552ee02285565ff1f7f897516e41c-6720x4480-jpg"
+        },
+        "noIndex": false
+      },
+      "hero": {
+        "alt": "news hero",
+        "ref": "image-e61440a16a9552ee02285565ff1f7f897516e41c-6720x4480-jpg"
+      }
+    },
+    "/privacy-policy": {
+      "title": "Privacy Policy",
+      "seo": {
+        "title": "Privacy Policy",
+        "description": "Read SAAS Properties' Privacy Policy to learn how we collect, use, and protect your personal information. We value your trust and are committed to transparency and data security.",
+        "image": {
+          "alt": "privacy-seo-image",
+          "ref": "image-0ea2f5c2aed450ce6ee84d8804ec93c5f4736091-1920x1280-jpg"
+        },
+        "noIndex": false
+      },
+      "hero": {
+        "alt": "Privacy Policy hero img",
+        "ref": "image-0ea2f5c2aed450ce6ee84d8804ec93c5f4736091-1920x1280-jpg"
+      }
+    },
+    "/about-us": {
+      "title": "About Us",
+      "seo": {
+        "title": "About us",
+        "description": "Our passion is in the creation of homes which embody an exceptional living experience through timeless design principles. Each of our holistically approached projects is in a location selected with our clients in mind. We are proud to be a family-run, boutique real estate developer from the United Arab Emirates.",
+        "image": {
+          "alt": "aboutus-seo-image",
+          "ref": "image-0ea2f5c2aed450ce6ee84d8804ec93c5f4736091-1920x1280-jpg"
+        },
+        "noIndex": false
+      },
+      "hero": {
+        "alt": "About us hero",
+        "ref": "image-0ea2f5c2aed450ce6ee84d8804ec93c5f4736091-1920x1280-jpg"
+      }
+    },
+    "/properties/abu-dhabi": {
+      "title": "Abu Dhabi Properties",
+      "seo": {
+        "title": "Abu Dhabi Properties – Luxury Apartments & Villas | SAAS Properties",
+        "description": "Find premium properties in Abu Dhabi with SAAS Properties. Browse luxury apartments, waterfront villas, and investment-ready real estate in the capital of the UAE.",
+        "image": {
+          "alt": "abu-dhabi-properties",
+          "ref": "image-3a0951ca08c93965763f6372dbaddd285a76e3f9-3500x2335-jpg"
+        },
+        "noIndex": false
+      },
+      "hero": {
+        "alt": "abu-dhabi-hero-section",
+        "ref": "image-a9b42c1d65860cf84703e53da2d77811d6714987-1280x853-jpg"
+      }
+    },
+    "/media/blogs": {
+      "title": "Blogs",
+      "seo": {
+        "title": "SAAS Properties Blogs – Expert Insights & Real Estate Guides",
+        "description": "Explore expert blogs from SAAS Properties. Gain insights, market tips, and real estate guides to help you make informed property decisions in Dubai, Abu Dhabi, and beyond.",
+        "image": {
+          "alt": "blogs seo image",
+          "ref": "image-e61440a16a9552ee02285565ff1f7f897516e41c-6720x4480-jpg"
+        },
+        "noIndex": false
+      },
+      "hero": {
+        "alt": "blogs hero",
+        "ref": "image-e61440a16a9552ee02285565ff1f7f897516e41c-6720x4480-jpg"
+      }
+    }
+  },
+  "about": {
+    "title": "About Us",
+    "hero": {
+      "alt": "About us hero",
+      "ref": "image-0ea2f5c2aed450ce6ee84d8804ec93c5f4736091-1920x1280-jpg"
+    },
+    "eyebrow": "Overview",
+    "heading": "About SAAS",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "8b9dea10e69c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Our passion is in the creation of homes which embody an exceptional living experience through timeless design principles. Each of our holistically approached projects is in a location selected with our clients in mind. We are proud to be a family-run, boutique real estate developer from the United Arab Emirates.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "25e87e7215cf",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Our Mission",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "94795b3bc155",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Our mission is to craft individual, premium living experiences which combine to create exceptional communities which are sought-after by residents and investors alike.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "fa00d58d2844",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Our Vision",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "0a757db68b5d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Our vision is that SAAS Properties becomes synonymous with the concept of premium living in the United Arab Emirates; where those seeking timeless aesthetics and quality, blended with innovation and sustainability, immediately think of SAAS Properties.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "image": {
+      "alt": "about-us",
+      "ref": "image-cbac18e670e4e5018e8e819a519aa76063041be0-4480x6720-jpg"
+    },
+    "gallery": {
+      "title": "Dedicated To The Exceptional",
+      "images": [
+        {
+          "title": "Filled with endless creativity",
+          "alt": "gallery-img-1",
+          "ref": "image-51cd5c70557f693d059ed10885abfa67a1a6fad6-3411x2621-jpg"
+        },
+        {
+          "title": "Thoughtfully Designed Interiors",
+          "alt": "gallery-img-2",
+          "ref": "image-ca296446de7c7fb619aa3c7de89a206827728b68-1920x1280-jpg"
+        },
+        {
+          "title": "Bringing Reem Island’s Essence Home",
+          "alt": "gallery-img-3",
+          "ref": "image-4daedb0f7068e4bd8f3253d631526825f36c87dd-1200x800-jpg"
+        }
+      ]
+    }
+  },
+  "home": null,
+  "projects": null,
+  "contactPage": null,
+  "privacy": {
+    "title": "Privacy Policy",
+    "eyebrow": "Privacy Policy",
+    "heading": "SAAS Properties L.L.C. Privacy Policy",
+    "hero": {
+      "alt": "Privacy Policy hero img",
+      "ref": "image-0ea2f5c2aed450ce6ee84d8804ec93c5f4736091-1920x1280-jpg"
+    },
+    "body": [
+      {
+        "_type": "block",
+        "_key": "af41256cae54",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Your privacy is important to us. It is SAAS Properties L.L.C.'s policy to respect your privacy and comply with any applicable law and regulation regarding any personal information we may collect about you, including across our website, https://saasproperties.com/, and other sites we own and operate.\n",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "c28331e4378e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Personal information is any information about you which can be used to identify you. This includes information about you as a person (such as name, address, and date of birth), your devices, payment details, and even information about how you use a website or online service.\n\nIn the event our site contains links to third-party sites and services, please be aware that those sites and services have their own privacy policies. After following a link to any third-party content, you should read their posted privacy policy information about how they collect and use personal information. This Privacy Policy does not apply to any of your activities after you leave our site. This policy is effective as of October 16, 2024. Last updated: October 31, 2024",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "d207c82b8a95",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Information We Collect",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "91973bcca8e1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Information we collect falls into one of two categories: “voluntarily provided” information and “automatically collected” information.\n\n“Voluntarily provided” information refers to any information you knowingly and actively provide us when using or participating in any of our services and promotions.\n\n“Automatically collected” information refers to any information automatically sent by your devices in the course of accessing our products and services.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "ca216ac18053",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Log Data",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "13e8a02d3536",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "When you visit our website, our servers may automatically log the standard data provided by your web browser. It may include your device’s Internet Protocol (IP) address, your browser type and version, the pages you visit, the time and date of your visit, the time spent on each page, and other details about your visit.\n\nAdditionally, if you encounter certain errors while using the site, we may automatically collect data about the error and the circumstances surrounding its occurrence. This data may include technical details about your device, what you were trying to do when the error happened, and other technical information relating to the problem. You may or may not receive notice of such errors, even in the moment they occur, that they have occurred, or what the nature of the error is.\n\nPlease be aware that while this information may not be personally identifying by itself, it may be possible to combine it with other data to personally identify individual persons.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "2feb04f5f0ac",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Device Data",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "539eaefadea9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "When you visit our website or interact with our services, we may automatically collect data about your device, such as:\n\n- Device type\n- Operating system\n- Geo-location data\n\nData we collect can depend on the individual settings of your device and software. We recommend checking the policies of your device manufacturer or software provider to learn what information they make available to us.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e8ebfdefbe",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Personal Information",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "99a7c7d73540",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "We may ask for personal information — for example, when you subscribe to our newsletter or when you contact us — which may include one or more of the following:\n\n- Name\n- Email\n- Phone/mobile number\n- Home/mailing address",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "35dbd9ec5dd3",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Legitimate Reasons for Processing Your Personal Information",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "2eb86b8d4714",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "We only collect and use your personal information when we have a legitimate reason for doing so. In which instance, we only collect personal information that is reasonably necessary to provide our services to you.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "97868c4ad317",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Collection and Use of Information",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "514cc3483b6b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "We may collect personal information from you when you do any of the following on our website:\n\n- Register for an account\n- Sign up to receive updates from us via email or social media channels\n- Use a mobile device or web browser to access our content\n- Contact us via email, social media, or on any similar technologies\n- When you mention us on social media\n\nWe may collect, hold, use, and disclose information for the following purposes, and personal information will not be further processed in a manner that is incompatible with these purposes:\n\n- to provide you with our platform's core features and services\n- to enable you to customize or personalize your experience of our website\n- to contact and communicate with you\n- for analytics, market research, and business development, including to operate and improve our website, associated applications, and associated social media platforms\n- for advertising and marketing, including to send you promotional information about our products and services and information about third parties that we consider may be of interest to you\n- for internal record keeping and administrative purposes\n- for security and fraud prevention, and to ensure that our sites and apps are safe, secure, and used in line with our terms of use\n\nWe may combine voluntarily provided and automatically collected personal information with general information or research data we receive from other trusted sources. For example, Our marketing and market research activities may uncover data and insights, which we may combine with information about how visitors use our site to improve our site and your experience on it.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "cacb3b404f2a",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Security of Your Personal Information",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "95058b868fa4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "When we collect and process personal information, and while we retain this information, we will protect it within commercially acceptable means to prevent loss and theft, as well as unauthorized access, disclosure, copying, use or modification.\n\nAlthough we will do our best to protect the personal information you provide to us, we advise that no method of electronic transmission or storage is 100% secure and no one can guarantee absolute data security.\n\nYou are responsible for selecting any password and its overall security strength, ensuring the security of your own information within the bounds of our services. For example, ensuring any passwords associated with accessing your personal information and accounts are secure and confidential.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "11ec00dd65fc",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "How Long We Keep Your Personal Information",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "de1f307472e4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "We keep your personal information only for as long as we need to. This time period may depend on what we are using your information for, in accordance with this privacy policy. For example, if you have provided us with personal information as part of creating an account with us, we may retain this information for the duration your account exists on our system. If your personal information is no longer required for this purpose, we will delete it or make it anonymous by removing all details that identify you.\n\nHowever, if necessary, we may retain your personal information for our compliance with a legal, accounting, or reporting obligation or for archiving purposes in the public interest, scientific, or historical research purposes or statistical purposes.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "9bac24df4d07",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Children’s Privacy",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "4958face4ce9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "We do not aim any of our products or services directly at children under the age of 13 and we do not knowingly collect personal information about children under 13.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "25f7fdb28a1d",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Disclosure of Personal Information to Third Parties",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "cb519cafa509",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "We may disclose personal information to:\n\n- a parent, subsidiary or affiliate of our company\n- third-party service providers for the purpose of enabling them to provide their services, including (without limitation) IT service providers, data storage, hosting and server providers, ad networks, analytics, error loggers, debt collectors, maintenance or problem-solving providers, marketing providers, professional advisors, and payment systems operators\n- our employees, contractors, and/or related entities\n- our existing or potential agents or business partners\n- credit reporting agencies, courts, tribunals, and regulatory authorities, in the event you fail to pay for goods or services we have provided to you\n- courts, tribunals, regulatory authorities, and law enforcement officers, as required by law, in connection with any actual or prospective legal proceedings, or in order to establish, exercise, or defend our legal rights\n- third parties, including agents or sub-contractors who assist us in providing information, products, services, or direct marketing to you\n- third parties to collect and process data\n- an entity that buys, or to which we transfer all or substantially all of our assets and business\n\nThird parties we currently use include:\n\n- Google Analytics\n- Salesforce Marketing Cloud",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "c8da7107d011",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "International Transfers of Personal Information",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "93298d8ef748",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "The personal information we collect is stored and/or processed in United States, or where we or our partners, affiliates, and third-party providers maintain facilities.\n\nThe countries to which we store, process, or transfer your personal information may not have the same data protection laws as the country in which you initially provided the information. If we transfer your personal information to third parties in other countries: (i) we will perform those transfers in accordance with the requirements of applicable law; and (ii) we will protect the transferred personal information in accordance with this privacy policy.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "faf0efa35cb3",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Your Rights and Controlling Your Personal Information",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "0392ca55f707",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Your choice: By providing personal information to us, you understand we will collect, hold, use, and disclose your personal information in accordance with this privacy policy. You do not have to provide personal information to us, however, if you do not, it may affect your use of our website or the products and/or services offered on or through it.\n\nInformation from third parties: If we receive personal information about you from a third party, we will protect it as set out in this privacy policy. If you are a third party providing personal information about somebody else, you represent and warrant that you have such person’s consent to provide the personal information to us.\n\nMarketing permission: If you have previously agreed to us using your personal information for direct marketing purposes, you may change your mind at any time by contacting us using the details below.\n\nAccess: You may request details of the personal information that we hold about you.\n\nCorrection: If you believe that any information we hold about you is inaccurate, out of date, incomplete, irrelevant, or misleading, please contact us using the details provided in this privacy policy. We will take reasonable steps to correct any information found to be inaccurate, incomplete, misleading, or out of date.\n\nNon-discrimination: We will not discriminate against you for exercising any of your rights over your personal information. Unless your personal information is required to provide you with a particular service or offer (for example providing user support), we will not deny you goods or services and/or charge you different prices or rates for goods or services, including through granting discounts or other benefits, or imposing penalties, or provide you with a different level or quality of goods or services.\n\nNotification of data breaches: We will comply with laws applicable to us in respect of any data breach.\n\nComplaints: If you believe that we have breached a relevant data protection law and wish to make a complaint, please contact us using the details below and provide us with full details of the alleged breach. We will promptly investigate your complaint and respond to you, in writing, setting out the outcome of our investigation and the steps we will take to deal with your complaint. You also have the right to contact a regulatory body or data protection authority in relation to your complaint.\n\nUnsubscribe: To unsubscribe from our email database or opt-out of communications (including marketing communications), please contact us using the details provided in this privacy policy, or opt-out using the opt-out facilities provided in the communication. We may need to request specific information from you to help us confirm your identity.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b214a2ceae86",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Use of Cookies",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "5c1767f0efba",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "We use \"cookies\" to collect information about you and your activity across our site. A cookie is a small piece of data that our website stores on your computer, and accesses each time you visit, so we can understand how you use our site. This helps us serve you content based on preferences you have specified.\n\nPlease refer to our Cookie Policy for more information.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "eb3b0fcd13bf",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Business Transfers",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "fe6f2c9d3fd5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "If we or our assets are acquired, or in the unlikely event that we go out of business or enter bankruptcy, we would include data, including your personal information, among the assets transferred to any parties who acquire us. You acknowledge that such transfers may occur, and that any parties who acquire us may, to the extent permitted by applicable law, continue to use your personal information according to this policy, which they will be required to assume as it is the basis for any ownership or use rights we have over such information.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "32667af76109",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Limits of Our Policy",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "ac505b090faf",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Our website may link to external sites that are not operated by us. Please be aware that we have no control over the content and policies of those sites, and cannot accept responsibility or liability for their respective privacy practices.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "3f43cfc36176",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Changes to This Policy",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "214f55bbb6ec",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "At our discretion, we may change our privacy policy to reflect updates to our business processes, current acceptable practices, or legislative or regulatory changes. If we decide to change this privacy policy, we will post the changes here at the same link by which you are accessing this privacy policy.\n\nIf the changes are significant, or if required by applicable law, we will contact you (based on your selected preferences for communications from us) and all our registered users with the new details and links to the updated or changed policy.\n\nIf required by law, we will get your permission or give you the opportunity to opt in to or opt out of, as applicable, any new uses of your personal information.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "d9b8a777c86f",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Contact Us",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "54ebd3018466",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "For any questions or concerns regarding your privacy, you may contact us using the following details:\n\nSAAS Support\ninfo@saasproperties.com",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms and Conditions",
+    "eyebrow": "Terms and Conditions",
+    "heading": "SAAS Properties L.L.C. Terms and Conditions",
+    "hero": {
+      "alt": "Terms and Conditions hero img",
+      "ref": "image-0ea2f5c2aed450ce6ee84d8804ec93c5f4736091-1920x1280-jpg"
+    },
+    "body": [
+      {
+        "_type": "block",
+        "_key": "83d741193865",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Interpretation",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "fda7035d7d08",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Last updated: November 04, 2024. Please read these terms and conditions carefully before using Our Service.\n\nInterpretation\n\nThe words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b717ffb4b4e9",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Definitions",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "1f57c1417653",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "For the purposes of these Terms and Conditions:\n\nAffiliate means an entity that controls, is controlled by or is under common control with a party, where \"control\" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "c0b7d104ea19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Country refers to: United Arab Emirates\n\nCompany (referred to as either \"the Company\", \"We\", \"Us\" or \"Our\" in this Agreement) refers to SAAS Properties LLC, SAAS Properties, SAAS Sales Gallery, Marasi Drive, Business Bay, Dubai.\n\nDevice means any device that can access the Service such as a computer, a cellphone or a digital tablet.\n\nService refers to the Website.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "f0044631a581",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Terms and Conditions (also referred as \"Terms\") mean these Terms and Conditions that form the entire agreement between You and the Company regarding the use of the Service. This Terms and Conditions agreement has been created with the help of the Free Terms and Conditions Generator.\n\nThird-party Social Media Service means any services or content (including data, information, products or services) provided by a third-party that may be displayed, included or made available by the Service.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "75cb38c018f0",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Acknowledgment",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "003e1c99220c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "These are the Terms and Conditions governing the use of this Service and the agreement that operates between You and the Company. These Terms and Conditions set out the rights and obligations of all users regarding the use of the Service.\n\nYour access to and use of the Service is conditioned on Your acceptance of and compliance with these Terms and Conditions. These Terms and Conditions apply to all visitors, users and others who access or use the Service.\n\nBy accessing or using the Service You agree to be bound by these Terms and Conditions. If You disagree with any part of these Terms and Conditions then You may not access the Service.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "8da2b1e2906c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "By accessing or using the Service You agree to be bound by these Terms and Conditions. If You disagree with any part of these Terms and Conditions then You may not access the Service.\n\nYou represent that you are over the age of 18. The Company does not permit those under 18 to use the Service.\n\nYour access to and use of the Service is also conditioned on Your acceptance of and compliance with the Privacy Policy of the Company. Our Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your personal information when You use the Application or the Website and tells You about Your privacy rights and how the law protects You. Please read Our Privacy Policy carefully before using Our Service.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "9fad611fff3f",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Links to Other Websites",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "db88d1c66d4d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Our Service may contain links to third-party web sites or services that are not owned or controlled by the Company.\n\nThe Company has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that the Company shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with the use of or reliance on any such content, goods or services available on or through any such web sites or services.\n\nWe strongly advise You to read the terms and conditions and privacy policies of any third-party web sites or services that You visit.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "c98811b0e03f",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Termination",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "446e1976bc2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "We may terminate or suspend Your access immediately, without prior notice or liability, for any reason whatsoever, including without limitation if You breach these Terms and Conditions.\n\nUpon termination, Your right to use the Service will cease immediately.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "e4491eac976e",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Limitation of Liability",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "f4ae4328824d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Notwithstanding any damages that You might incur, the entire liability of the Company and any of its suppliers under any provision of this Terms and Your exclusive remedy for all of the foregoing shall be limited to the amount actually paid by You through the Service or 100 USD if You haven't purchased anything through the Service.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "f258fb4097a4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "To the maximum extent permitted by applicable law, in no event shall the Company or its suppliers be liable for any special, incidental, indirect, or consequential damages whatsoever (including, but not limited to, damages for loss of profits, loss of data or other information, for business interruption, for personal injury, loss of privacy arising out of or in any way related to the use of or inability to use the Service, third-party software and/or third-party hardware used with the Service, or otherwise in connection with any provision of this Terms), even if the Company or any supplier has been advised of the possibility of such damages and even if the remedy fails of its essential purpose.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "803ed0a9efeb",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Some states do not allow the exclusion of implied warranties or limitation of liability for incidental or consequential damages, which means that some of the above limitations may not apply. In these states, each party's liability will be limited to the greatest extent permitted by law.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd4ff2f28216",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "\"AS IS\" and \"AS AVAILABLE\" Disclaimer",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "0dc8c2ab9df6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "The Service is provided to You \"AS IS\" and \"AS AVAILABLE\" and with all faults and defects without warranty of any kind. To the maximum extent permitted under applicable law, the Company, on its own behalf and on behalf of its Affiliates and its and their respective licensors and service providers, expressly disclaims all warranties, whether express, implied, statutory or otherwise, with respect to the Service, including all implied warranties of merchantability, fitness for a particular purpose, title and non-infringement, and warranties that may arise out of course of dealing, course of performance, usage or trade practice. Without limitation to the foregoing, the Company provides no warranty or undertaking, and makes no representation of any kind that the Service will meet Your requirements, achieve any intended results, be compatible or work with any other software, applications, systems or services, operate without interruption, meet any performance or reliability standards or be error free or that any errors or defects can or will be corrected.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "104a2da9beb9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Without limiting the foregoing, neither the Company nor any of the company's provider makes any representation or warranty of any kind, express or implied: (i) as to the operation or availability of the Service, or the information, content, and materials or products included thereon; (ii) that the Service will be uninterrupted or error-free; (iii) as to the accuracy, reliability, or currency of any information or content provided through the Service; or (iv) that the Service, its servers, the content, or e-mails sent from or on behalf of the Company are free of viruses, scripts, trojan horses, worms, malware, timebombs or other harmful components.\n\nSome jurisdictions do not allow the exclusion of certain types of warranties or limitations on applicable statutory rights of a consumer, so some or all of the above exclusions and limitations may not apply to You. But in such a case the exclusions and limitations set forth in this section shall be applied to the greatest extent enforceable under applicable law.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "0d50997e4528",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Governing Law",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "5b695c8bddd9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "The laws of the Country, excluding its conflicts of law rules, shall govern this Terms and Your use of the Service. Your use of the Application may also be subject to other local, state, national, or international laws.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "4a825b55b114",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Disputes Resolution",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "d8843b3b8ad7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "If You have any concern or dispute about the Service, You agree to first try to resolve the dispute informally by contacting the Company.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "9a043db9be6b",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "For European Union (EU) Users",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "95d1daf7137e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "If You are a European Union consumer, you will benefit from any mandatory provisions of the law of the country in which You are resident.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb1a143797a2",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "United States Legal Compliance",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "19bd1bde990c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "You represent and warrant that (i) You are not located in a country that is subject to the United States government embargo, or that has been designated by the United States government as a \"terrorist supporting\" country, and (ii) You are not listed on any United States government list of prohibited or restricted parties.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "d460518b38b6",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Severability and Waiver",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "dfbd809ddeac",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Severability",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "81950b8ccf13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "If any provision of these Terms is held to be unenforceable or invalid, such provision will be changed and interpreted to accomplish the objectives of such provision to the greatest extent possible under applicable law and the remaining provisions will continue in full force and effect.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb0bd703b371",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Waiver",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "978530bff8dd",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Except as provided herein, the failure to exercise a right or to require performance of an obligation under these Terms shall not affect a party's ability to exercise such right or require such performance at any time thereafter nor shall the waiver of a breach constitute a waiver of any subsequent breach.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "d9c2cc91220e",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Translation Interpretation",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "e5378a3ed4b2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "These Terms and Conditions may have been translated if We have made them available to You on our Service. You agree that the original English text shall prevail in the case of a dispute.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "e5c096956d3c",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Changes to These Terms and Conditions",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "8d680e033405",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "We reserve the right, at Our sole discretion, to modify or replace these Terms at any time. If a revision is material We will make reasonable efforts to provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at Our sole discretion.\n\nBy continuing to access or use Our Service after those revisions become effective, You agree to be bound by the revised terms. If You do not agree to the new terms, in whole or in part, please stop using the website and the Service.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "9c4bfdaa31bb",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "Contact Us",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "221b324dc4a5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "If you have any questions about these Terms and Conditions, You can contact us:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "0ba9b14dffcd",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "text": "By email: policy@saasproperties.com\nBy visiting this page on our website: https://saasproperties.com/",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "details": {
+      "description": "Please call, email, or complete the contact form below, and a member of our SAAS Properties team will be in touch.",
+      "email": "info@saasproperties.com",
+      "eyebrow": "Reach out to us",
+      "fridayHours": "10:00 AM | 4:00 PM",
+      "phone": "+971-800-27",
+      "title": "Get in touch.",
+      "workingDays": "Monday to Thursday",
+      "workingHours": "9:00 AM | 6:00 PM"
+    },
+    "galleries": {
+      "abuDhabi": {
+        "address": "One Reem Island Building, Al Reema Street, Al Reem Island, Shams Abu Dhabi, Abu Dhabi",
+        "cardTitle": "SAAS Abu Dhabi Sales Gallery",
+        "cardUrl": "https://maps.app.goo.gl/tR5vhZY1pznvfDMLA",
+        "email": "info@saasproperties.com",
+        "fridayHours": "10:00 AM | 4:00 PM",
+        "googlemapurl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d907.667945073885!2d54.4083449!3d24.4968267!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e67000b3e433d%3A0xba4a90848e91d380!2sSAAS%20Sales%20Gallery!5e0!3m2!1sen!2sae!4v1755594707223!5m2!1sen!2sae",
+        "mapType": "url",
+        "phone": "+971-800-27",
+        "workingDays": "Monday to Thursday",
+        "workingHours": "9:00 AM | 7:00 PM"
+      },
+      "dubai": {
+        "address": "SAAS Tower Burj Khalifa Street, Business Bay, Dubai",
+        "cardTitle": "SAAS Dubai Sales Gallery",
+        "cardUrl": "https://maps.app.goo.gl/jnWjDYyCaCRJSMvt6",
+        "email": "info@saasproperties.com",
+        "fridayHours": "10:00 AM | 4:00 PM",
+        "googlemapurl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.4379360795233!2d55.2702183!3d25.188449700000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6981b5f49673%3A0x164c7ef8a5876b01!2sSAAS%20Tower!5e0!3m2!1sen!2sae!4v1755594786455!5m2!1sen!2sae",
+        "mapType": "url",
+        "phone": "+971-800-27",
+        "workingDays": "Monday to Thursday",
+        "workingHours": "9:00 AM | 6:00 PM"
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Can’t find an answer? Ask a question or get in touch via our contact details",
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "a": "To arrange a viewing - please contact us by phone or email +971 800 27 / info@saasproperties.com.",
+        "q": "How can I view a property?"
+      },
+      {
+        "a": "Once you have selected your desired property with the assistance of one our sales associates, the sale and purchase process shall proceed as outlined below:\n\n1) Our member of our Sales Administration team shall initiate the process by requesting your relevant identification documents, i.e. passport copies and ID cards. You will also be required to provide and complete certain Know Your Customer (KYC) documents along with signing the Unit Reservation Agreement (URC).\n\n2) Upon paying your down payment, you can then sign the Sale and Purchase Agreement (SPA). \n\n3) Upon full execution of the SPA and settlement of the full agreed purchase price, our team shall initiate the conveyance of your property's title deed. \n\n4) Our dedicated Client Relations and Handover team will swiftly arrange for your property's snagging inspection, following which your official handover date. This may vary subject to the status of the project (off-plan; completed).",
+        "q": "What are the steps involved in the sale and purchase process? When can I sign my Sale and Purchase Agreement (SPA)?"
+      },
+      {
+        "a": "Yes. joint buyers may submit the required documents at the time of booking. Kindly note that all buyers shall be required to provide and complete the relevant Know Your Customer (KYC) documents.",
+        "q": "Can I add additional buyers to the Sales and Purchase Agreement (SPA)?"
+      },
+      {
+        "a": "Yes. A member of our team will register the unit with Abu Dhabi Municipality on your behalf. You may follow-up on the status of the registration process by contacting client.relations@saasproperties.com.\n\nKindly note that the buyer shall bear any associated fees with the registration process.",
+        "q": "Will SAAS Properties register my unit, on my behalf, with the Abu Dhabi Municipality?"
+      },
+      {
+        "a": "ADM fees are two percent (2%) of the unit’s purchase price. This may, however, be subject to amendments issued by the relevant authorities.",
+        "q": "What are the fees associated with the Abu Dhabi Municipality (ADM) registration?"
+      },
+      {
+        "a": "Freehold ownership refers to the complete ownership over the property in addition to the land that the property stands on. \n\nYes. One of the benefits of purchasing with SAAS Properties, is that the majority of our projects are located in Abu Dhabi Global Market (ADGM), which provides freehold ownership rights irrespective of nationality.",
+        "q": "What is freehold ownership? Does SAAS Properties offer a freehold ownership?"
+      },
+      {
+        "a": "Any parking allocation connected to the ownership of a property is on a permanent basis, however, shall not form part of title. Owners will have uninterrupted access to their parking spaces.",
+        "q": "How are parking allocations determined, and what should I expect regarding parking space access?"
+      },
+      {
+        "a": "Service charges are fees that all owners pay for the maintenance of common areas and services in a building, such as cleaning, repairs, and security. A service charge deposit is a sum of money, equivalent to three to six months of service charges, that an owner pays in advance as a security measure. This deposit acts as a safeguard against potential non-payment. \n\nIn addition to service charges, owners are also obligated to pay an Annual Capacity Charge for district cooling, which is a fee back-charged by the district cooling provider. This is a common requirement in the UAE for buildings that utilise a district cooling system for temperature regulation. Moreover, there is a chilled water security deposit required from the owner, which is specifically held to cover any outstanding chilled water bills and is refundable when the unit is sold. All these charges are typically due annually and are an integral part of the costs associated with owning a property in a serviced building.",
+        "q": "What are service charges? What is a service charge deposit? When are they due?"
+      },
+      {
+        "a": "VAT is not applicable on residential properties in the United Arab Emirates. Consequently, buyers will not be required to pay VAT on the purchase price of their property. \n\nThis is subject to change in accordance with UAE laws and regulations.",
+        "q": "Is the purchase price VAT inclusive?"
+      },
+      {
+        "a": "Instalment payments can be made against your purchase through the following payment channels: \n> Bank transfer \n> Cheque",
+        "q": "How can I make payments against my purchase?"
+      },
+      {
+        "a": "Yes. With certain off-plan projects, SAAS Properties offers pre-completion payment plans.",
+        "q": "Does SAAS Properties offer payment plans?"
+      },
+      {
+        "a": "Kindly contact our Client Relations Team on client.relations@saasproperties.com to request for your SOA.",
+        "q": "How can I request for my Statement of Account (SOA)?"
+      },
+      {
+        "a": "In the event of a delay in payment instalments, where a buyer fails to meet their payment obligations on time, SAAS shall initiate the default process by issuing a Notice of Default. This notice serves as a formal communication between SAAS and the buyer, detailing the specifics of the default, including the outstanding payment and a designated remedy period. This period allows the buyer an opportunity to rectify the situation by fulfilling the overdue payment obligations. However, if the buyer does not remedy the default within the specified period, SAAS retains the right to keep the funds in question as a penalty.",
+        "q": "What shall happen if I delay my payment instalments?"
+      },
+      {
+        "a": "No, the sale is not contingent on any type of financing and the seller does not undertake any obligations vis-à-vis buyer’s ability to secure financing. \n\nPlease note that as per the sales contract, seller has the right to extend the completion of the project for up to 12 months in accordance with UAE laws and regulations, and therefore, SAAS Properties is not responsible for any delay-related losses the buyer may incur.",
+        "q": "Is the sale of a property contingent upon obtaining financing?"
+      },
+      {
+        "a": "SAAS Properties shall notify the buyer of the inspection date upon full execution of the sales and purchase agreement and full settlement of the purchase price.  However, and as per the SPA, should the buyer fail to inspect the unit within the specified period in the SPA, then the buyer’s right to inspect the unit shall lapse and the buyer shall be deemed to have accepted the physical state and condition of the unit.",
+        "q": "When can I schedule my inspection appointment?"
+      },
+      {
+        "a": "During your inspection appointment, a member from SAAS Properties' snagging team shall accompany you through the inspection to capture any identified defects. The appointed engineer shall then produce a ‘Snag Report’ highlighting the required rectifications.\n\nSAAS Properties shall be responsible for repairing or replacing any defects identified during the inspection, with the exception of minor settlement cracks. The rectifications must be carried out within a reasonable timeframe, however, the discovery of defects does not delay the buyer's contractual obligations, unless such defects significantly impede the use and enjoyment of the property.",
+        "q": "In case defects have been identified during my inspection, who shall be responsible for the rectifications?"
+      },
+      {
+        "a": "Yes. You may carry out modifications as desired subject to written approval from SAAS Properties. Our expert teams must approve that planned changes will not impact the external façade as well as the structural integrity of the building.",
+        "q": "Can I make modifications to my unit?"
+      },
+      {
+        "a": "The Completion Date is the date SAAS Properties obtains the Building Completion Certificate (BCC) for the relevant authorities, while the Handover date indicates the date on which all parties have fully performed their obligations set out in the Sales and Purchase Agreement (SPA), including settlement of the full purchase. The Handover Date falls subsequent to the Completion Date and prior to the occupancy of the unit.",
+        "q": "What is the difference between the Completion and Handover Dates?"
+      },
+      {
+        "a": "Our Client Relations team shall share a guide highlighting all the relevant steps to the handover process upon execution of the Sales and Purchase Agreement (SPA) as well as settlement of the full purchase price. The team shall also be available through client.relations@saasproperties.com to respond to any inquiries regarding handover.",
+        "q": "What steps are involved in the handover process?"
+      },
+      {
+        "a": "Yes, you may authorise someone to take handover of your property, on your behalf. Will be required to sign the authorisation letter provided by our team, as well as supplying the name, number, and valid ID of the authorised individual.",
+        "q": "Can I authorise someone to take handover of the unit on my behalf?"
+      },
+      {
+        "a": "Short-term stay/letting may or may not be permitted in the building on a project basis. Relevant terms and conditions shall be specified in the Sales and Purchase Agreement (SPA).",
+        "q": "Can I lease my unit post-handover?"
+      },
+      {
+        "a": "You may resell your property on settlement of a specified percentage of the purchase price. The percentage shall be highlighted in the Sales and Purchase Agreement (SPA). \n\nKindly note that this may vary on a project basis. You may contact client.relations@saasproperties.com for more information on this matter.",
+        "q": "Can I resell my property before completion, and if so, what are the conditions and requirements for doing so?"
+      },
+      {
+        "a": "Owners are free to sell their property after completion, however, the following shall be provided.\n\n(i) a No-Objection Certificate (NOC) from SAAS (the “Developer”) and the designated building management company (the “Building Manager”);\n(ii) Valid EID and passport copies of the Seller (“Owner”) and Buyer (the “New Buyer”);\n(iii) A clearance letter from Abu Dhabi Distribution Company (ADDC), Smart Collection (Chilled Water), and ADNOC (Gas).\n\nThe NOC may be requested by contacting client.relations@saasproperties.com. The documents shall be proceeded immediately upon request, given that there are no outstanding charges on the unit and that you have submitted all the required documents of the new buyer. The NOC(s) are crucial documents confirming that the buyer has fulfilled all the necessary obligations and that there no objections to the transfer of ownership. \nKindly note that the seller shall also the bear any/all fees associate with the process. \n\nFor more information, please feel free to contact us on client.relations@saasproperties.com.",
+        "q": "What is the process for selling my property after completion, and are there any specific requirements that I need to fulfil?"
+      }
+    ]
+  }
+}

@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PROPERTY } from "../../lib/property";
+import { useProperty } from "../../lib/property-context";
 import { MediaLightbox, type OpenOrigin } from "../MediaLightbox";
 import { CardFace } from "./CardFace";
 import { GallerySwitch } from "./GallerySwitch";
 import { useGallerySets } from "../../hooks/useGallerySets";
 import { originOf } from "./origin";
 import "./styles.css";
-
-const { gallery } = PROPERTY;
 
 /**
  * Slots on the ring. Must match --slots in styles.css: the angular pitch there
@@ -31,6 +29,8 @@ const SLOTS = 18;
 
 /** The concave gallery wall: a cylinder seen from the inside. */
 export function GalleryV1() {
+  const property = useProperty();
+  const { gallery } = property;
   const stageRef = useRef<HTMLDivElement>(null);
 
   /** Which item the viewer is on and the card it grew out of, or null. */

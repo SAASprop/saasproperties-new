@@ -1,249 +1,156 @@
 /* ===========================================================
-   Floor plans — a snap carousel.
+   Floor plans — a drawing set.
 
-   The dots are drawn by the browser from ::scroll-marker-group, and the active
-   card is styled through a scroll-state() container query, so neither needs
-   any script. The previous/next arrows are the exception: they were
-   ::scroll-button() too, but that pseudo disables itself at each end of the
-   track, so the row could only be walked to a stop and back. Looping needs
-   somewhere to loop to, so those two are real buttons in the component.
-
-   Support for the rest is narrow (Chromium 135+ at the time of writing; not
-   Safari or Firefox), so this is written as an enhancement over something
-   already usable: without ::scroll-*, the track is still a snap-scrolling row
-   with working arrows, the scrollbar is put back as the affordance, and every
-   card renders at full size because the scroll-state queries never match. See
-   the @supports blocks at the end.
+   The stage holds the drawing on the sheet's own paper colour (set inline from
+   the data), so the plan reads as the developer's drawing rather than a
+   screenshot dropped onto the dark page. The unit list beside it is the
+   selector; the switch above it is the gallery's own.
    =========================================================== */
 
 /* Reveal state. Kept in CSS for the reduced-motion escape below: without it,
-   anyone asking for less motion is left looking at the cover panel. */
+   anyone asking for less motion is left looking at nothing. */
 .fp-hide {
   visibility: hidden;
 }
 
-/* The shell is the container the track measures its end padding against. */
-.fp-carousel-shell {
-  container-type: inline-size;
-}
-
-.fp-carousel {
-  /* Sheets are 9:16, so a card is tall and narrow. */
-  --fp-card: 13.5rem;
-  --fp-btn: 2.75rem;
-
+/* Switch, stage, units. Stacked on a phone in that order, so the drawing
+   follows the choice of type; side by side from a laptop up, with the stage
+   spanning both rows of controls. */
+.fp-layout {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: var(--fp-card);
-  gap: 0;
-  list-style: none;
-  margin: 0;
-  /* Room for the scaled-up active card and the marker row beneath. */
-  /* Inline padding is what lets the first and last cards reach the centre.
-     Spacer pseudo-elements cannot do it here: grid-auto-columns makes them one
-     card wide, which is short of half a track, so those two cards snapped
-     off-centre while the middle ones sat true. */
-  padding: 0.5rem max(0px, calc(50cqi - var(--fp-card) / 2)) 3.5rem;
+  gap: 2rem;
+  grid-template-areas:
+    "switch"
+    "stage"
+    "units";
+}
 
-  /* The outer cards used to meet the track's edge at full opacity, which read as
-     the row having been cut off rather than continuing past the frame. Masked to
-     nothing at both ends instead, so it dissolves into the page.
+.fp-layout > * {
+  min-width: 0;
+}
 
-     A mask rather than gradient overlays: overlays would need their own ground
-     colour to fade to, which is wrong the moment the section's background
-     changes, and they would sit over the cards and swallow the clicks. */
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 12%,
-    #000 88%,
-    transparent 100%
-  );
+.fp-area-switch {
+  grid-area: switch;
+}
+.fp-area-stage {
+  grid-area: stage;
+}
+.fp-area-units {
+  grid-area: units;
+}
 
-  anchor-name: --fp-carousel;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-
-  /* ---- Marker row (the dots) ---- */
-  scroll-marker-group: after;
-
-  &::scroll-marker-group {
-    position: absolute;
-    position-anchor: --fp-carousel;
-    top: calc(anchor(bottom) - 3rem);
-    justify-self: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-  }
-
-  /* ---- Cards ---- */
-  > div {
-    position: relative;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-    /* Lets the children below query whether this card is the snapped one. */
-    container-type: scroll-state;
-
-    display: grid;
-    grid-template-areas: 'img' 'title' 'meta';
-    text-align: center;
-
-    /* Which card the section opens on. */
-    &.fp-start {
-      scroll-initial-target: nearest;
-    }
-
-    > .fp-plate {
-      grid-area: img;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      padding-inline: 0.75rem;
-      transition:
-        scale 400ms ease-in-out,
-        opacity 400ms ease-in-out;
-      transform-origin: center center;
-
-      /* Anything not centred sits back and dims. */
-      @container not scroll-state(snapped: inline) {
-        scale: 0.82;
-        opacity: 0.45;
-      }
-    }
-
-    > .fp-name {
-      grid-area: title;
-      margin: 1.25rem 0 0;
-      white-space: nowrap;
-      transition:
-        scale 400ms ease-in-out,
-        opacity 400ms ease-in-out,
-        translate 400ms ease-in-out;
-
-      @container not scroll-state(snapped: inline) {
-        scale: 0.75;
-        opacity: 0;
-        translate: 0 -1.5rem;
-      }
-    }
-
-    > .fp-meta {
-      grid-area: meta;
-      margin: 0.5rem 0 0;
-      white-space: nowrap;
-      transition:
-        scale 400ms ease-in-out,
-        opacity 400ms ease-in-out;
-
-      @container not scroll-state(snapped: inline) {
-        scale: 0.75;
-        opacity: 0;
-      }
-    }
-
-    /* ---- The dot for this card ---- */
-    &::scroll-marker {
-      content: ' ';
-      width: 0.5rem;
-      aspect-ratio: 1;
-      border: 1px solid hsl(var(--champagne) / 0.5);
-      border-radius: 50%;
-      transition: all 200ms ease-in-out;
-      opacity: 0.5;
-    }
-
-    &::scroll-marker:target-current {
-      background-color: hsl(var(--champagne));
-      border-color: hsl(var(--champagne));
-      opacity: 1;
-    }
-
-    &::scroll-marker:where(:hover, :focus-visible) {
-      opacity: 1;
-    }
-
-    &::scroll-marker:focus-visible {
-      outline: 1px solid hsl(var(--champagne) / 0.6);
-      outline-offset: 4px;
-    }
+@media (min-width: 1024px) {
+  .fp-layout {
+    column-gap: 3rem;
+    row-gap: 2rem;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "switch stage"
+      "units stage";
   }
 }
 
-/* On a phone the track is barely wider than one card, so buttons sitting at its
-   edges land on top of the drawing. Swiping is the natural gesture there and the
-   markers still show position, so the arrows are dropped below and the card takes
-   back the room they needed. */
-@media (max-width: 640px) {
-  .fp-carousel {
-    --fp-card: 16rem;
+.fp-stage {
+  --fp-pad-x: 1.25rem;
+  --fp-pad-y: 3.25rem;
+  position: relative;
+  display: block;
+  width: 100%;
+  /* Square on a phone, where the column is narrow and the plans run tall;
+     wider than tall beside the controls, where most layouts are landscape. */
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  cursor: zoom-in;
+  /* A hairline inside the edge, like the border of a printed sheet. */
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.08),
+    0 30px 60px -30px rgb(0 0 0 / 0.6);
+  transition: box-shadow 0.4s ease;
+}
+
+@media (min-width: 640px) {
+  .fp-stage {
+    --fp-pad-x: 2.5rem;
+    --fp-pad-y: 3.75rem;
+    aspect-ratio: 5 / 4;
   }
 }
 
-/* ---- The arrows ----
-   Real buttons rather than ::scroll-button, because those disable themselves at
-   each end of the track and the point of these is to wrap round. Positioned
-   against the shell, level with the middle of a sheet. */
-.fp-arrow {
-  position: absolute;
-  top: 40%;
-  z-index: 2;
-  display: none;
-  width: var(--fp-btn);
-  aspect-ratio: 1;
-  place-content: center;
-  color: hsl(var(--text));
-  background-color: hsl(var(--bg) / 0.6);
-  border: 1px solid hsl(var(--stroke));
-  border-radius: 50%;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition:
-    background-color 200ms ease-in-out,
-    border-color 200ms ease-in-out,
-    color 200ms ease-in-out;
-}
-
-@media (min-width: 641px) {
-  .fp-arrow {
-    display: grid;
+@media (min-width: 1024px) {
+  .fp-stage {
+    aspect-ratio: 4 / 3;
   }
 }
 
-.fp-arrow:where(:hover, :focus-visible) {
-  background-color: hsl(var(--champagne));
-  border-color: hsl(var(--champagne));
-  color: hsl(var(--bg));
+.fp-stage:hover {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.14),
+    0 40px 80px -30px rgb(0 0 0 / 0.75);
 }
 
-.fp-arrow:focus-visible {
-  outline: 1px solid hsl(var(--champagne) / 0.6);
+.fp-stage:focus-visible {
+  outline: 1px solid hsl(var(--champagne));
   outline-offset: 4px;
 }
 
-/* The sheet itself. A light document on a dark page, so it keeps a hairline
-   rather than bleeding into the background. */
-.fp-sheet {
-  width: 100%;
-  height: 100%;
+/* Fitted inside the stage's margins. Absolute, so the outgoing and incoming
+   drawings cross-fade in the same place rather than stacking. */
+.fp-drawing {
+  position: absolute;
+  top: var(--fp-pad-y);
+  left: var(--fp-pad-x);
+  width: calc(100% - 2 * var(--fp-pad-x));
+  height: calc(100% - 2 * var(--fp-pad-y));
   object-fit: contain;
+  user-select: none;
 }
 
-/* ---- Fallback ----
-   Without ::scroll-* there are no buttons and no dots, so the scrollbar has to
-   come back as the way to move through the track. The scroll-state queries also
-   never match, which leaves every card at full size — the right outcome, just
-   without the focus effect. */
-@supports not selector(::scroll-marker-group) {
-  .fp-carousel {
-    gap: 1rem;
-    padding-bottom: 1.5rem;
-    scrollbar-width: thin;
-    scrollbar-color: hsl(var(--stroke)) transparent;
-  }
+/* Labels set on the paper, in the sheet's own ink. */
+.fp-plate-label {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(28 28 26 / 0.85);
+  pointer-events: none;
+}
+
+/* One unit in the list. */
+.fp-unit {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  border: 1px solid hsl(var(--stroke));
+  background-color: transparent;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.fp-unit:hover {
+  border-color: hsl(var(--champagne) / 0.5);
+}
+
+.fp-unit--on {
+  border-color: hsl(var(--champagne));
+  background-color: hsl(var(--champagne) / 0.07);
+}
+
+.fp-unit:focus-visible {
+  outline: 1px solid hsl(var(--champagne));
+  outline-offset: 2px;
+}
+
+/* The switch sits flush left rather than centred, and scrolls rather than
+   overflowing if a property has more types than the row fits. */
+.fp-switch {
+  justify-self: start;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -251,12 +158,288 @@
     visibility: visible !important;
   }
 
-  /* Snapping still helps; the smooth animation between snaps does not. */
-  .fp-carousel {
-    scroll-behavior: auto;
-  }
-
-  .fp-carousel > div > * {
+  .fp-stage,
+  .fp-unit {
     transition: none;
+  }
+}
+
+/* --- Unit mix: the fact sheet's table, for a property without drawings --- */
+
+.um-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid hsl(var(--text) / 0.12);
+  border-bottom: 1px solid hsl(var(--text) / 0.12);
+}
+
+@media (min-width: 768px) {
+  .um-facts {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+}
+
+.um-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.35rem;
+  padding: 1.4rem 1.25rem 1.3rem 0;
+}
+
+.um-fact + .um-fact {
+  padding-left: 1.25rem;
+  border-left: 1px solid hsl(var(--text) / 0.08);
+}
+
+/* Two to a row on a phone, without the dividers: on two rows they read as
+   a grid of boxes rather than one line of figures. */
+@media (max-width: 767px) {
+  .um-facts {
+    row-gap: 0.25rem;
+    padding: 0.5rem 0;
+  }
+  .um-fact,
+  .um-fact + .um-fact {
+    padding: 0.9rem 0;
+    border-left: 0;
+  }
+}
+
+.um-fact-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--muted));
+}
+
+.um-fact-value {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1;
+  color: hsl(var(--text));
+}
+
+.um-table {
+  width: 100%;
+  margin-top: 2.5rem;
+  border-collapse: collapse;
+}
+
+.um-group + .um-group .um-group-head th {
+  padding-top: 3rem;
+}
+
+.um-group-head th {
+  padding: 0 0 0.9rem;
+  border-bottom: 1px solid hsl(var(--champagne) / 0.35);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-align: left;
+  text-transform: uppercase;
+  color: hsl(var(--champagne));
+}
+
+.um-row > * {
+  padding: 1.35rem 1rem 1.35rem 0;
+  border-bottom: 1px solid hsl(var(--text) / 0.08);
+  vertical-align: middle;
+  text-align: left;
+}
+
+.um-type {
+  width: 30%;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.15;
+  color: hsl(var(--text));
+}
+
+.um-count {
+  width: 14%;
+  white-space: nowrap;
+}
+
+.um-count-n {
+  font-size: 1.05rem;
+  color: hsl(var(--text));
+  font-variant-numeric: tabular-nums;
+}
+
+.um-count-w {
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  color: hsl(var(--muted));
+}
+
+.um-size {
+  width: 26%;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.um-size-ft {
+  display: block;
+  font-size: 1rem;
+  color: hsl(var(--text));
+}
+
+.um-size-m {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: hsl(var(--muted));
+}
+
+.um-range {
+  padding-right: 0 !important;
+}
+
+.um-track {
+  position: relative;
+  display: block;
+  height: 2px;
+  background-color: hsl(var(--text) / 0.1);
+}
+
+.um-bar {
+  position: absolute;
+  top: -1px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, hsl(var(--champagne) / 0.55), hsl(var(--champagne)));
+}
+
+/* A phone: type and count on one line, the sizes under them; the bar runs
+   the full width beneath. */
+@media (max-width: 767px) {
+  .um-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'type count'
+      'size size'
+      'range range';
+    column-gap: 1rem;
+    row-gap: 0.55rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid hsl(var(--text) / 0.08);
+  }
+  .um-row > * {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .um-type {
+    grid-area: type;
+  }
+  .um-count {
+    grid-area: count;
+    align-self: center;
+  }
+  .um-size {
+    grid-area: size;
+  }
+  .um-size-ft,
+  .um-size-m {
+    display: inline;
+  }
+  .um-size-m::before {
+    content: ' · ';
+  }
+  .um-range {
+    grid-area: range;
+    padding-top: 0.35rem;
+  }
+  .um-group-head,
+  .um-group-head th {
+    display: block;
+  }
+}
+
+/* --- Payment plan, under the unit table --- */
+
+.um-plan {
+  margin-top: 3.5rem;
+}
+
+/* The same small champagne head as the table's groups. */
+.um-group-title {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid hsl(var(--champagne) / 0.35);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: hsl(var(--champagne));
+}
+
+.um-plan-bar {
+  display: flex;
+  gap: 3px;
+  height: 6px;
+  margin-top: 2rem;
+}
+
+.um-plan-bar > span {
+  flex-basis: 0;
+  min-width: 6px;
+  border-radius: 3px;
+}
+
+.um-plan-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1.75rem 1.5rem;
+  margin-top: 1.75rem;
+  list-style: none;
+  padding: 0;
+}
+
+.um-plan-stage {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  align-items: baseline;
+}
+
+.um-plan-swatch {
+  grid-row: 1;
+  align-self: center;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+}
+
+.um-plan-pct {
+  grid-row: 1;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1;
+  color: hsl(var(--text));
+}
+
+.um-plan-label,
+.um-plan-when {
+  grid-column: 2;
+}
+
+.um-plan-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--text));
+}
+
+.um-plan-when {
+  font-size: 0.85rem;
+  color: hsl(var(--muted));
+}
+
+@media (max-width: 767px) {
+  .um-plan-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
