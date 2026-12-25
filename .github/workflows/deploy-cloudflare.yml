@@ -61,4 +61,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          # The action's default is an old wrangler 3; match the version the
+          # project was first deployed with.
+          wranglerVersion: "4.177.0"
           command: pages deploy dist --project-name=saasproperties-new --branch=main --commit-dirty=true
