@@ -34,6 +34,10 @@ export function MapFrame({
 }) {
   const frame = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  // Google's keyless embed (see lib/map-embed) centres the map on the place, so
+  // its pin's tip is the frame's centre. Any other embed gets no pin of ours.
+  const centred = /^https:\/\/maps\.google\.com\/maps\?(?:.*&)?q=/.test(embedUrl)
 
   useEffect(() => {
     const node = frame.current
@@ -61,7 +65,28 @@ export function MapFrame({
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
+          onLoad={() => setLoaded(true)}
         />
+      )}
+
+      {/* The red pin, over Google's own. The dark filter recolours everything
+          inside the iframe, the pin with it, and a pale pink pin is easy to
+          miss; this one sits outside the filter, on the same spot. Drawn once
+          the map has loaded, so it never floats over an empty frame. */}
+      {centred && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 28 42"
+          className="map-pin pointer-events-none absolute left-1/2 top-1/2 z-[5]"
+          data-shown={loaded ? 'true' : 'false'}
+        >
+          <path
+            d="M14 .5C6.5.5.5 6.4.5 13.8c0 10 13.5 27.5 13.5 27.5s13.5-17.5 13.5-27.5C27.5 6.4 21.5.5 14 .5Z"
+            fill="#EA4335"
+            stroke="#B31412"
+          />
+          <circle cx="14" cy="14" r="4.75" fill="#B31412" />
+        </svg>
       )}
 
       <a

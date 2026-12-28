@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import { PageShell } from '../components/PageShell'
 import { ScrollStory } from '../components/scroll-story'
+import { WhatsAppButton } from '../components/WhatsAppButton'
 import { ProjectsIndex } from '../components/projects/ProjectsIndex'
 import { PROJECTS_NAV } from '../lib/content'
 import { useProjectsPage } from '../lib/projects-page'
@@ -34,6 +35,7 @@ export default function Projects() {
         </>
       }
       belowFold={<ProjectsBelowFold />}
+      floating={<WhatsAppButton />}
       contactTo={ROUTES.contact}
     />
   )

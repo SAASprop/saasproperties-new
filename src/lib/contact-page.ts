@@ -3,6 +3,7 @@ import { LEASING_URL } from './content'
 import { ROUTES } from './routes'
 import { imageUrl } from './cms/sanity'
 import { CONTACT_COPY } from './home-copy'
+import { pinnedMapEmbed } from './map-embed'
 import { perSite, useSiteData, type SiteData } from './site-data'
 import { splitMarkers, stripMarkers } from './stega'
 
@@ -171,7 +172,7 @@ function galleryOf(doc: GalleryDoc | null | undefined, fallback: GalleryDefaults
   // The live site's own map and map link, when it has them.
   const embed =
     doc?.mapType !== 'image' && doc?.googlemapurl?.startsWith('https://www.google.com/maps/embed')
-      ? doc.googlemapurl
+      ? pinnedMapEmbed(doc.googlemapurl)
       : maps.embed(query)
   const view = doc?.cardUrl?.startsWith('https://') ? doc.cardUrl : maps.view(query)
   return {

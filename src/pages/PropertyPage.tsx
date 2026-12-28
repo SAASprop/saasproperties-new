@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import { PageShell } from '../components/PageShell'
 import { ScrollStory, type HeroContent } from '../components/scroll-story'
+import { WhatsAppButton } from '../components/WhatsAppButton'
 import { PROPERTY_SITE_NAV } from '../lib/content'
 import { propertyNav, type Property } from '../lib/property'
 import { propertyByPath } from '../lib/properties'
@@ -63,6 +64,7 @@ function PropertyView({ property }: { property: Property }) {
         }}
         hero={<ScrollStory content={heroOf(property)} />}
         belowFold={<PropertyBelowFold />}
+        floating={<WhatsAppButton />}
       />
     </PropertyContext>
   )

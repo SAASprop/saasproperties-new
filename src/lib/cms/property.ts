@@ -7,6 +7,7 @@
  */
 import type { FeatureIcon, FloorPlans, GallerySet, Location, Media } from '../property'
 import { fileUrl, imageUrl, type SanityImage } from './sanity'
+import { pinnedMapEmbed } from '../map-embed'
 import { splitMarkers } from '../stega'
 
 /** The shape scripts/fetch-sanity.mjs saves. */
@@ -241,7 +242,7 @@ export function fromSanity(doc: SanityProperty) {
       kicker: location.eyebrow,
       title: location.title,
       body: location.body,
-      mapEmbedUrl: location.mapEmbedUrl,
+      mapEmbedUrl: location.mapEmbedUrl && pinnedMapEmbed(location.mapEmbedUrl),
       map: mapDetails(location.mapEmbedUrl, name),
       highlights,
     },

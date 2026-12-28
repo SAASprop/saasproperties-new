@@ -25,6 +25,28 @@
   background-color: hsl(var(--bg));
 }
 
+/* ---- The pin ----
+   Its tip on the frame's centre, where Google draws its own (now recoloured)
+   pin, and a size just over Google's so that one is fully covered. */
+.map-pin {
+  width: 28px;
+  height: 42px;
+  translate: -50% -100%;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+
+.map-pin[data-shown='true'] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-pin {
+    transition: none;
+  }
+}
+
 /* The map frame is pressable, so it answers to the pointer: the champagne
    hairline comes up and the whole plate lifts very slightly out of the page.
    Only border-color and transform, both cheap, and neither touches the iframe
